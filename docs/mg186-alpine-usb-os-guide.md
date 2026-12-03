@@ -74,7 +74,12 @@
 | :---: | :---: |
 | ![3D Starfield Warp](images/alpine-starfield.jpg) | ![Ambient Midnight-Aurora](images/alpine-ambient-aurora.jpg) |
 
-### 9. Stock Custom Home Snapshot & Restore Tool (Phase 2)
+### 9. Yes, It Runs DOOM (`doomgeneric_mg186.c` on `/dev/fb0`)
+- Built a native 1080p ARGB8888 `/dev/fb0..2` + USB HID keyboard platform backend (`tools/owner-interactive/doomgeneric_mg186.c`) scaling DOOM's `640×400` frame to `1600×1000` centered inside `1920×1080` (overscan-safe), compiled natively on the TV against upstream `doomgeneric` + open-source **Freedoom: Phase 1** (`freedoom1.wad`), and verified live on the physical panel:
+
+![DOOM Running Live on Vizio V505-G9 /dev/fb0](images/alpine-doom-live.jpg)
+
+### 10. Stock Custom Home Snapshot & Restore Tool (Phase 2)
 - Built `tools/owner-interactive/snapshot_bedroom_home.py` to archive and SHA-256-verify the stock custom Home layer (Loki templates, aurora wallpaper, `owner-bootd`, `owner-linux` configs, systemd unit) with dry-run + `--apply` restore.
 
 ---

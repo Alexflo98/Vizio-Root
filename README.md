@@ -26,6 +26,10 @@ A documented root-access and TV-local customization case study for an owner-oper
 | :---: | :---: |
 | ![3D Starfield Warp](docs/images/alpine-starfield.jpg) | ![Ambient Midnight Aurora](docs/images/alpine-ambient-aurora.jpg) |
 
+6. **Yes, It Runs DOOM (`doomgeneric` + Freedoom on `/dev/fb0`):** Compiled natively on the TV (`tools/owner-interactive/doomgeneric_mg186.c`) and captured live from `/dev/fb0` at 1600×1000 centered inside the 1920×1080 overscan-safe frame (playable via USB keyboard):
+
+![DOOM Running Live on Vizio V505-G9 /dev/fb0](docs/images/alpine-doom-live.jpg)
+
 The current Home runs entirely on the TV. **An always-on computer or custom router is not required.** A DHCP reservation on an ordinary router is useful for a stable `<TV_IP>` address, not a prerequisite.
 
 ## Documents
