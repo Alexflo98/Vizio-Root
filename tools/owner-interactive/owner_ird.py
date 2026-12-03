@@ -84,12 +84,12 @@ def main() -> None:
         mm[OFF_INTCLR : OFF_INTCLR + 4] = struct.pack("<I", IRRX_IRQ_BIT)
         while True:
             intsta = struct.unpack("<I", mm[OFF_INTSTA : OFF_INTSTA + 4])[0]
-            cnt_reg = struct.unpack("<I", mm[OFF_IRCNT : OFF_IRCNT + 4])[0]
-            bit_cnt = cnt_reg & 0xFF
-            raw = struct.unpack("<I", mm[OFF_IRDATA0 : OFF_IRDATA0 + 4])[0]
-            if (intsta & IRRX_IRQ_BIT) or bit_cnt != 0 or raw != 0:
-                # Always clear BOTH IRCLR (+0x218) and PDWNC_INTCLR bit 13 (+0x048)
-                # so 1-bit NEC repeat frames never wedge the hardware receiver.
+            if intsta & IRRX_IRQ_BIT:
+                # Hardware raises INTSTA bit 13 ONLY after a complete frame finishes
+                # (never clear mid-frame while bit_cnt is still shifting in!).
+                cnt_reg = struct.unpack("<I", mm[OFF_IRCNT : OFF_IRCNT + 4])[0]
+                bit_cnt = cnt_reg & 0xFF
+                raw = struct.unpack("<I", mm[OFF_IRDATA0 : OFF_IRDATA0 + 4])[0]
                 mm[OFF_IRCLR : OFF_IRCLR + 4] = struct.pack("<I", 1)
                 mm[OFF_INTCLR : OFF_INTCLR + 4] = struct.pack("<I", IRRX_IRQ_BIT)
                 now = time.monotonic()
