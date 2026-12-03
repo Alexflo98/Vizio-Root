@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-29",
+  "timezone": "America/Los_Angeles",
+  "scope": "Offline APROC CPU-map, complete selected close/ack paths, raw read proxy and host IRQ channels",
+  "overall_completion_estimate_percent": 36,
+  "estimate_basis": "Approximate engineering judgment for dependable replacement firmware; not test coverage or schedule",
+  "TV_access": false,
+  "new_RAM_handoff": false,
+  "sound_or_setting_change": false,
+  "physical_quiescence_verified": false,
+  "validated_proxy_reader_implemented": false,
+  "prepared_payload": {
+    "bytes": 578048,
+    "sha256": "b8d34df5271e52eb534ede4355a61ca41b2fa17ea837a3fe0805e5dfcfe8b598",
+    "redistributed": false
+  },
+  "original_factory_module_sha256": "6b957cdc00c1830879b99fbafc554e2cd4b91bf756759d0d7f9b3532fff12047",
+  "compatible_module_sha256": "f17dd0ee8969dc242df34195df7335e4c53f704d6ba24a41f8d3174c832e1760",
+  "unchanged_kernel_Image_sha256": "51c8f8f7bf6145918498354a1f055093a159f57e510a32141d19081091743979",
+  "unchanged_kernel_components": 22,
+  "kernel_audio_initializers": false,
+  "kernel_never_deploy_reason": "Old initramfs; no fresh trial bindings",
+  "cases": {
+    "firmware_cpu_map": 22,
+    "firmware_close_proxy": 57,
+    "factory_host_map_proxy": 35,
+    "factory_irq_channels": 102,
+    "exact_kernel_irq_operations": 512,
+    "public_CPU_map_replay": 22,
+    "public_CLI_rejection_tests": 8
+  },
+  "public_replay": {
+    "source_sha256": {
+      "tools/owner-audio/check_aproc_cpu_map.py": "9b07929feeba1a6cca252551eeaf3ef372adb3b2a3cc5c88a7d42c271551b13c",
+      "tools/owner-audio/test_aproc_cpu_map.py": "771d7cd9f68d657268a979d611cb384ad9339fde8af4a83d649bee2352bdb240"
+    },
+    "python_version": "3.9.6",
+    "unicorn_version": "2.1.4",
+    "requires_owner_supplied_pinned_payload": true,
+    "vendor_payload_included": false,
+    "proof_matches_reference_except_source_identity_and_runtime_metadata": true,
+    "existing_output_preserved": true,
+    "optimized_execution_refused": true,
+    "CP15_effects_modeled": true,
+    "instruction_budget_per_case": 100000
+  },
+  "proof_sha256": {
+    "cpu_map": "a7a1e0d99076bae8649684ae4ddce166ceaef19c2bd7fc9d117f8aacc02b72c4",
+    "firmware_close_proxy": "7438aadc78fb2cc9a3bd5d840fb51c842a62c48e70c64be548aa7aa3b2498917",
+    "host_map_proxy": "ba28857fde08ed1e7b82f51e8cc7c71f7a4c03e5bc8520b9fcc5efd7efbade29",
+    "factory_irq_channels": "38662e5b75267ae6aeb086c9eb1bfb29542c81ea539f2ac98e74560b4fc2e932",
+    "kernel_irq_channels": "783bfd4c99d9df7a1599a15f2ba5efdd16d7ffe3a2b4157b895c4fa8818e3724",
+    "public_cpu_map_replay": "2919ac06371b9785caf8b024a05561670fa3cebe5ea755a25d6f908a4941d77c"
+  },
+  "private_manifest_sha256": {
+    "cpu_map": "9025d5b6b5a448736a3357b72221e187bfa5a8bbe0a4a8bd9bfb76d196974a93",
+    "firmware_close_proxy": "e9afea608488eabf27830bd1fe9b7877ad84f1dd6ed76d77d01d226b2cf74e5a",
+    "host_map_proxy": "48e320e5aada8718f675be91267ec4d60cf84d4e8458a366bd7976f33d0c85ae",
+    "host_replay": "d75010a0b2c7c76c7e5645c6fb9c75d23055e7f5c3057737e80a07ddaf3be17d",
+    "irq_channels": "091ffde784537300c36569e7c564998f6affef921bb0a26468afbd0d698a05d3",
+    "irq_provenance": "46ea4b04241c2a0b2cea313a47bf48a4b94c9566382041e5f5c33956c2b42773"
+  },
+  "CPU_map": {
+    "TTBR": "0x00928000",
+    "descriptors_compared_per_prefix": 4096,
+    "actual_table_stores_per_prefix": 4163,
+    "peripheral_port_CP15_value": "0xf000000b",
+    "port_section_address_bits_identity_within_APROC": true,
+    "host_physical_alias_established": false,
+    "exact_CPU_subtype_identified": false,
+    "model": "CP15/cache/TLB effects and RAM placement; no SoC bus translation model"
+  },
+  "worker_close": {
+    "types": [
+      6,
+      7,
+      8,
+      22,
+      9
+    ],
+    "actual_selected_cleanup_through_ack": true,
+    "port_rearm_after_all_five_acks_observed_in_model": true,
+    "prior_worker_history_simulated": false,
+    "lane_request_helper_offset": "0x00000f08",
+    "lane_completion_semantics_verified": false
+  },
+  "read_proxy": {
+    "type": 1,
+    "command": 1,
+    "words": 4,
+    "host_header": "0x00000101",
+    "host_trigger": "0xf0008920",
+    "reply_words": [
+      "0xf000880c",
+      "0xf0008810",
+      "0xf0008814",
+      "0xf0008818"
+    ],
+    "callback_has_sequence_or_echo": false,
+    "atomic_target_snapshot": false,
+    "shared_by_both_incoming_channels": true,
+    "host_different_writer_semaphores": true,
+    "fixed_scheduling_delay_is_completion": false,
+    "demonstrated_missing_checks": [
+      "Stale four-word response",
+      "Mixed response",
+      "Fifth-word overread",
+      "Zero-count request still submits",
+      "Unaligned target accepted",
+      "Busy exhaustion still overwrites request"
+    ],
+    "host_pending_clear_and_response_visibility_relation_verified": false
+  },
+  "IRQ_channels": [
+    {
+      "source": 0,
+      "linux_irq": 194,
+      "BIM_MISC2_bit": 26,
+      "source_ack_register": "0xf00081b8",
+      "source_ack_value": "0x80"
+    },
+    {
+      "source": 1,
+      "linux_irq": 195,
+      "BIM_MISC2_bit": 27,
+      "source_ack_register": "0xf00081b8",
+      "source_ack_value": "0x100"
+    },
+    {
+      "source": 2,
+      "linux_irq": 196,
+      "BIM_MISC2_bit": 28,
+      "source_ack_register": "0xf00081b8",
+      "source_ack_value": "0x200"
+    },
+    {
+      "source": 3,
+      "linux_irq": 197,
+      "BIM_MISC2_bit": 29,
+      "source_ack_register": "0xf00081b8",
+      "source_ack_value": "0x400"
+    }
+  ],
+  "IRQ_limits": [
+    "Factory registrations use IRQF_SHARED",
+    "Channels0/2 share37 consumers with some source0 direct argument reads",
+    "Post-close delivery is injected, not a physical occurrence",
+    "Source3 producer remains unidentified",
+    "GIC uses descriptor hwirq; BIM uses irq; live domain mapping not observed",
+    "Source ack, aggregate cleanup and GIC delivery are separate",
+    "No producer stop or physical outstanding-transfer completion established"
+  ],
+  "evidence_hygiene": {
+    "historical_mutable_loader_sidecar_rewritten": true,
+    "previous_same_path_bytes_not_authoritatively_recoverable": true,
+    "compatible_module_and_frozen_trial_artifacts_unchanged": true,
+    "corrected_host_replay_proof_identical": true,
+    "preserved_file_snapshots": 80,
+    "corrected_replay_outputs_isolated": true,
+    "historical_dependency_exceptions": [
+      {
+        "scope": "IRQ prose-audit log input",
+        "original_expected_sha256": "80dc7c254a21c0873294d697af8fde45a7bc159dc20bf5e241875a2174980b73",
+        "finalized_current_sha256": "aad3a472a348bfdc5cc3b4113378038d4d4d681cd8d4b2b029a59533bec2bc48",
+        "historical_bytes_recovered": false,
+        "historical_binding_verified": false,
+        "finalized_input_independently_revalidated": true,
+        "executable_cases_affected": false
+      }
+    ],
+    "independent_log_provenance_audit": {
+      "method": "static disassembly replay",
+      "instructions": 120,
+      "log_senders": 5,
+      "direct_mailbox_writes": 15
+    },
+    "previous_published_checkpoint_manifest_unchanged": true
+  },
+  "reproducibility": {
+    "public": "Pinned-payload CPU-map checker and payload-free CLI tests",
+    "private": "Other factory/kernel harnesses require separately held exact inputs and archives",
+    "hashes": "Identify artifacts; not a substitute for access or physical validation"
+  },
+  "next_requirements": [
+    "Complete ownership of both incoming request streams and shared replies",
+    "Aligned read windows with understood read effects and fresh bounded completion",
+    "Per-lane disable/completion plus IRQ rearming exclusion and final cache ordering",
+    "All four host action-chain lifetimes and source3 producer",
+    "Separately bound mute-only physical trial when owner is available"
+  ],
+  "previous_checkpoint": "mg186-audio-mute-2026-11-29.json"
+}

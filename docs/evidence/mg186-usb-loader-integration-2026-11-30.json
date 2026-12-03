@@ -1,0 +1,231 @@
+{
+  "format": "MG186-JOINED-USB-LOADER-INTEGRATION-EVIDENCE-1",
+  "status": "PASS_OFFLINE_BUILD_AND_SCOPED_COMPILED_LOADER_MODELS",
+  "TV_access": false,
+  "deployed": false,
+  "launch_ready": false,
+  "publication": {
+    "joined_public_generator_copied": true,
+    "current_public_generator": {
+      "path": "tools/owner-trial/generate_lowlog_loader.py",
+      "bytes": 26965,
+      "sha256": "fb04f89bd9345f8cb753bad9448c60b93756da4270ddba2dcffbf8d7b38c8a22"
+    },
+    "test": {
+      "path": "tools/owner-trial/test_generate_usb_loader.py",
+      "bytes": 9046,
+      "sha256": "8527866f20e4ccd04792359084bae4db3641144464d0ba0ada61bc1634e374b9"
+    },
+    "local_only": true,
+    "note": "Public-source location updated locally; no remote push or deployment."
+  },
+  "source": [
+    {
+      "path": "private/audio-usb-loader-integration-2026-11-30/generate_lowlog_loader.py",
+      "bytes": 26965,
+      "sha256": "fb04f89bd9345f8cb753bad9448c60b93756da4270ddba2dcffbf8d7b38c8a22"
+    },
+    {
+      "path": "private/audio-usb-loader-integration-2026-11-30/owner_handoff_lowlog_usb.c",
+      "bytes": 34769,
+      "sha256": "76d6b1c46be85bd6a9dd7108922f70a62ccc43ad9fb4343bee4ca4e93aa057dd"
+    },
+    {
+      "path": "tools/owner-handoff/owner_handoff.c",
+      "bytes": 23845,
+      "sha256": "069d402add433b0a64d770ca8392aa5405697435df9b1e79d00b7103ab1c54c5"
+    }
+  ],
+  "plan": {
+    "path": "private/audio-usb-loader-plan-2026-11-30/manifest.json",
+    "bytes": 3184,
+    "sha256": "de66783df1a39dc2531ccd995a3175a68a414f84da9c8848aaf69d0211cb9e12"
+  },
+  "generation": {
+    "normal_test_methods": 10,
+    "optimized_test_methods": 10,
+    "unique_test_methods": 10,
+    "generated_C_execution_cases": 0,
+    "identity": {
+      "path": "private/audio-usb-loader-integration-2026-11-30/generator-tests.json",
+      "bytes": 3204,
+      "sha256": "e96518ba4a58d8ef939c8b2ee2fa9f5dc35fb9def73a716f0b1ffba89bc04f0c"
+    },
+    "manifest": {
+      "path": "private/audio-usb-loader-integration-2026-11-30/manifest.json",
+      "bytes": 3200,
+      "sha256": "be657d8cb54519feb2eba02d9f5f78b5ef20a74d2522e6dd206ca216d7dc2ab4"
+    },
+    "default_output_sha256": "a5920d35438bb8991d7ab43b9f554486f99047ab88a263a66678aed0fb55f4f9",
+    "existing_xhci_fixture_sha256": "bec95bfd56191f85c92ac2e7dab491903163f1da17cafff3154b1862354574e9",
+    "fixture": {
+      "usb_budget_ns": 25000000,
+      "xhci_max_polls": 1000000,
+      "musb_max_polls": 128,
+      "expected_musb_mask": 2
+    },
+    "public_tests": {
+      "cases_per_mode": 22,
+      "modes": [
+        "normal",
+        "Python -O"
+      ],
+      "record": {
+        "path": "private/audio-usb-loader-public-generation-2026-11-30/result.json",
+        "bytes": 1195,
+        "sha256": "818e7ee8b460c407654cd7d4b90edb562bec2ed2032dbf61ec4016b257f2fac3"
+      },
+      "manifest": {
+        "path": "private/audio-usb-loader-public-generation-2026-11-30/manifest.json",
+        "bytes": 1041,
+        "sha256": "3ae20ef6147720ffa7c05c740fce72a9ece310b86fb376d8120a6a5ab80d16c8"
+      }
+    }
+  },
+  "source_review": {
+    "status": "No concrete source defect found",
+    "identity": {
+      "path": "private/audio-usb-loader-review-2026-11-30/review.json",
+      "bytes": 5106,
+      "sha256": "77353198de0131db7c3f4b170c2c002d22623bfe9b8bfc3aae16824423e7789b"
+    },
+    "scope": "Read-only source review; no test/build/model rerun by that reviewer."
+  },
+  "build": {
+    "status": "BUILT_OFFLINE_NOT_LOADED",
+    "module": {
+      "path": "private/audio-usb-loader-integration-build-2026-11-30/arm/owner_handoff_usb_trial.ko",
+      "bytes": 828668,
+      "sha256": "bff679e50fdbcec62097a95bbb797a48b2cce03d51ebd070f8543ceebb6902ba"
+    },
+    "build_result": {
+      "path": "private/audio-usb-loader-integration-build-2026-11-30/arm/build-result.json",
+      "bytes": 9207,
+      "sha256": "375b393e110e75e39e3c7edda5753ed4e074e927e74d45b8301c254e1f0e2fd9"
+    },
+    "translation_units": 17,
+    "components": [
+      "owner_handoff_lowlog_usb",
+      "terminal_clock",
+      "terminal_clock_linux",
+      "xhci_binding_linux",
+      "xhci_profile_linux",
+      "xhci_static_mapping_linux",
+      "xhci_io_linux",
+      "xhci_halt",
+      "usb_binding_prepare",
+      "usb_binding_linux",
+      "usb_module_profile_linux",
+      "usb_static_mapping_linux",
+      "musb_io_linux",
+      "usb_controller_snapshot",
+      "usb_terminal_sequence",
+      "usb_qmu_stop",
+      "usb_dma_abort"
+    ],
+    "compiler": "GCC 4.8.5 ARM32",
+    "component_flags": [
+      "-mlong-calls",
+      "-Werror",
+      "-Wframe-larger-than=1024"
+    ],
+    "prepared_config_sha256": "898ebffead9af747e54d59ba5c12c9a4fde603c7835e4aa8aecfa1b8eb312863",
+    "exact_stock_config": false,
+    "active_config_delta": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "verified_stock_exports": 54,
+    "stock_exports": {
+      "path": "private/audio-usb-loader-integration-build-2026-11-30/stock-import-bindings.json",
+      "bytes": 6364,
+      "sha256": "f28276bb35022e461d96795218fc59d23ff8e9552890fb250f68f1209e2757ec"
+    },
+    "profiles": [
+      {
+        "path": "private/audio-usb-loader-integration-build-2026-11-30/arm/xhci-profile.inc",
+        "bytes": 18249,
+        "sha256": "ddb2c0d4528c5959a74cc0b7029aedbde9e8bcebbd6ec6019f1f6bae44c6a5bc"
+      },
+      {
+        "path": "private/audio-usb-loader-integration-build-2026-11-30/arm/usb-profile.inc",
+        "bytes": 16841,
+        "sha256": "f0ebbaf2262890a1cb5bb457ac077455bd872e94cc60046f7662677c3e424099"
+      }
+    ],
+    "manifest": {
+      "path": "private/audio-usb-loader-integration-build-2026-11-30/manifest.json",
+      "bytes": 41415,
+      "sha256": "0bfef05e3ac2a94f3d8d506e9a1cddb742505a5f191302c4cbdb0eadc14145e1"
+    }
+  },
+  "component_executable_parity": {
+    "status": "PASS_16_COMPONENT_EXECUTABLE_AND_RELOCATION_PARITY",
+    "dependency_components": 16,
+    "identity": {
+      "path": "private/audio-usb-loader-integration-build-2026-11-30/executable-parity.json",
+      "bytes": 34178,
+      "sha256": "803b3258829221ccbe1d6ab65d15cd9ee0f83182ec4422efc76f7b8df3d07aad"
+    },
+    "scope": "Every executable section byte and symbolic relocation target; object debug identities can differ."
+  },
+  "actual_arm": {
+    "status": "PASS",
+    "cases": 146,
+    "groups": 73,
+    "maximum_instructions": 563,
+    "proof": {
+      "path": "private/audio-usb-loader-integration-arm-2026-11-30/proof.json",
+      "bytes": 399668,
+      "sha256": "042e6f738c4208001558496c2418218eff7ae34c907ad9a691d6ea3aa1739747"
+    },
+    "checker": {
+      "path": "private/audio-usb-loader-integration-arm-2026-11-30/check-control-flow.py",
+      "bytes": 30089,
+      "sha256": "de39155c21fab0e794bac42eb4c578916f4070653bcc610603dd5383d47fd0b0"
+    },
+    "manifest": {
+      "path": "private/audio-usb-loader-integration-arm-2026-11-30/manifest.json",
+      "bytes": 1120,
+      "sha256": "4248ac4d6b1a9e80affc4ef06960aa38078bf8aac2173609001ff7455316bc99"
+    },
+    "independent_review": {
+      "path": "private/audio-usb-loader-review-2026-11-30/model-review.json",
+      "bytes": 8235,
+      "sha256": "d3be220d01780615ef6640fc862d5c26415ad0b74c913d56f0e8d8af4fa471c6"
+    },
+    "scope": "Actual generated-loader guard, cleanup, abort-table installation, terminal dispatch and raw park. Component/kernel APIs modeled. Starts at already-admitted init offset0xb6c and stops before MMU/cache jump0xccc. No whole boot or actual CPU/controller operation.",
+    "provenance": "Final proof is byte-identical preservation of reviewed development run, not a second test run."
+  },
+  "limits": [
+    "No actual CPU shutdown, controller halt, physical watchdog recovery, handoff or whole boot is established by this checkpoint.",
+    "Private joined mode covers only the bound xHC and registered MUSB slot1; omitted controllers and other DMA masters are not idle claims.",
+    "MUSB EMPTY1 is observation-only; no aggregate success or complete-controller shutdown follows.",
+    "Precommit cleanup self-pin/init return0 preserves residency on unconfirmed cleanup; it is retained failure.",
+    "One shared deadline does not interrupt hardware stalls or bound sleeping precommit operations.",
+    "Ordinary DMA bus drain, safe memory reclamation, owner audio and launch readiness remain unresolved.",
+    "Exceptional self-pin fault injection proves residency preservation only; residual device locks can remain owned by the init task. Safe task-exit recovery or restored device state is not established. Normal HELD releases are infallible under their supported contract."
+  ]
+}

@@ -1,0 +1,39 @@
+:name: MG186 owner-kernel boot check
+# Boots the CI-built owner zImage (USB=y, eMMC-trimmed) on the Mg186Star board
+# model and verifies it reaches the marker init's early userspace print.
+$bin ?= @tools/owner-handoff/kernel-build/zImage-owner-usb-builtin
+$dtb ?= @tools/owner-handoff/kernel-build/stock.dtb
+
+include @tools/owner-handoff/renode/Mg186Timer.cs
+include @tools/owner-handoff/renode/Mg186Serial.cs
+mach create
+machine LoadPlatformDescription @tools/owner-handoff/renode/board.repl
+include @tools/owner-handoff/renode/Mg186Star.cs
+machine LoadPlatformDescription @tools/owner-handoff/renode/star.repl
+
+sysbus LoadBinary $bin 0x10000
+sysbus LoadBinary $dtb 0x01000000
+# ARM boot shim at 0x0: r0=0; r1=~0; r2=dtb(0x01000000); pc=kernel(0x10000)
+sysbus WriteDoubleWord 0x0  0xe3a00000
+sysbus WriteDoubleWord 0x4  0xe3e01000
+sysbus WriteDoubleWord 0x8  0xe59f2000
+sysbus WriteDoubleWord 0xc  0xe59ff000
+sysbus WriteDoubleWord 0x10 0x01000000
+sysbus WriteDoubleWord 0x14 0x00010000
+cpu PC 0
+logLevel 3
+
+cpu AddHook 0xc000873c "address = int(self.GetRegister(0).RawValue) - 0xc0000000; path = ''.join(map(chr, machine.SystemBus.ReadBytes(address, 16))).split(chr(0))[0]; print('exec request: ' + path)"
+emulation RunFor "48.0"
+uart0 Output
+python """
+out = monitor.Machine['sysbus.uart0'].Output
+need = 'MG186: owner-built Linux reached early userspace.'
+if need in out:
+    print('RENODE_BOOT_CHECK: PASS (reached early userspace)')
+else:
+    print('RENODE_BOOT_CHECK: FAIL (no early-userspace marker)')
+    print('---- last 400 chars of console ----')
+    print(out[-400:])
+"""
+quit

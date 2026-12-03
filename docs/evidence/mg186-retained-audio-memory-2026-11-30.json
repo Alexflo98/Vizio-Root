@@ -1,0 +1,224 @@
+{
+  "format": "MG186-FIXED-RETAINED-AUDIO-MEMORY-1",
+  "status": "IMPLEMENTED_OFFLINE_NATIVE_OBJECT_BUILD_NOT_A_LIVE_TAKEOVER",
+  "local_only": true,
+  "TV_access": false,
+  "sound": false,
+  "owner_Image_changed": false,
+  "live_allocation_binding_proved": false,
+  "feeder_notification_lease_implemented": false,
+  "sources": [
+    {
+      "path": "tools/owner-audio/retain_dtb.py",
+      "bytes": 10274,
+      "sha256": "e1b30dfe046d10c1eb4d09433618a61cc02368045ebacbd413beafbc6a80bf34"
+    },
+    {
+      "path": "tools/owner-audio/test_retain_dtb.py",
+      "bytes": 9426,
+      "sha256": "7c72c6f83d6f059555aa2ab87484059334743a841e064ebf9c4ef439a27fa57a"
+    },
+    {
+      "path": "tools/owner-audio/kernel/owner_aproc_retained_ram.h",
+      "bytes": 3520,
+      "sha256": "da3d746849a56dfc55185b9484e21b36718e25e383489611190aa656b497dcb4"
+    },
+    {
+      "path": "tools/owner-audio/kernel/aproc_retained_ram_owner.inc",
+      "bytes": 10635,
+      "sha256": "a6695bc8e3ca6de0f0172a6ed90800706936adce5f0264621a1bb0e9412c3e9f"
+    },
+    {
+      "path": "tools/owner-audio/kernel/owner_aproc_retained_ram_init.c",
+      "bytes": 419,
+      "sha256": "a5273b783bfa71d2ad36a6e174369e2278b239cc9ab2565697c09760209d6fe4"
+    },
+    {
+      "path": "tools/owner-audio/kernel/install_ram.py",
+      "bytes": 4072,
+      "sha256": "cae4979bb89b977c5c408c96e62c2f985db8054871ebbfaf3e743324d687674e"
+    },
+    {
+      "path": "tools/owner-audio/kernel/test_install_retained_ram.py",
+      "bytes": 5553,
+      "sha256": "34abc3626a3c9db478f7564cd79e9d4f8cb1a2dbd06c3fd91dea11be8aeb1bdf"
+    },
+    {
+      "path": "tools/owner-audio/test_aproc_retained_ram.c",
+      "bytes": 17364,
+      "sha256": "74384a3bfd37ac7c73d3bfac07543fc7f05bfb511390c8ec0d0e2a95ce5c75cb"
+    },
+    {
+      "path": "tools/owner-audio/tests/retained_ram_platform.h",
+      "bytes": 2814,
+      "sha256": "2b92a0465a4401a90e15cdd5dec29545c933ce3416d30ab31177076fd81828ad"
+    },
+    {
+      "path": "tools/owner-audio/reserve_dtb.py",
+      "bytes": 12273,
+      "sha256": "2e212454ee22f9cadeb66d12ee14ae9a3709bee2fb309cb882ebf9aa169af872"
+    },
+    {
+      "path": "tools/owner-audio/kernel/aproc_ram_owner.inc",
+      "bytes": 8725,
+      "sha256": "7a224b7e682850536ac906502a47f542957ffbb0dcbd075fe07342f75f2102e3"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "private/audio-retained-dtb-2026-11-30/report.json",
+      "bytes": 1402,
+      "sha256": "3ff45ed6a6f988545a8b17c4541c1e8157cd1a6322da97f9530724c81d19b642"
+    },
+    {
+      "path": "private/audio-retained-dtb-2026-11-30/manifest.json",
+      "bytes": 2623,
+      "sha256": "4bae8926afb29134b09f8a5d62767c80b3dd1cf97dc1ba8512b16104f631faae"
+    },
+    {
+      "path": "private/audio-retained-dtb-review-2026-11-30/review.json",
+      "bytes": 5545,
+      "sha256": "37ae9c83fc41ebb37b5e1e90c4c605faf44e6815248a4507434f160ab4eb2ece"
+    },
+    {
+      "path": "private/audio-retained-dtb-review-2026-11-30/manifest.json",
+      "bytes": 194,
+      "sha256": "8113511e25569314add4200a2f2ffdbc4bfdf93233342687e6b2d2275705c5ae"
+    },
+    {
+      "path": "private/audio-retained-ram-native-2026-11-30/report.json",
+      "bytes": 1804,
+      "sha256": "d80b7c074a5010de9dacc66f18dd0614a6cf2780163fcff9dc38b4b9a1f3d120"
+    },
+    {
+      "path": "private/audio-retained-ram-native-2026-11-30/manifest.json",
+      "bytes": 10096,
+      "sha256": "7ca9b749da5bd7f9ab7808a8754d49cd8616475e1bb940f33a3e5e6c25b05fe5"
+    },
+    {
+      "path": "private/audio-retained-ram-native-review-2026-11-30/review.json",
+      "bytes": 8911,
+      "sha256": "2d7ea48dde23523a9e592866936c9d97f59752cc72d9b35a9cd052e6c5588166"
+    },
+    {
+      "path": "private/audio-retained-ram-native-review-2026-11-30/manifest.json",
+      "bytes": 194,
+      "sha256": "4548f65a76b2fa8cddb07aec1c8a3b1c09630c5252164d3c364810ab61c6b053"
+    },
+    {
+      "path": "private/audio-retained-ram-build-2026-11-30/arm/build-result.json",
+      "bytes": 15885,
+      "sha256": "dd2c96e287d2fa119ecdc7ea6a8f4d0d0971f8a880e5558d7ad7e739efde87a8"
+    },
+    {
+      "path": "private/audio-retained-ram-build-2026-11-30/artifacts-check.json",
+      "bytes": 5537,
+      "sha256": "a63fbc5856df6a275dc67a595a21881bcc02a263c9836c541936375e827cd268"
+    },
+    {
+      "path": "private/audio-retained-ram-build-2026-11-30/manifest.json",
+      "bytes": 9253,
+      "sha256": "55154c4ebe60626015e3d7e60faed8f5c9d7b8c96abccc22db2655e5d320cf8c"
+    },
+    {
+      "path": "private/audio-mixer-host-address-addendum-2026-11-30/report.json",
+      "bytes": 6758,
+      "sha256": "80e78d5cedfb297bbed744d63556d9e912be7ea19700ddae12f8529ffda9beea"
+    },
+    {
+      "path": "private/audio-mixer-host-address-addendum-2026-11-30/manifest.json",
+      "bytes": 466,
+      "sha256": "ea6747a17176338d68fb4189d2689b8ef17bc96ac0ca9c7ba69bab4fc03e12f4"
+    }
+  ],
+  "validation": {
+    "DTB_groups_per_mode": 13,
+    "DTB_modes": [
+      "normal Python",
+      "optimized Python"
+    ],
+    "native_host_cases": 90,
+    "native_host_modes": [
+      "ASan+UBSan O1",
+      "O2",
+      "TSan O1"
+    ],
+    "retained_installer_cases_per_mode": 46,
+    "retained_installer_modes": [
+      "normal Python",
+      "optimized Python"
+    ],
+    "cold_host_regressions": 88,
+    "cold_installer_regressions": 15,
+    "older_Image_fixed_boot_cases": 4,
+    "older_Image_PFN_checks_per_case": 4168,
+    "older_Image_scope": "Actual older Image boot/memblock fragments with modeled state; not new retained native body or full boot.",
+    "native_ARM_objects_compiled": true,
+    "native_ARM_objects_executed": false,
+    "cold_functions_compared": 10,
+    "cold_functions_raw_identical": 7,
+    "other_cold_functions": "Same instruction layout with verified local branches, string relocations and four exact named BSS offsets; no inlining differences.",
+    "GPL_exports_verified": 6,
+    "separate_registration_entry_bytes": 196,
+    "ABI_schema_values_strings": 18,
+    "prepared_config_differences": 6,
+    "previous_input_identities_unchanged": 11
+  },
+  "ARM_objects": [
+    {
+      "path": "private/audio-retained-ram-build-2026-11-30/arm/of_reserved_mem-cold.o",
+      "bytes": 83152,
+      "sha256": "84776e9f6959d465b4e1e7d2873977175ce2c03cbf812717910f315e88ba7a42"
+    },
+    {
+      "path": "private/audio-retained-ram-build-2026-11-30/arm/of_reserved_mem.o",
+      "bytes": 99824,
+      "sha256": "90d7aa4edc3bde8db6a149213c5597b746e731a4ae7188fceed24ebdc9d0aafd"
+    },
+    {
+      "path": "private/audio-retained-ram-build-2026-11-30/arm/owner_aproc_retained_ram_init.o",
+      "bytes": 14308,
+      "sha256": "1ce3427f4b06ab75fc21769f83da80ac0c0cfea30089509c5ee0b0663bc96e83"
+    },
+    {
+      "path": "private/audio-retained-ram-build-2026-11-30/arm/combined.o",
+      "bytes": 125940,
+      "sha256": "8db9716280648eaf01aad2666847bcd67398f9ba34a62861d3defe9de887c855"
+    },
+    {
+      "path": "private/audio-retained-ram-build-2026-11-30/arm/abi_layout.o",
+      "bytes": 4624,
+      "sha256": "00f01c41aec6917e55bc8fc369dec1984d04525fb178e3f36a6df9dc704118fc"
+    },
+    {
+      "path": "private/audio-retained-ram-build-2026-11-30/arm/owner_aproc_ram_init.o",
+      "bytes": 14252,
+      "sha256": "a909b37861137b1e53a9232037724ccb9beb07f3d3bd6278b9d0ceeede5ba43c"
+    }
+  ],
+  "contract": {
+    "pool_compatible": "owner,mg186-aproc-retained-ram-v1",
+    "consumer_compatible": "owner,mg186-aproc-retained-v1",
+    "consumer_path": "/owner-aproc-retained",
+    "base_alignment": 4096,
+    "base_min": 16777216,
+    "raw_alignment": 4,
+    "raw_min": 17071104,
+    "exclusive_end_max": 2147483648,
+    "view_extent": "raw only",
+    "resource_mapping_extent": "ceil(raw,4096)",
+    "boot_record": "phandle/base/raw/page-cover, written only by successful __init setup",
+    "release": "explicit all-users-stopped callback, retain resources on any failure"
+  },
+  "corrections": [
+    "Editor now rejects old u64 reserve-map values that truncate in this32-bit target, including size4GiB.",
+    "Earlier audio base65000000 was a supplied model candidate in the traced evidence chain, not a captured FBM allocation. Static size1047c00 is grounded."
+  ],
+  "remaining": [
+    "Current stock backing provenance and complete page-cover lifetime/alias contract",
+    "Genuine complete feeder/lifecycle exclusion, bounded host-shadow drain and notification transfer",
+    "Native ordered shared/PCM IO, routing/gain/output control and recovery",
+    "Whole handoff peripheral DMA protection and fresh assembled boot package",
+    "Final full-kernel link/boot, physical ownership/cache verification and speaker playback"
+  ]
+}

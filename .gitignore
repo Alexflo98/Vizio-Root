@@ -1,0 +1,22 @@
+private/
+private-files/
+*.pem
+*.key
+*.snap
+*.utv
+*.bin
+*.img
+*.raw
+*.sqlite*
+config.json
+.env*
+*credential*
+*token*
+*keystore*
+*authorized_keys*
+*id_ed25519*
+*host_ed25519*
+__pycache__/
+*.pyc
+# Locally generated diagnostics with board/run-specific handoff metadata.
+tools/owner-handoff/kernel-build/zImage-v505-g9-*-diagnostic

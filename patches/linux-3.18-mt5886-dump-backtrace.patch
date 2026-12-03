@@ -1,0 +1,22 @@
+--- a/arch/arm/kernel/traps.c
++++ b/arch/arm/kernel/traps.c
+@@ -185,7 +185,8 @@
+ }
+ 
+ #ifdef CONFIG_ARM_UNWIND
+-#if (defined(CC_S_PLATFORM)||defined(SIG_TRACER_ENABLED))
++#if defined(CONFIG_MACH_MT5886) || \
++    defined(CC_S_PLATFORM) || defined(SIG_TRACER_ENABLED)
+ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk)
+ #else
+ static inline void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk)
+@@ -233,7 +234,8 @@
+ 		c_backtrace(fp, mode);
+ }
+ #endif
+-#if (defined(CC_S_PLATFORM)||defined(SIG_TRACER_ENABLED))
++#if defined(CC_S_PLATFORM) || defined(SIG_TRACER_ENABLED) || \
++    (defined(CONFIG_MACH_MT5886) && defined(CONFIG_ARM_UNWIND))
+ EXPORT_SYMBOL(dump_backtrace);
+ #endif
+ 

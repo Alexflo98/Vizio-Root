@@ -1,0 +1,95 @@
+{
+  "schema": "mg186-xhci-halt-checkpoint-v1",
+  "date": "2026-11-30",
+  "status": "HOST_AND_ACTUAL_ARM_KERNEL_OBJECT_MODELS_PASS; NO_LIVE_BACKEND",
+  "sources": {
+    "xhci_halt.c": "7224c36c875812dbabf6d4e063b1ccb7e87460c404982bbc44631c46214e132a",
+    "xhci_halt.h": "60d93a3223e1b2f2642ed61bf5b3aaae38a04947dd4b0cbc2600cf99b7d5fe58",
+    "test_xhci_halt.c": "fb2e8cee74b12654fc3b532e3f83cefdbf47132864208c629053dba55cd81799"
+  },
+  "semantics": {
+    "register_offsets": {
+      "command": 0,
+      "status": 4
+    },
+    "irq_enable_mask": "0x40c",
+    "command_action_refusal_mask": "0x382",
+    "status_transition_refusal_mask": "0xb00",
+    "writes_max": 1,
+    "local_allowance_ns": 16000000,
+    "local_epoch": "Valid post-command-write clock sample",
+    "shared_deadline": "Absolute caller deadline covers all preparation/IO/final checks; earlier expiry wins.",
+    "max_polls_allowed": 1000000,
+    "no_delay_helper": true,
+    "final_command_readback_and_time_check": true,
+    "failure_cleanup": "No retry, restore, free or vendor software STOPPED update; resources remain retained."
+  },
+  "validation": {
+    "sanitized_host": {
+      "cases": 149,
+      "checks": 6391
+    },
+    "optimized_host": {
+      "cases": 149,
+      "checks": 6391
+    },
+    "actual_kernel_object_QEMU": {
+      "cases": 149,
+      "checks": 6391,
+      "object_sha256": "7079948286ea7c6a119d1c8370a41c86940b65cfc3263809cfd0a0bf317fb4fa",
+      "harness_sha256": "7add9acb51d3a7f990aeb1a50c729524618e3cf602c182b98cc384f7ba1b936d",
+      "only_memory_and_libgcc_support_imports": true
+    },
+    "kernel_compiler": "GCC4.8.5",
+    "prepared_config_sha256": "898ebffead9af747e54d59ba5c12c9a4fde603c7835e4aa8aecfa1b8eb312863",
+    "exact_stock_config": false,
+    "active_config_delta": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "protected_inputs_unchanged": true,
+    "host_evidence_sha256": "091a1d418819a6f927ae19be48cfab2792842cfa811d960d652385802d0eff8f",
+    "archived_semantics_review_sha256": "5021f82fa9d32d1c2817ab7b029b2afccd0dbd57dbf7d74a864d883bb665c7d4",
+    "independent_review_manifest_sha256": "4af426997c0166ec4382082d7b909da08e662850426181a948f962051bf1f49d",
+    "kernel_build_manifest_sha256": "96e0446dc0453d6656adb7b6bbb80734c6b4c9da0b418045db0afcf2c5ec354e"
+  },
+  "claims": {
+    "TV_access": false,
+    "hardware_MMIO": false,
+    "live_IO_backend": false,
+    "hardware_halt_verified": false,
+    "loader_integrated": false,
+    "complete_DMA_coverage": false,
+    "owner_audio_playback": false
+  },
+  "limits": [
+    "Register/time callbacks are models; no kernel scheduler, bus, clock continuity or electrical power state is established.",
+    "Local16ms and finite poll bounds do not interrupt stalled callbacks; poll/shared expiry may refuse early.",
+    "Caller must establish actual terminal CPU/PM/access conditions and retain all device/HCD/ring/buffer/code/map lifetimes.",
+    "No whole-system drain or safe arbitrary-buffer reclamation follows from an xHC halted observation.",
+    "Existing MUSB5ms budget remains unchanged."
+  ],
+  "next": "Integrate retained xHCI binding, terminal-safe clock and real IO backend under reviewed access conditions; preserve terminal failure retention/recovery."
+}

@@ -1,0 +1,87 @@
+{
+  "TV_access": false,
+  "archives": [
+    {
+      "files": 30,
+      "manifest_sha256": "491dbcbf7dc231b12074c9dffabbc43d687fa2e86a25eb37c2233c6e15a8a46a",
+      "name": "audio-usb-controller-ownership-2026-11-30"
+    },
+    {
+      "files": 17,
+      "manifest_sha256": "dc234c0c21f3b48a3683edfd920666b89d45b7ac6e79047aafe92fd1c0329a96",
+      "name": "audio-usb-controller-plan-review-2026-11-30"
+    },
+    {
+      "files": 18,
+      "manifest_sha256": "d20ab76b4bbd2afc9d0a4daaae4e24ebf16d93b0554941221800fda5ec2ae179",
+      "name": "audio-stock-watchdog-writers-2026-11-30"
+    }
+  ],
+  "checkpoint_date": "2026-11-30",
+  "deployed": false,
+  "factory_code_executed": false,
+  "kernel_or_loader_changed": false,
+  "launch_ready": false,
+  "limits": [
+    "Static exact-byte and source contracts do not bind currently running controllers or threads.",
+    "Terminal integration is a selected design; its backend, budgets, mappings and recovery remain unverified.",
+    "USB exclusion does not establish Ethernet/MMC/other-bus-master inactivity.",
+    "Watchdog checker is selected identity checking, not complete writer enumeration or a suspension API."
+  ],
+  "new_counterexamples": [
+    "Candidate endpoint MMIO configuration precedes USB-core admission rejection.",
+    "Candidate timers can reenable accessibility and initialize QMU after an endpoint-lock snapshot.",
+    "Platform-remove wrapper frees QMU rings before USB-core teardown.",
+    "Two same-endpoint enabled TX channels can defeat sequential debug-checked aborts.",
+    "Stock watchdog feeders reload counters while scheduling continues; hardware disable is not feeder suspension."
+  ],
+  "overall_completion_percent": null,
+  "ownership_checks": {
+    "branches": 8,
+    "candidate_function_identities": 19,
+    "instruction_sites": 11,
+    "relocations": 17,
+    "stock_exports": 7
+  },
+  "schema_version": 1,
+  "scope": "Controller-wide writer/teardown review, terminal CPU exclusion design and watchdog static profile checker",
+  "selected_next_route": {
+    "boundary": "after checked CPU0 affinity, preferred hotplug-gated offlining/single-CPU witness, IRQ/FIQ masking and existing watchdog arm",
+    "early_feeder_stop_required": false,
+    "forbidden_after_destructive_attempt": [
+      "driver locks",
+      "sleeping",
+      "giveback",
+      "freeing stock resources",
+      "resuming stock"
+    ],
+    "operations": "prebound lifetime/MMIO mappings; terminal hardware observations; bounded raw callbacks only",
+    "required_loader_fixes": [
+      "check set_cpus_allowed_ptr return",
+      "require reviewed hotplug-gated route and CPU0-only witness",
+      "terminal failure path after attempted peripheral writes"
+    ],
+    "snapshot_decoder": "optional separately scoped validator, not proof of exclusion"
+  },
+  "sources_sha256": {
+    "tools/owner-handoff/owner_handoff.c": "069d402add433b0a64d770ca8392aa5405697435df9b1e79d00b7103ab1c54c5",
+    "tools/owner-handoff/verify_watchdog_profile.py": "1c6763b825c534c74b4c6e5c22fdd86969c83efe88f627059612f24fc791fb2b",
+    "tools/owner-modules/arm_veneers.py": "a533cf41e852e5c7ed29c3fde829256ac1b288e01dc5247852fc4f81366dd48e"
+  },
+  "terminal_cpu_checks": {
+    "electrical_cpu_poweroff_proven": false,
+    "instruction_and_call_checks": 14,
+    "stock_function_extents": 5
+  },
+  "watchdog_checks": {
+    "altered_module_refused": true,
+    "exact_input_modes": [
+      "normal Python",
+      "optimized Python"
+    ],
+    "existing_result_preserved": true,
+    "feeder_exclusion_proven": false,
+    "independent_review": "no concrete defect found",
+    "selected_functions": 8
+  }
+}

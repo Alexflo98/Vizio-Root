@@ -1,0 +1,495 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MG186 offline mute package input shapes, version1",
+  "$comment": "Shape validation is insufficient: assemble_mute.py enforces hashes, byte formats, cross-record identity, bounds, freshness, opcode sites, reservations and exact final DT policy. JSON pins require independent review, not self-approval. Every output remains launch_ready=false.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/build"
+    },
+    {
+      "$ref": "#/$defs/capture"
+    },
+    {
+      "$ref": "#/$defs/replay"
+    }
+  ],
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "$comment": "Runtime also requires a relative path without parent traversal or symlink components."
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 33554432
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "code_span": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "start",
+        "length",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "binding_site": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "enum": [
+            "log",
+            "log_end",
+            "entry",
+            "image_size",
+            "image_fnv32",
+            "log_quarter_plus512"
+          ]
+        },
+        "encoding": {
+          "enum": [
+            "u32le",
+            "arm_mov32",
+            "arm_add_r7_r9_pair"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "addend": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65536
+        }
+      },
+      "required": [
+        "role",
+        "encoding",
+        "offset",
+        "addend"
+      ],
+      "additionalProperties": false
+    },
+    "decompressor": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "mg186-mute-atag-off-v1"
+        },
+        "log_physical": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "heap_bytes": {
+          "const": 65536
+        },
+        "stack_bytes": {
+          "const": 4096
+        },
+        "code_spans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/code_span"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "binding_sites": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/binding_site"
+          },
+          "minItems": 6,
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "profile",
+        "log_physical",
+        "heap_bytes",
+        "stack_bytes",
+        "code_spans",
+        "binding_sites"
+      ],
+      "additionalProperties": false
+    },
+    "build": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "mg186-mute-build-v1"
+        },
+        "boot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+        },
+        "run": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "usb_trial": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "artifacts": {
+          "type": "object",
+          "properties": {
+            "image": {
+              "$ref": "#/$defs/artifact"
+            },
+            "kernel_symbols": {
+              "$ref": "#/$defs/artifact"
+            },
+            "config": {
+              "$ref": "#/$defs/artifact"
+            },
+            "initramfs": {
+              "$ref": "#/$defs/artifact"
+            },
+            "init": {
+              "$ref": "#/$defs/artifact"
+            },
+            "module": {
+              "$ref": "#/$defs/artifact"
+            },
+            "zimage": {
+              "$ref": "#/$defs/artifact"
+            },
+            "compressed_symbols": {
+              "$ref": "#/$defs/artifact"
+            },
+            "base_dtb": {
+              "$ref": "#/$defs/artifact"
+            },
+            "replay": {
+              "$ref": "#/$defs/artifact"
+            }
+          },
+          "required": [
+            "image",
+            "kernel_symbols",
+            "config",
+            "initramfs",
+            "init",
+            "module",
+            "zimage",
+            "compressed_symbols",
+            "base_dtb",
+            "replay"
+          ],
+          "additionalProperties": false
+        },
+        "decompressor": {
+          "$ref": "#/$defs/decompressor"
+        }
+      },
+      "required": [
+        "schema",
+        "boot_id",
+        "run",
+        "usb_trial",
+        "artifacts",
+        "decompressor"
+      ],
+      "additionalProperties": false
+    },
+    "ram_snapshot": {
+      "type": "object",
+      "properties": {
+        "boot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "module_loaded": {
+          "const": true
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "physical": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "length": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "retained": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "attempts": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "boot_id",
+        "module_loaded",
+        "profile",
+        "tag",
+        "physical",
+        "length",
+        "retained",
+        "attempts"
+      ],
+      "additionalProperties": false
+    },
+    "supplemental_span": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:/@-]{1,96}$"
+        },
+        "kind": {
+          "enum": [
+            "audio",
+            "module",
+            "other"
+          ]
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4294967295
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "start",
+        "length"
+      ],
+      "additionalProperties": false
+    },
+    "capture": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "mg186-mute-capture-v1"
+        },
+        "kind": {
+          "enum": [
+            "captured",
+            "rehearsal"
+          ]
+        },
+        "boot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+        },
+        "run": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "usb_trial": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "tag": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "captured_at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "expires_at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "artifacts": {
+          "type": "object",
+          "properties": {
+            "ram_cached": {
+              "$ref": "#/$defs/artifact"
+            },
+            "ram_uncached": {
+              "$ref": "#/$defs/artifact"
+            },
+            "memory_reg": {
+              "$ref": "#/$defs/artifact"
+            },
+            "usb_marker": {
+              "$ref": "#/$defs/artifact"
+            },
+            "osd_metadata_before": {
+              "$ref": "#/$defs/artifact"
+            },
+            "osd_metadata_after": {
+              "$ref": "#/$defs/artifact"
+            },
+            "osd_table_before": {
+              "$ref": "#/$defs/artifact"
+            },
+            "osd_table_after": {
+              "$ref": "#/$defs/artifact"
+            }
+          },
+          "required": [
+            "ram_cached",
+            "ram_uncached",
+            "memory_reg",
+            "usb_marker",
+            "osd_metadata_before",
+            "osd_metadata_after",
+            "osd_table_before",
+            "osd_table_after"
+          ],
+          "additionalProperties": false
+        },
+        "ram_before": {
+          "$ref": "#/$defs/ram_snapshot"
+        },
+        "ram_after": {
+          "$ref": "#/$defs/ram_snapshot"
+        },
+        "registers_before": {
+          "type": "object",
+          "patternProperties": {
+            "^0x[0-9a-f]{1,8}$": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          },
+          "additionalProperties": false,
+          "$comment": "Runtime derives the exact required MMIO and PGD address set from the raw table pointer; no extra/missing registers."
+        },
+        "registers_after": {
+          "type": "object",
+          "patternProperties": {
+            "^0x[0-9a-f]{1,8}$": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          },
+          "additionalProperties": false,
+          "$comment": "Runtime derives the exact required MMIO and PGD address set from the raw table pointer; no extra/missing registers."
+        },
+        "supplemental_spans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/supplemental_span"
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "schema",
+        "kind",
+        "boot_id",
+        "run",
+        "usb_trial",
+        "tag",
+        "captured_at",
+        "expires_at",
+        "artifacts",
+        "ram_before",
+        "ram_after",
+        "registers_before",
+        "registers_after",
+        "supplemental_spans"
+      ],
+      "additionalProperties": false
+    },
+    "replay": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "mg186-decompress-replay-v1"
+        },
+        "zimage_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "image_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "image_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 33554432
+        },
+        "decoder": {
+          "const": "actual-arm-do_decompress"
+        },
+        "verifier_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "schema",
+        "zimage_sha256",
+        "payload_sha256",
+        "image_sha256",
+        "image_bytes",
+        "decoder",
+        "verifier_sha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "mg186-xhci-binding-diagnostic-checkpoint-v1",
+  "date": "2026-11-30",
+  "status": "PRIVATE_PACKAGE_BUILT_AND_FULL_MODULE_MODELS_PASS; NOT_LOADED",
+  "sources": {
+    "owner_xhci_binding_diag.c": "ee740b8f7f3e788eaa615d7ca0e0279ebae0e5a9d17c6bc55784cae5a1856488",
+    "XHCI-BINDING-DIAGNOSTIC.md": "ae1c5be7ac85a2e40adfa4680a11042d0d48d48f831db0e48913510bf9ab4231"
+  },
+  "module": {
+    "name": "owner_xhci_binding_check",
+    "bytes": 234272,
+    "sha256": "6ad2df5b7a53f6b9a112d0212a09022e5d1809f7779cc57b385a2ba7f4a0a21e",
+    "vermagic": "3.18.25 SMP preempt mod_unload ARMv7 ",
+    "stock_export_records_verified": 21,
+    "package_manifest_sha256": "0d53514d5b2a789709e460403cd86574d2d554e6fb540f38fc0ff03a6fc5d245",
+    "build_manifest_sha256": "98bf3275b4f761581539b01f0a1fab95f58bfd46e7cb609bf4d0609613779820",
+    "private_vendor_bytes": true
+  },
+  "models": {
+    "full_module_cases": 24,
+    "normal_contract_cases": 23,
+    "out_of_contract_defensive_cases": 1,
+    "first_receipt_replay_cases": 5,
+    "maximum_instructions": 33738,
+    "maximum_stack_bytes_excluding_modeled_services": 316,
+    "candidate_instructions": 0,
+    "proof_sha256": "2ce26592273f6082d08b3aa8cbc299e9db550376a2589e60b136f51634e7ab93",
+    "manifest_sha256": "0ed563c41eab51f0fb569939ba0eece1473911ddf5596f62eb3d3d95fe7ffbdc",
+    "scope": "Actual complete module; PM, lock, reference, OF, string and receipt-format services modeled."
+  },
+  "semantics": [
+    "Exact run/profile admission and stock PM service/address gates; one trylock.",
+    "Prepare, immediately release, confirm no owned device/HCD references or lock, then release PM and wipe state before PASS receipt.",
+    "No module pin for the built-in driver and no fictitious owned mapping handle.",
+    "Unexpected cleanup uncertainty self-pins the diagnostic, records FAIL and preserves state; no forced unload or recovery claim."
+  ],
+  "claims": {
+    "TV_access": false,
+    "module_loaded": false,
+    "current_xhci_profile_verified": false,
+    "physical_binding_tested": false,
+    "runtime_PM_excluded": false,
+    "hardware_halt": false,
+    "audio_playback": false
+  },
+  "next": "A future scoped single-load/read/remove observation with fresh TV identity and explicit cleanup checks; offline halt/backend integration can continue independently."
+}

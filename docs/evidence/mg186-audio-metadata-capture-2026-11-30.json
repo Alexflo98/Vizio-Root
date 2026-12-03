@@ -1,0 +1,206 @@
+{
+  "format": "MG186-AUDIO-METADATA-CAPTURE-1",
+  "status": "IMPLEMENTED_NATIVE_OBJECT_BUILD_AND_47_CASE_ARM_MODEL_PASS",
+  "local_only": true,
+  "TV_access": false,
+  "sound": false,
+  "owner_Image_changed": false,
+  "diagnostic_module_built": false,
+  "native_instruction_model_completed": true,
+  "current_allocation_binding_proved": false,
+  "feeder_requester_implemented": false,
+  "sources": [
+    {
+      "path": "tools/owner-audio/audio_metadata_profile.c",
+      "bytes": 16532,
+      "sha256": "af7226acfc1045af00ded5e6aa40c623434665216de1803d9cf8a3da9db56a3f"
+    },
+    {
+      "path": "tools/owner-audio/audio_metadata_profile.h",
+      "bytes": 2953,
+      "sha256": "2fca2dd628f3a5b3e0bf1c477ceb8b935c1ca35bb54fe2db698b27e8b5f919a4"
+    },
+    {
+      "path": "tools/owner-audio/audio_metadata_profile_data.h",
+      "bytes": 1441,
+      "sha256": "2611ca2f5740b59137d7c84e8265f1bb4508f16e8e3376bbce354cea35dddfe0"
+    },
+    {
+      "path": "tools/owner-audio/audio_metadata_capture.c",
+      "bytes": 3415,
+      "sha256": "e9ae65b1bf5ed1b58208c52067598a9114efc4281d63fdecaa148b99afee49fe"
+    },
+    {
+      "path": "tools/owner-audio/audio_metadata_capture.h",
+      "bytes": 1832,
+      "sha256": "6d7279b32a3344aa6e940e2b40ab889fa81641a58a526394d41bd8da7bac5e4f"
+    },
+    {
+      "path": "tools/owner-audio/generate_audio_metadata_profile.py",
+      "bytes": 12673,
+      "sha256": "1ab597721a5b1ee8cf906b0ff9e4520f342fd48c021b53c4d2e26bb37a473796"
+    },
+    {
+      "path": "tools/owner-audio/test_audio_metadata_profile.py",
+      "bytes": 5738,
+      "sha256": "4e8e6c907f1e69cba8d6424f0e34cf67b41608e4e8ecebfc97a8efee47e81a6f"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "private/audio-metadata-capture-owner-2026-11-30/report.json",
+      "bytes": 3195,
+      "sha256": "33c283b071915927169b9acc9730505aa3694e7db81f614564a69ac2e1856d72"
+    },
+    {
+      "path": "private/audio-metadata-capture-owner-2026-11-30/manifest.json",
+      "bytes": 2323,
+      "sha256": "5fb34dc08f8889ca917861e28c10c7f3b70b0e933dba92b7ee3d3f34a9006f8b"
+    },
+    {
+      "path": "private/audio-metadata-capture-owner-v2-2026-11-30/revision.json",
+      "bytes": 620,
+      "sha256": "70114610078b018f104c38fabef300c2a115fc9f10cafda6d1083120540429c3"
+    },
+    {
+      "path": "private/audio-metadata-capture-owner-v2-2026-11-30/tests.json",
+      "bytes": 649,
+      "sha256": "55ca66b304c1abaf9f754b636d771ee0cf13348d7ad12752b06a10ccf1a51240"
+    },
+    {
+      "path": "private/audio-metadata-capture-owner-v2-2026-11-30/manifest.json",
+      "bytes": 2149,
+      "sha256": "82bf90ec2b57f102f5cd43a69b705e669212358474d0f69d384efde8d91d6da4"
+    },
+    {
+      "path": "private/audio-metadata-capture-review-2026-11-30/review.json",
+      "bytes": 12095,
+      "sha256": "a37377889dd23ba361121afcf259dd82f225857315dae580c2faade849ffe340"
+    },
+    {
+      "path": "private/audio-metadata-capture-review-2026-11-30/manifest.json",
+      "bytes": 318,
+      "sha256": "be4488962ed3caf20eb23f5e862dc9b8eb8be4fc3b6b9aeefb28382d2e1327f6"
+    },
+    {
+      "path": "private/audio-metadata-capture-build-2026-11-30/arm/build-result.json",
+      "bytes": 12959,
+      "sha256": "c03951c009e090a7495a5d5bcc8431ce2285dc106c9287a91e5fff5c3aed1a08"
+    },
+    {
+      "path": "private/audio-metadata-capture-build-2026-11-30/artifacts-check.json",
+      "bytes": 6407,
+      "sha256": "506618e978cb685735e7339a708bc460fa8972ff37a0e663cc629aa22aee9631"
+    },
+    {
+      "path": "private/audio-metadata-capture-build-2026-11-30/arm/audio_metadata_profile.o",
+      "bytes": 43120,
+      "sha256": "7731f8e456bc8cb155972ff9f6177d7b9a001244ad852cace1fedaf17aef9abe"
+    },
+    {
+      "path": "private/audio-metadata-capture-build-2026-11-30/arm/audio_metadata_capture.o",
+      "bytes": 23852,
+      "sha256": "cf992249c6fbcc88992ab855040b8533180f52db5d830ac208dcf6d6dfcb58ed"
+    },
+    {
+      "path": "private/audio-metadata-capture-build-2026-11-30/arm/audio_metadata_combined.o",
+      "bytes": 65244,
+      "sha256": "8d3a60df8843ee8851af13fe21fb92c4bfed83361fae8e17ca0ba72b069764af"
+    },
+    {
+      "path": "private/audio-feeder-stop-boundary-2026-11-30/report.json",
+      "bytes": 3734,
+      "sha256": "cc51a663481cbbbc573b082f1b79e800793b2831bea39c1ca09122dabc4cdf67"
+    },
+    {
+      "path": "private/audio-feeder-stop-boundary-2026-11-30/manifest.json",
+      "bytes": 4018,
+      "sha256": "d74acc51a7f4f5738a3d64be5d25f3609ff9c2ae7255a5f38a756ace8b4b01bd"
+    },
+    {
+      "path": "private/audio-feeder-task-retirement-2026-11-30/report.json",
+      "bytes": 3681,
+      "sha256": "23b8c7facbfba29d8f410ebdce2b692bb32aef14bb1664a0764237bba5b1d8cc"
+    },
+    {
+      "path": "private/audio-feeder-task-retirement-2026-11-30/manifest.json",
+      "bytes": 6123,
+      "sha256": "72b7c42d2fd677b9b9c60c8b51e96d775ba2dba2dab653c17c5150b70ebd3fc7"
+    },
+    {
+      "path": "private/audio-metadata-capture-build-2026-11-30/manifest.json",
+      "bytes": 12146,
+      "sha256": "d24416b9e6503169854003428b408092d5c53fb66b5cb7b01b35319731bd95f3"
+    },
+    {
+      "path": "private/audio-metadata-capture-build-2026-11-30/abi-values.json",
+      "bytes": 1231,
+      "sha256": "c499c1f22589bf0997ec36397418dd9b0040a97ee8a5b210ce6bfed2825bf4af"
+    },
+    {
+      "path": "private/audio-metadata-capture-arm-2026-11-30/proof.json",
+      "bytes": 2082273,
+      "sha256": "d8bac9090f7e85a8d02118478cc994844f31ec9e6929aa5c9d68bf791494dc95"
+    },
+    {
+      "path": "private/audio-metadata-capture-arm-2026-11-30/proof-aliases.json",
+      "bytes": 250443,
+      "sha256": "bda7d86b9c6455a686b18614201d2f29e4d6482bc0f8678aa596735dadf1329d"
+    },
+    {
+      "path": "private/audio-metadata-capture-arm-2026-11-30/manifest.json",
+      "bytes": 1747,
+      "sha256": "6f3ec912c66f4f7b2565387cbb5f3013411aa3d6785aa2372d9313761cb836b8"
+    },
+    {
+      "path": "private/audio-metadata-model-review-2026-11-30/review.json",
+      "bytes": 8965,
+      "sha256": "4da43d508720c98a2982f0606022559208f8e23b49c4322af291b9e99780db0a"
+    },
+    {
+      "path": "private/audio-metadata-model-review-2026-11-30/manifest.json",
+      "bytes": 200,
+      "sha256": "f4e1ac96d3d088fd72cbbe8964a801f4f2d921d581c364069c84bf3456ceed2a"
+    }
+  ],
+  "validation": {
+    "generator_groups_each_mode": 13,
+    "enum_fix_affected_groups_each_mode": 2,
+    "modes": [
+      "normal",
+      "optimized"
+    ],
+    "native_components": 2,
+    "native_ABI_values": 47,
+    "actual_stock_export_records": 11,
+    "protected_prior_build_inputs": 9,
+    "prepared_config_deltas_from_stock": 6,
+    "compiler": "GCC 4.8.5",
+    "maximum_compile_frame_bytes": 1024,
+    "actual_ARM_model_cases": 47,
+    "focused_actual_output_alias_supplement_cases": 4,
+    "maximum_modeled_stack_bytes": 208
+  },
+  "capture": {
+    "passes": 2,
+    "fixed_blocks_per_pass": 4,
+    "bytes_per_pass": 84,
+    "output_bytes": 172,
+    "pointer_following": false,
+    "failed_read_preserves_output": true
+  },
+  "development_history": [
+    "Initial source review did not detect include-macro/enum collision; actual compilation did. Enum renamed without changing numeric values or generated vendor bytes. Original and corrected archives remain distinct.",
+    "Native build and selected ABI/export checks do not execute these components."
+  ],
+  "limits": [
+    "Selected module compatibility profile, not whole-module authentication.",
+    "A genuine module reference excludes normal unload, not pool replacement or writers.",
+    "Two equal snapshots do not prove atomicity, stability, physical backing, or an allocation lease.",
+    "Task-registry retirement is static evidence only; native binder/requester and lifecycle/rearm fence are not implemented.",
+    "No module wrapper, whole Image, live allocation capture, DSP drain, PCM backend, handoff or speaker proof.",
+    "Only actual owner component instructions execute; all kernel services, factory placement/data and lifetime are modeled.",
+    "Caller module_put in the core model is explicit orchestration; it is not part of either borrowed component."
+  ],
+  "independent_model_review_completed": true
+}

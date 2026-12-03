@@ -1,0 +1,145 @@
+name: build-owner-handoff
+
+# Builds tools/owner-handoff/owner_handoff.ko against the vendor Linux 3.18.25
+# source on a Linux runner, verifies vermagic, and uploads the .ko as an artifact.
+# Cross-compile only; touches no device.
+
+on:
+  push:
+    paths:
+      - 'tools/owner-handoff/**'
+      - '.github/workflows/build-handoff.yml'
+  workflow_dispatch:
+
+env:
+  ARCH: arm
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install host build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libssl-dev libelf-dev kmod \
+            wget xz-utils ca-certificates
+          # The vendor patched Kbuild to call a private `lockfile` bookkeeping tool
+          # during every compile (see the vendor build notes). Provide a compatible
+          # stub: create the named lock file(s), ignore options, succeed.
+          sudo tee /usr/local/bin/lockfile >/dev/null <<'EOF'
+          #!/bin/sh
+          for a in "$@"; do case "$a" in -*) ;; *) : > "$a" 2>/dev/null || true ;; esac; done
+          exit 0
+          EOF
+          sudo chmod +x /usr/local/bin/lockfile
+          command -v lockfile && lockfile --version 2>/dev/null; echo "lockfile stub installed"
+
+      - name: Fetch GCC 5.5 ARM cross-toolchain (kernel.org crosstool; 3.18 supports gcc 3/4/5)
+        run: |
+          # kernel.org crosstools are soft-float arm-linux-gnueabi, which is what
+          # the ARM kernel/module build uses (arch/arm/Makefile forces soft-float).
+          url="https://mirrors.edge.kernel.org/pub/tools/crosstool/files/bin/x86_64/5.5.0/x86_64-gcc-5.5.0-nolibc-arm-linux-gnueabi.tar.xz"
+          curl -sSL --retry 3 --max-time 180 -o tc.tar.xz "$url"
+          file tc.tar.xz
+          mkdir -p "$HOME/tc" && tar -xf tc.tar.xz -C "$HOME/tc"
+          CC=$(find "$HOME/tc" -type f -name 'arm-linux-gnueabi-gcc' | head -1)
+          test -n "$CC"
+          echo "CROSS_COMPILE=${CC%gcc}" >> "$GITHUB_ENV"
+          # GCC 5.5's cc1/lto1 link old runtime libs ubuntu-latest no longer ships
+          # (libisl.so.15, libmpfr.so.4, libmpc.so.3). Install the era-matched .debs'
+          # shared objects into the system lib path + ldconfig (robust: no reliance
+          # on LD_LIBRARY_PATH reaching gcc's cc1 subprocess).
+          mkdir -p "$HOME/oldlibs"
+          base="https://launchpad.net/ubuntu/+archive/primary/+files"
+          for deb in libisl15_0.18-1_amd64.deb libmpfr4_3.1.6-1_amd64.deb libmpc3_1.1.0-1_amd64.deb; do
+            curl -sSL --retry 3 --max-time 120 -o "/tmp/$deb" "$base/$deb"
+            dpkg -x "/tmp/$deb" "$HOME/oldlibs"
+          done
+          sudo cp -av "$HOME/oldlibs/usr/lib/x86_64-linux-gnu/." /usr/lib/x86_64-linux-gnu/
+          sudo ldconfig
+          echo "=== ldd cc1 (must show no 'not found') ==="
+          CC1=$(find "$HOME/tc" -type f -name cc1 | head -1)
+          ldd "$CC1" || true
+          ldd "$CC1" | grep -q 'not found' && { echo "cc1 still missing a library"; exit 1; } || echo "cc1 libs OK"
+          "$CC" --version | head -1
+
+      - name: Fetch and verify Panasonic kernel source
+        run: |
+          wget -q -O linux-3.18.tgz \
+            https://ospo.panasonic.com/oss/source/tv/EUIDTV19M/linux-3.18.tgz
+          echo "73a6b541cf18ef97d02e7da37dc6519198bc98ea0dade117081b12ed1c4a2c02  linux-3.18.tgz" \
+            | sha256sum -c -
+          tar xzf linux-3.18.tgz
+          test -d linux-3.18
+
+      - name: Configure and prepare the kernel tree
+        working-directory: linux-3.18
+        env:
+          HOSTCFLAGS: "-fcommon -w"
+        run: |
+          cp "$GITHUB_WORKSPACE/tools/owner-handoff/stock-kernel-3.18.25.config" .config
+          # The Panasonic source dump references Kconfig files it does not ship
+          # (e.g. drivers/mtk/Kconfig). conf reports <parentKconfig>:<line>: can't
+          # open file "<missing>"; comment out that source line and retry until
+          # olddefconfig converges. Affects config of absent vendor drivers only,
+          # not the core struct layouts (SMP/PREEMPT/...) the module depends on.
+          set +e
+          ok=0
+          for attempt in $(seq 1 80); do
+            out=$(make ARCH=$ARCH CROSS_COMPILE=$CROSS_COMPILE HOSTCFLAGS="$HOSTCFLAGS" olddefconfig 2>&1)
+            printf '%s\n' "$out" | tail -2
+            loc=$(printf '%s\n' "$out" | sed -nE "s/^([^:]+):([0-9]+): can.t open file \"([^\"]+)\".*/\1 \2 \3/p" | head -1)
+            if [ -n "$loc" ]; then
+              f=$(printf '%s' "$loc" | cut -d' ' -f1)
+              n=$(printf '%s' "$loc" | cut -d' ' -f2)
+              m=$(printf '%s' "$loc" | cut -d' ' -f3-)
+              sed -i "${n}s@.*@# removed missing include (${m})@" "$f"
+              echo ">> commented out ${f}:${n} -> missing ${m}"
+              continue
+            fi
+            if printf '%s\n' "$out" | grep -qiE '(^|[[:space:]])(error|\*\*\*)[[:space:]]'; then ok=0; else ok=1; fi
+            break
+          done
+          set -e
+          [ "$ok" = 1 ] || { echo "olddefconfig did not converge"; exit 1; }
+          make -j"$(nproc)" ARCH=$ARCH CROSS_COMPILE=$CROSS_COMPILE HOSTCFLAGS="$HOSTCFLAGS" modules_prepare
+
+      - name: Build owner_handoff.ko
+        run: |
+          cd "$GITHUB_WORKSPACE/linux-3.18"
+          echo "=== pre-modpost state ==="; ls -la vmlinux Module.symvers 2>&1 || true
+          # We ran modules_prepare only (no vmlinux). External-module modpost wants a
+          # kernel Module.symvers and appends $(wildcard vmlinux); provide an empty
+          # Module.symvers (target has MODVERSIONS off, so no CRCs are needed) and
+          # drop the vmlinux arg. Undefined-symbol warnings are expected and resolve
+          # at load against the running kernel.
+          [ -f Module.symvers ] || : > Module.symvers
+          sed -i 's/ \$(wildcard vmlinux)//' scripts/Makefile.modpost
+          make -C "$GITHUB_WORKSPACE/linux-3.18" \
+            M="$GITHUB_WORKSPACE/tools/owner-handoff" \
+            ARCH=$ARCH CROSS_COMPILE=$CROSS_COMPILE \
+            HOSTCFLAGS="-fcommon -w" KCFLAGS="-Wno-error" KBUILD_MODPOST_WARN=1 modules
+          ls -l "$GITHUB_WORKSPACE/tools/owner-handoff/owner_handoff.ko"
+
+      - name: Verify vermagic
+        run: |
+          KO="$GITHUB_WORKSPACE/tools/owner-handoff/owner_handoff.ko"
+          VM=$(modinfo "$KO" 2>/dev/null | sed -n 's/^vermagic: *//p')
+          [ -n "$VM" ] || VM=$(strings "$KO" | sed -n 's/.*vermagic=//p' | head -1)
+          echo "vermagic: [$VM]"
+          echo "expected: [3.18.25 SMP preempt mod_unload ARMv7]"
+          case "$VM" in
+            "3.18.25 SMP preempt mod_unload ARMv7"*) echo "VERMAGIC OK" ;;
+            *) echo "VERMAGIC MISMATCH — module would be rejected by insmod"; exit 1 ;;
+          esac
+
+      - name: Upload module artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: owner_handoff-ko
+          path: tools/owner-handoff/owner_handoff.ko
+          if-no-files-found: error

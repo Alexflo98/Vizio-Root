@@ -1,0 +1,170 @@
+{
+  "format": "MG186-CHECKED-AUDIO-MAILBOX-1",
+  "status": "PASS_HOST_AND_ACTUAL_KERNEL_OBJECT_ARM_EXECUTION",
+  "local_only": true,
+  "TV_access": false,
+  "sound": false,
+  "owner_Image_changed": false,
+  "native_device_backend_implemented": false,
+  "legacy_mailbox_API_unchanged": true,
+  "pcm_mailbox_callback_ABI_changed": true,
+  "sources": [
+    {
+      "path": "tools/owner-audio/aproc_mailbox_checked.c",
+      "bytes": 2513,
+      "sha256": "6d7f509c6e685baed7ba49fdadaac5ec1561f3313fc30813940682b67be5f5d3"
+    },
+    {
+      "path": "tools/owner-audio/aproc_mailbox_checked.h",
+      "bytes": 3052,
+      "sha256": "6be9036b0139095f35518503aa61ba550f6eb3f56694549e509d23d039a67b6c"
+    },
+    {
+      "path": "tools/owner-audio/test_aproc_mailbox_checked.c",
+      "bytes": 7257,
+      "sha256": "c0d81e30bf9a442f91a3a75361f247377528fe95e927acdaed59e476e02ead91"
+    },
+    {
+      "path": "tools/owner-audio/pcm_flow.c",
+      "bytes": 5347,
+      "sha256": "ba684b76afe8a62593ed80d643fa3c1dc2155dab545672737c42e9469b93b263"
+    },
+    {
+      "path": "tools/owner-audio/pcm_flow.h",
+      "bytes": 4179,
+      "sha256": "913d8fbd1d158fb50d19adb0a88746529542576ad37ad31b03227d71c3b7dcbc"
+    },
+    {
+      "path": "tools/owner-audio/test_pcm_flow.c",
+      "bytes": 12825,
+      "sha256": "1b5274aac16a3091c491106bbe975c7e98ed228005ec634713afa08405ba5fbb"
+    },
+    {
+      "path": "tools/owner-audio/mix_transport.c",
+      "bytes": 2821,
+      "sha256": "dc38c96d511d4218e141a9245c9654493ced8a6a2361650106d58c1a5cc072ae"
+    },
+    {
+      "path": "tools/owner-audio/mix_transport.h",
+      "bytes": 2136,
+      "sha256": "fbaba17c49eace2440e5b9070f1082f1895e8645ed4ab2964501d552b1ec5b0f"
+    },
+    {
+      "path": "tools/owner-audio/aproc_mailbox.c",
+      "bytes": 950,
+      "sha256": "e1f2ddf45815217d22fd674401500c95deb718351814148b2bb9b269cb33d3ea"
+    },
+    {
+      "path": "tools/owner-audio/aproc_mailbox.h",
+      "bytes": 1859,
+      "sha256": "0f49d6ce56587a01b1e0841ab6b3008f33e196ee5e767767ad335e1e1ef60af8"
+    },
+    {
+      "path": "tools/owner-audio/test_aproc_mailbox.c",
+      "bytes": 4236,
+      "sha256": "853c67c018b0d25c088fb792fa23f4ce39951788ef28c2b13f5763bed175dda4"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "private/audio-checked-playback-host-2026-11-30/manifest.json",
+      "bytes": 6164,
+      "sha256": "065ffb2e9a4a89a9cfb6a1160a0df14fa52a59f11ee2b978fc8fd975616a2f5c"
+    },
+    {
+      "path": "private/audio-checked-playback-host-2026-11-30/attempt-01/results.json",
+      "bytes": 1953,
+      "sha256": "208034b541b7b31ace9e40e3dd0fdb0aa55a482c27ae540f040a6abf962d35c8"
+    },
+    {
+      "path": "private/audio-checked-playback-host-2026-11-30/attempt-01/optimized-results.json",
+      "bytes": 2653,
+      "sha256": "9cdca6518fe97d6a217263fd32c1d1f6618a4d4f549a22c2fb406c7702dda12d"
+    },
+    {
+      "path": "private/audio-checked-playback-arm-2026-11-30/manifest.json",
+      "bytes": 10272,
+      "sha256": "b5b400db03d1cc9e690a840f9af24adb9e6d8067695b5dd8720838cfc9d29cab"
+    },
+    {
+      "path": "private/audio-checked-playback-arm-2026-11-30/arm/build-and-tests.json",
+      "bytes": 14030,
+      "sha256": "c1c1a92da1480c167812be425d12cbabd8533747689a22092c48524f08ec8311"
+    },
+    {
+      "path": "private/audio-checked-playback-arm-2026-11-30/linked-identity.json",
+      "bytes": 6807,
+      "sha256": "b7d60fbbb1d2bcf59e619cebc46b1921a4930aa96fa3b166389bbd9b52e1f323"
+    },
+    {
+      "path": "private/audio-checked-playback-arm-2026-11-30/arm/aproc_mailbox_checked.o",
+      "bytes": 6348,
+      "sha256": "f50f2967ffbf81d7fd1ba1bf7ca103946dbb51c22188e6e5ff39b1fb436b2dcf"
+    },
+    {
+      "path": "private/audio-checked-playback-arm-2026-11-30/arm/pcm_flow.o",
+      "bytes": 12608,
+      "sha256": "7be96bd3c102480203fcffb1d6e5af08aaa52e4618fe2bd6441045ae57f7b66b"
+    },
+    {
+      "path": "private/audio-checked-playback-arm-2026-11-30/arm/mix_transport.o",
+      "bytes": 6912,
+      "sha256": "3e18442739bf2a33df0dbd2636b2188223ccc531e7e40c2b58a741940a88eeb5"
+    },
+    {
+      "path": "private/audio-checked-playback-review-2026-11-30/review.json",
+      "bytes": 5740,
+      "sha256": "15fe543be7b503c5f2aa800a6c4a874dedae2cadc7c6cbd207be3bb2f788ef31"
+    },
+    {
+      "path": "private/audio-checked-playback-review-2026-11-30/manifest.json",
+      "bytes": 200,
+      "sha256": "410f3ef6f18685cc6300b5ee25d4eba5381bf769f9e527f8fc9a1f56463ac7ff"
+    },
+    {
+      "path": "private/audio-retained-pcm-backend-plan-2026-11-30/README.md",
+      "bytes": 8533,
+      "sha256": "29dd689cb04685a24b96c3d820d0523a6334c813c52693ebff96abdbd1cb3abd"
+    },
+    {
+      "path": "private/audio-retained-pcm-backend-plan-2026-11-30/manifest.json",
+      "bytes": 433,
+      "sha256": "cb46d0df1efdd61ec9f355a357b2e182f211b83dc964eb78435f3c9e481c70ac"
+    }
+  ],
+  "validation": {
+    "modes": [
+      "ASan/UBSan O1",
+      "O2 with assertions retained",
+      "Actual GCC4.8.5 kernel objects linked to same ARM userspace harnesses under QEMU"
+    ],
+    "mailbox_cases_each": 60,
+    "mailbox_checks_each": 5645,
+    "flow_calls_each": 729865,
+    "streaming_scenarios_each": 45,
+    "checked_failure_scenarios_each": 78,
+    "legacy_host_cases_once": 14756,
+    "actual_kernel_objects": 3,
+    "linked_section_checks": 7,
+    "ABS32_relocation_applications": 8,
+    "prepared_config_deltas_from_stock": 6,
+    "source_review": "No concrete defect found"
+  },
+  "semantics": {
+    "retryable_before_write": [
+      "busy",
+      "cancelled",
+      "IO failure"
+    ],
+    "dirty": "Payload attempted; no trigger attempted; flow fault latched",
+    "possibly_queued": "Trigger attempted and write or final barrier failed; flow fault latched",
+    "queued": "All writes and both barriers returned success; no acknowledgment claim",
+    "accepted_bytes_preserved": true,
+    "automatic_fault_retry": false
+  },
+  "limits": [
+    "Kernel objects execute in Linux-user emulation, not a running owner kernel; callbacks and libc services are modeled.",
+    "No stock service, MMIO, physical visibility, DSP acknowledgment, notification retirement, ownership, handoff or audible result.",
+    "Retained WC copy/backend, completion protocol, output setup and current allocation/first-bank binding remain unfinished."
+  ]
+}

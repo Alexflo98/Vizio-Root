@@ -1,0 +1,586 @@
+name: build-owner-interactive
+
+# Reproducible build of the complete MG186 Phase 1 Option A bundle:
+#  1. Stock-ABI helpers (owner_handoff.ko, ram_log_probe.ko, static ARM readers)
+#     compiled strictly against stock-kernel-3.18.25.config.
+#  2. Zero-base interactive owner kernel (CONFIG_PHYS_OFFSET=0x0,
+#     TEXT_OFFSET=0x01008000, ZRELADDR=0x01008000, MMC disabled, USB HID +
+#     USB Ethernet built-in, runtime OWNDCFG1 zero-compile log binding) with
+#     embedded 1080p interactive framebuffer console + BusyBox + display/watchdog
+#     modules. Cross-compile only; touches no device.
+
+on:
+  push:
+    paths:
+      - 'tools/owner-interactive/**'
+      - 'tools/owner-handoff/owner_handoff.c'
+      - 'tools/owner-handoff/kernel-build/owner_decompress_log_runtime.h'
+      - 'tools/owner-handoff/kernel-build/owner_decompress_trace_runtime.h'
+      - 'tools/owner-modules/ram_log_probe.c'
+      - '.github/workflows/build-owner-interactive.yml'
+  workflow_dispatch:
+
+env:
+  ARCH: arm
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run host unit tests (fbterm_core + owner_bind + warm_boot)
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -O1 -fsanitize=address,undefined \
+            tools/owner-interactive/fbterm_core.c \
+            tools/owner-interactive/test_fbterm.c \
+            -o /tmp/test_fbterm
+          /tmp/test_fbterm
+          cc -std=c11 -Wall -Wextra -Werror -O1 \
+            tools/owner-interactive/owner_bootd.c \
+            -o /tmp/owner-bootd-host
+          python3 tools/owner-interactive/test_owner_bind.py
+          python3 tools/owner-handoff/test_warm_boot.py
+          python3 -O tools/owner-handoff/test_warm_boot.py
+
+      - name: Install host deps + ARM userspace cross-compiler + lockfile stub
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libssl-dev libelf-dev kmod wget curl \
+            xz-utils bzip2 ca-certificates lzop lz4 u-boot-tools e2fsprogs \
+            gcc-arm-linux-gnueabi libc6-dev-armel-cross qemu-user-binfmt
+          # Machine-verify build_sg_shim() ARMv7 encodings in owner_handoff.c
+          cat > /tmp/sg_ref.S <<'ASMEOF'
+          .arm
+          .syntax unified
+          .text
+          _start:
+            ldr  r4, list_phys
+            ldr  r5, dst_phys
+            ldr  r6, page_count
+          1:
+            ldr  r7, [r4], #4
+            mov  r8, #4096
+          2:
+            ldmia r7!, {r0-r3, r9-r12}
+            stmia r5!, {r0-r3, r9-r12}
+            subs r8, r8, #32
+            bne  2b
+            subs r6, r6, #1
+            bne  1b
+            mov  r0, #0
+            mcr  p15, 0, r0, c7, c5, 0
+            dsb  sy
+            isb  sy
+            mvn  r1, #0
+            ldr  r2, dtb_phys
+            ldr  pc, dst_phys
+            b    .
+          list_phys:  .word 0x11111111
+          dst_phys:   .word 0x22222222
+          page_count: .word 0x33333333
+          dtb_phys:   .word 0x44444444
+          ASMEOF
+          arm-linux-gnueabi-as -march=armv7-a /tmp/sg_ref.S -o /tmp/sg_ref.o
+          arm-linux-gnueabi-objcopy -O binary -j .text /tmp/sg_ref.o /tmp/sg_ref.bin
+          python3 - <<'PYEOF'
+          import re, struct
+          from pathlib import Path
+          ref = struct.unpack("<19I", Path("/tmp/sg_ref.bin").read_bytes()[:76])
+          src = Path("tools/owner-handoff/owner_handoff.c").read_text()
+          m = re.search(r"static void build_sg_shim\(.*?\{(.*?)\n\}", src, re.S)
+          assert m, "build_sg_shim not found"
+          found = [int(x, 16) for x in re.findall(r"shim\[\d+\]\s*=\s*(0x[0-9a-fA-F]+);", m.group(1))]
+          assert len(found) == 19, f"expected 19 instructions, got {len(found)}"
+          for i, (a, b) in enumerate(zip(found, ref)):
+              assert a == b, f"shim[{i}] mismatch: C={a:#010x} vs gas={b:#010x}"
+          print("Verified all 19 ARMv7 scatter-gather shim instructions byte-for-byte!")
+          PYEOF
+          sudo tee /usr/local/bin/lockfile >/dev/null <<'EOF'
+          #!/bin/sh
+          for a in "$@"; do case "$a" in -*) ;; *) : > "$a" 2>/dev/null || true ;; esac; done
+          exit 0
+          EOF
+          sudo chmod +x /usr/local/bin/lockfile
+
+      - name: Fetch GCC 5.5 ARM kernel cross-toolchain
+        run: |
+          curl -sSL --retry 3 --max-time 180 -o tc.tar.xz \
+            "https://mirrors.edge.kernel.org/pub/tools/crosstool/files/bin/x86_64/5.5.0/x86_64-gcc-5.5.0-nolibc-arm-linux-gnueabi.tar.xz"
+          mkdir -p "$HOME/tc" && tar -xf tc.tar.xz -C "$HOME/tc"
+          CC=$(find "$HOME/tc" -type f -name 'arm-linux-gnueabi-gcc' | head -1)
+          test -n "$CC"
+          echo "KERNEL_CROSS=${CC%gcc}" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/oldlibs"
+          base="https://launchpad.net/ubuntu/+archive/primary/+files"
+          for deb in libisl15_0.18-1_amd64.deb libmpfr4_3.1.6-1_amd64.deb libmpc3_1.1.0-1_amd64.deb; do
+            curl -sSL --retry 3 --max-time 120 -o "/tmp/$deb" "$base/$deb"
+            dpkg -x "/tmp/$deb" "$HOME/oldlibs"
+          done
+          sudo cp -av "$HOME/oldlibs/usr/lib/x86_64-linux-gnu/." /usr/lib/x86_64-linux-gnu/
+          sudo ldconfig
+          "$CC" --version | head -1
+
+      - name: Fetch and verify Panasonic Linux 3.18.25 source
+        run: |
+          wget -q -O "$HOME/linux-3.18.tgz" \
+            https://ospo.panasonic.com/oss/source/tv/EUIDTV19M/linux-3.18.tgz
+          echo "73a6b541cf18ef97d02e7da37dc6519198bc98ea0dade117081b12ed1c4a2c02  $HOME/linux-3.18.tgz" \
+            | sha256sum -c -
+          mkdir -p "$HOME/stock-src" "$HOME/owner-src" "$HOME/bundle/stock" "$HOME/bundle/owner"
+          tar xzf "$HOME/linux-3.18.tgz" -C "$HOME/stock-src"
+          tar xzf "$HOME/linux-3.18.tgz" -C "$HOME/owner-src"
+
+      - name: Build stock-ABI modules (owner_handoff.ko + ram_log_probe.ko)
+        env: { HOSTCFLAGS: "-fcommon -w" }
+        run: |
+          KDIR="$HOME/stock-src/linux-3.18"
+          cd "$KDIR"
+          cp "$GITHUB_WORKSPACE/tools/owner-handoff/stock-kernel-3.18.25.config" .config
+          rm -f vmlinux System.map
+          set +e; ok=0
+          for a in $(seq 1 80); do
+            out=$(make ARCH=$ARCH CROSS_COMPILE="$KERNEL_CROSS" HOSTCFLAGS="$HOSTCFLAGS" olddefconfig 2>&1)
+            loc=$(printf '%s\n' "$out" | sed -nE "s/^([^:]+):([0-9]+): can.t open file \"([^\"]+)\".*/\1 \2/p" | head -1)
+            if [ -n "$loc" ]; then f=${loc% *}; n=${loc#* }; sed -i "${n}s@.*@# removed missing include@" "$f"; continue; fi
+            printf '%s\n' "$out" | grep -qiE '(^|[[:space:]])(error|\*\*\*)[[:space:]]' && ok=0 || ok=1; break
+          done
+          set -e; [ "$ok" = 1 ]
+          make -j"$(nproc)" ARCH=$ARCH CROSS_COMPILE="$KERNEL_CROSS" HOSTCFLAGS="$HOSTCFLAGS" modules_prepare
+          [ -f Module.symvers ] || : > Module.symvers
+          sed -i 's/ \$(wildcard vmlinux)//' scripts/Makefile.modpost
+
+          # 1. owner_handoff.ko (stock ABI)
+          make -C "$KDIR" M="$GITHUB_WORKSPACE/tools/owner-handoff" \
+            ARCH=$ARCH CROSS_COMPILE="$KERNEL_CROSS" HOSTCFLAGS="$HOSTCFLAGS" \
+            KCFLAGS="-Wno-error" KBUILD_MODPOST_WARN=1 modules
+          cp "$GITHUB_WORKSPACE/tools/owner-handoff/owner_handoff.ko" "$HOME/bundle/stock/owner_handoff.ko"
+
+          # 2. ram_log_probe.ko (stock ABI)
+          MOD_TMP=$(mktemp -d)
+          cp "$GITHUB_WORKSPACE/tools/owner-modules/ram_log_probe.c" "$MOD_TMP/"
+          printf 'obj-m := ram_log_probe.o\n' > "$MOD_TMP/Makefile"
+          make -C "$KDIR" M="$MOD_TMP" \
+            ARCH=$ARCH CROSS_COMPILE="$KERNEL_CROSS" HOSTCFLAGS="$HOSTCFLAGS" \
+            KCFLAGS="-Wno-error" KBUILD_MODPOST_WARN=1 modules
+          cp "$MOD_TMP/ram_log_probe.ko" "$HOME/bundle/stock/ram_log_probe.ko"
+
+          # Verify stock vermagic on BOTH modules
+          for ko in "$HOME/bundle/stock/owner_handoff.ko" "$HOME/bundle/stock/ram_log_probe.ko"; do
+            vm=$(modinfo "$ko" 2>/dev/null | sed -n 's/^vermagic: *//p')
+            [ -n "$vm" ] || vm=$(strings "$ko" | sed -n 's/.*vermagic=//p' | head -1)
+            echo "$(basename "$ko") vermagic: [$vm]"
+            case "$vm" in
+              "3.18.25 SMP preempt mod_unload ARMv7"*) ;;
+              *) echo "VERMAGIC MISMATCH"; exit 1 ;;
+            esac
+          done
+
+      - name: Build musl 1.2.5 ARM static libc for compact initramfs
+        run: |
+          cd "$HOME"
+          curl -sSL --retry 3 --max-time 120 -o musl-1.2.5.tar.gz \
+            https://github.com/ifduyue/musl/archive/refs/tags/v1.2.5.tar.gz
+          echo "83ff394502d1c334b040ea9bc66ec48bba453585e25b05f4bde3741d8245d883  musl-1.2.5.tar.gz" \
+            | sha256sum -c -
+          tar xzf musl-1.2.5.tar.gz
+          cd musl-1.2.5
+          CC=arm-linux-gnueabi-gcc CROSS_COMPILE=arm-linux-gnueabi- \
+            ./configure --prefix="$HOME/musl-arm" --host=arm-linux-gnueabi --disable-shared
+          make -j"$(nproc)"
+          make install
+          ln -s /usr/arm-linux-gnueabi/include/linux "$HOME/musl-arm/include/linux"
+          ln -s /usr/arm-linux-gnueabi/include/asm "$HOME/musl-arm/include/asm"
+          ln -s /usr/arm-linux-gnueabi/include/asm-generic "$HOME/musl-arm/include/asm-generic"
+          cat > "$HOME/musl-arm/bin/arm-musl-gcc" <<'EOF'
+          #!/bin/sh
+          REALGCC=arm-linux-gnueabi-gcc exec "$(dirname "$0")/musl-gcc" "$@"
+          EOF
+          chmod +x "$HOME/musl-arm/bin/arm-musl-gcc"
+
+      - name: Build static ARM stock readers and interactive init+fbterm
+        run: |
+          ARM_CC="arm-linux-gnueabi-gcc"
+          MUSL_CC="$HOME/musl-arm/bin/arm-musl-gcc"
+          BASE_CFLAGS="-Os -static -Wall -Wextra -ffunction-sections -fdata-sections -Wl,--gc-sections"
+          $ARM_CC $BASE_CFLAGS -DOWNER_READ_RAM_UNCACHED=0 tools/owner-trial/read_ram.c -o "$HOME/bundle/stock/read_ram_cached"
+          $ARM_CC $BASE_CFLAGS -DOWNER_READ_RAM_UNCACHED=1 tools/owner-trial/read_ram.c -o "$HOME/bundle/stock/read_ram_uncached"
+          $ARM_CC $BASE_CFLAGS tools/owner-trial/read_kmeta.c -o "$HOME/bundle/stock/read_kmeta"
+          $ARM_CC $BASE_CFLAGS tools/owner-trial/read_registers.c -o "$HOME/bundle/stock/read_registers"
+          arm-linux-gnueabi-strip --strip-all "$HOME/bundle/stock"/read_*
+
+          mkdir -p "$HOME/initramfs-stage"
+          $MUSL_CC $BASE_CFLAGS -Werror -Wno-unused-result -DFBTERM_EMBEDDED \
+            tools/owner-interactive/init.c \
+            tools/owner-interactive/fbterm.c \
+            tools/owner-interactive/fbterm_core.c \
+            -o "$HOME/initramfs-stage/init"
+          $MUSL_CC $BASE_CFLAGS -Werror -Wno-unused-result \
+            tools/owner-interactive/owner_bind.c \
+            -o "$HOME/bundle/stock/owner-bind"
+          $MUSL_CC $BASE_CFLAGS -Werror -Wno-unused-result \
+            tools/owner-interactive/owner_bootd.c \
+            -o "$HOME/bundle/stock/owner-bootd"
+          arm-linux-gnueabi-strip --strip-all \
+            "$HOME/initramfs-stage/init" \
+            "$HOME/bundle/stock/owner-bind" \
+            "$HOME/bundle/stock/owner-bootd"
+          cp tools/owner-interactive/launch-on-tv.sh "$HOME/bundle/stock/launch-on-tv.sh"
+          chmod +x "$HOME/bundle/stock/launch-on-tv.sh"
+          ls -lh "$HOME/bundle/stock"/read_* "$HOME/bundle/stock/owner-"* "$HOME/initramfs-stage/init"
+
+      - name: Build Alpine Linux 3.20 ARMv7 USB Live OS rootfs.ext4 (3.18-compatible)
+        run: |
+          cd "$HOME"
+          curl -sSL --retry 3 --max-time 180 -o alpine-armv7.tar.gz \
+            https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/armv7/alpine-minirootfs-3.20.3-armv7.tar.gz
+          echo "ea8823fb4c4cf5f71f1d180e47904fb36ae74d3ded06c980230116b129fc5f07  alpine-armv7.tar.gz" \
+            | sha256sum -c -
+          mkdir -p "$HOME/alpine-root"
+          tar xzf alpine-armv7.tar.gz -C "$HOME/alpine-root"
+          mkdir -p "$HOME/alpine-root"/{dev,dev/pts,proc,sys,tmp,usb,root,root/.ssh,etc/dropbear,run/wpa_supplicant,lib/firmware,etc/Wireless/RT2870STA,usr/local/bin}
+          chmod 700 "$HOME/alpine-root/root" "$HOME/alpine-root/root/.ssh"
+          # Unlock root in /etc/shadow for key-only dropbear SSH (passwords remain disabled via -s -g)
+          sed -i 's/^root:!:/root:*:/' "$HOME/alpine-root/etc/shadow"
+          sed -i 's/^root:!\*:/root:*:/' "$HOME/alpine-root/etc/shadow"
+          printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n' > "$HOME/alpine-root/etc/resolv.conf"
+          printf '127.0.0.1 localhost mg186-owner\n' > "$HOME/alpine-root/etc/hosts"
+          printf 'mg186-owner\n' > "$HOME/alpine-root/etc/hostname"
+          # Install Wi-Fi + SSH + everyday CLI tools into the ARMv7 Alpine rootfs
+          sudo chroot "$HOME/alpine-root" /sbin/apk update
+          sudo chroot "$HOME/alpine-root" /sbin/apk add --no-cache \
+            dropbear wpa_supplicant iw iproute2 curl nano htop
+          sudo tee "$HOME/alpine-root/usr/local/bin/owner-dhcp.sh" >/dev/null <<'EOF'
+          #!/bin/sh
+          case "$1" in
+            deconfig)
+              ip addr flush dev "$interface" 2>/dev/null || true
+              ;;
+            bound|renew)
+              ip addr flush dev "$interface" 2>/dev/null || true
+              ip addr add "$ip/${mask:-24}" dev "$interface" 2>/dev/null || \
+                ifconfig "$interface" "$ip" netmask "${subnet:-255.255.255.0}" up
+              if [ -n "${router:-}" ]; then
+                ip route replace default via "${router%% *}" dev "$interface" 2>/dev/null || true
+              fi
+              if [ -n "${dns:-}" ]; then
+                : > /etc/resolv.conf
+                for d in $dns; do echo "nameserver $d" >> /etc/resolv.conf; done
+              fi
+              echo "$ip" > /tmp/owner-net-ip
+              ;;
+          esac
+          EOF
+          sudo tee "$HOME/alpine-root/usr/local/bin/owner-net-up.sh" >/dev/null <<'EOF'
+          #!/bin/sh
+          LOG=/usb/owner-os/last-net.log
+          : > "$LOG"
+          exec >> "$LOG" 2>&1
+          echo "[owner-net] starting"
+          OWNER_IP="${1:-}"
+          mount -o remount,rw /sys 2>&1 || mount -t sysfs sysfs /sys 2>&1 || true
+          ( while true; do
+              if grep -qE "^ *[0-9]+: [0-9A-F]+:0016 [0-9A-F]+:[0-9A-F]+ 01 " /proc/net/tcp 2>/dev/null || [ -f /tmp/owner-keepalive ]; then
+                echo ping > /sys/module/owner_watchdog/parameters/action 2>/dev/null || true
+              fi
+              sleep 5
+            done ) </dev/null >/dev/null 2>&1 &
+          mkdir -p /var/run/wpa_supplicant /etc/dropbear /root/.ssh /lib/firmware /etc/Wireless/RT2870STA
+          chmod 700 /root /root/.ssh
+          [ -f /root/.ssh/authorized_keys ] && chmod 600 /root/.ssh/authorized_keys
+          [ -d /usb/owner-os/wifi/firmware ] && cp -f /usb/owner-os/wifi/firmware/* /lib/firmware/ 2>/dev/null || true
+          [ -d /usb/owner-os/wifi/RT2870STA ] && cp -f /usb/owner-os/wifi/RT2870STA/* /etc/Wireless/RT2870STA/ 2>/dev/null || true
+          ip link set lo up 2>/dev/null || ifconfig lo 127.0.0.1 up 2>/dev/null || true
+          # Key-only root SSH on port 22 (uses pre-generated keys when present to avoid 3.18 boot entropy stall)
+          if [ -s /root/.ssh/authorized_keys ] && command -v dropbear >/dev/null 2>&1; then
+            if [ -f /etc/dropbear/dropbear_ed25519_host_key ]; then
+              dropbear -E -s -g -p 22 -r /etc/dropbear/dropbear_ed25519_host_key \
+                $([ -f /etc/dropbear/dropbear_rsa_host_key ] && echo "-r /etc/dropbear/dropbear_rsa_host_key") &
+            else
+              dropbear -R -E -s -g -p 22 &
+            fi
+            echo "[owner-net] dropbear spawned on :22 (key-only)"
+          fi
+          i=0
+          while [ "$i" -lt 16 ] && [ ! -d /sys/class/net/wlan0 ]; do
+            sleep 1
+            i=$((i + 1))
+          done
+          echo "[owner-net] ifaces: $(ls /sys/class/net | tr "\n" " ")"
+          sync
+          if [ -d /sys/class/net/wlan0 ] && [ -s /usb/owner-os/wifi/wpa.conf ]; then
+            ip link set wlan0 up 2>&1 || ifconfig wlan0 up 2>&1 || true
+            wpa_supplicant -B -Dnl80211 -iwlan0 -c /usb/owner-os/wifi/wpa.conf 2>&1 || \
+              wpa_supplicant -B -Dwext -iwlan0 -c /usb/owner-os/wifi/wpa.conf 2>&1 || true
+            sync
+            udhcpc -i wlan0 -s /usr/local/bin/owner-dhcp.sh -q -t 25 -T 1 &
+          fi
+          for iface in eth0 usb0; do
+            if [ -d "/sys/class/net/$iface" ]; then
+              ip link set "$iface" up 2>/dev/null || ifconfig "$iface" up 2>/dev/null || true
+              if [ -n "$OWNER_IP" ]; then
+                ip addr add "$OWNER_IP" dev "$iface" 2>/dev/null || true
+                echo "${OWNER_IP%%/*}" > /tmp/owner-net-ip
+              else
+                udhcpc -i "$iface" -s /usr/local/bin/owner-dhcp.sh -q -t 10 -T 1 &
+              fi
+            fi
+          done
+          EOF
+          sudo tee "$HOME/alpine-root/usr/local/bin/stay-awake" >/dev/null <<'EOF'
+          #!/bin/sh
+          WDT=/sys/module/owner_watchdog/parameters/action
+          case "${1:-on}" in
+            on)
+              touch /tmp/owner-keepalive
+              [ -w "$WDT" ] && echo ping > "$WDT" 2>/dev/null || true
+              if [ ! -f /tmp/owner-wdt-keeper.pid ] || ! kill -0 "$(cat /tmp/owner-wdt-keeper.pid 2>/dev/null)" 2>/dev/null; then
+                ( while [ -f /tmp/owner-keepalive ]; do
+                    [ -w "$WDT" ] && echo ping > "$WDT" 2>/dev/null || true
+                    sleep 10
+                  done ) </dev/null >/dev/null 2>&1 &
+                echo $! > /tmp/owner-wdt-keeper.pid
+              fi
+              echo "Watchdog keep-alive ON (run 'reboot-stock' or 'stay-awake off' when done)."
+              ;;
+            off)
+              rm -f /tmp/owner-keepalive /tmp/owner-wdt-keeper.pid
+              echo "Watchdog keep-alive OFF (watchdog will expire cleanly if idle)."
+              ;;
+            status)
+              [ -f /tmp/owner-keepalive ] && echo "keep-alive: ON (pings=$(cat /sys/module/owner_watchdog/parameters/pings 2>/dev/null || echo ?))" || echo "keep-alive: OFF"
+              ;;
+            *) echo "usage: stay-awake [on|off|status]" ;;
+          esac
+          EOF
+          sudo tee "$HOME/alpine-root/usr/local/bin/reboot-stock" >/dev/null <<'EOF'
+          #!/bin/sh
+          echo "Flushing filesystems and returning to stock Vizio Bedroom Home..."
+          sync
+          if [ -w /sys/module/owner_watchdog/parameters/action ]; then
+              echo reboot > /sys/module/owner_watchdog/parameters/action
+              sleep 5
+          fi
+          echo "owner_watchdog not writable; waiting for 45s hardware watchdog."
+          EOF
+          sudo tee "$HOME/alpine-root/usr/local/bin/owner-info" >/dev/null <<'EOF'
+          #!/bin/sh
+          echo "=== Vizio V505-G9 (MG186) Owner Linux — Alpine ARMv7 USB OS ==="
+          echo "Kernel  : $(uname -a)"
+          echo "Distro  : $(grep PRETTY_NAME /etc/os-release 2>/dev/null | cut -d= -f2 | tr -d '"')"
+          echo "Memory  : $(free -m | awk '/Mem:/ {printf "%d MB total, %d MB free\n", $2, $4}')"
+          echo "Rootfs  : $(df -h / | awk 'NR==2 {printf "%s total, %s used, %s avail (%s)\n", $2, $3, $4, $5}')"
+          echo "USB     : $(df -h /usb | awk 'NR==2 {printf "%s total, %s avail\n", $2, $4}')"
+          echo "Display : $(ls /dev/fb* 2>/dev/null | tr '\n' ' ')"
+          echo "Inputs  : $(ls /dev/input/event* 2>/dev/null | tr '\n' ' ')"
+          echo "IP      : $(cat /tmp/owner-net-ip 2>/dev/null || echo offline)"
+          echo "SSH     : $(pgrep dropbear >/dev/null 2>&1 && echo 'dropbear active (:22, key-only)' || echo 'not running')"
+          echo "Network :"
+          ip -br addr 2>/dev/null || ifconfig -a | grep -E '^[a-z]|inet '
+          EOF
+          sudo chmod 755 \
+            "$HOME/alpine-root/usr/local/bin/owner-dhcp.sh" \
+            "$HOME/alpine-root/usr/local/bin/owner-net-up.sh" \
+            "$HOME/alpine-root/usr/local/bin/stay-awake" \
+            "$HOME/alpine-root/usr/local/bin/reboot-stock" \
+            "$HOME/alpine-root/usr/local/bin/owner-info"
+          # Linux 3.18-compatible ext4 (no metadata_csum/orphan_file/64bit)
+          truncate -s 512M "$HOME/rootfs.ext4"
+          sudo /sbin/mkfs.ext4 -q -F -L OWNER_OS \
+            -O ^metadata_csum,^metadata_csum_seed,^orphan_file,^64bit \
+            -d "$HOME/alpine-root" "$HOME/rootfs.ext4"
+          sudo chown "$(id -u):$(id -g)" "$HOME/rootfs.ext4"
+          gzip -1 -c "$HOME/rootfs.ext4" > "$HOME/bundle/owner/rootfs.ext4.gz"
+          ls -lh "$HOME/rootfs.ext4" "$HOME/bundle/owner/rootfs.ext4.gz"
+
+      - name: Build compact static ARM BusyBox
+        run: |
+          cd "$HOME"
+          curl -sSL --retry 3 --max-time 180 -o busybox-1.36.1.tar.bz2 \
+            https://busybox.net/downloads/busybox-1.36.1.tar.bz2
+          echo "b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314  busybox-1.36.1.tar.bz2" \
+            | sha256sum -c -
+          tar xjf busybox-1.36.1.tar.bz2
+          cd busybox-1.36.1
+          make allnoconfig
+          for opt in \
+            STATIC LFS SHOW_USAGE FEATURE_PREFER_APPLETS \
+            SHELL_ASH ASH ASH_BASH_COMPAT ASH_JOB_CONTROL ASH_ALIAS ASH_OPTIMIZE_FOR_SIZE \
+            ASH_ECHO ASH_PRINTF ASH_TEST ASH_SLEEP ASH_CMDCMD \
+            SH_IS_ASH FEATURE_EDITING FEATURE_EDITING_HISTORY FEATURE_TAB_COMPLETION \
+            LS FEATURE_LS_COLOR CAT DMESG ECHO PS TOP UNAME UPTIME FREE DF MOUNT \
+            UMOUNT MKDIR RM CP MV GREP HEAD TAIL WC HEXDUMP IP FEATURE_IP_ADDRESS \
+            FEATURE_IP_LINK FEATURE_IP_ROUTE IFCONFIG UDHCPC PING CLEAR SLEEP SYNC \
+            FIND CHMOD ID PWD ENV DATE KILL FEATURE_SH_STANDALONE; do
+            sed -i "s/^# CONFIG_${opt} is not set/CONFIG_${opt}=y/" .config || true
+            grep -q "^CONFIG_${opt}=" .config || echo "CONFIG_${opt}=y" >> .config
+          done
+          sed -i 's/^CONFIG_SH_IS_NONE=y/# CONFIG_SH_IS_NONE is not set/' .config || true
+          yes "" | make oldconfig >/dev/null
+          grep -E "^CONFIG_(STATIC|LFS|SHELL_ASH|ASH|SH_IS_ASH|LS|IP)=" .config
+          make -j"$(nproc)" ARCH=arm CROSS_COMPILE=arm-linux-gnueabi- \
+            CC="$HOME/musl-arm/bin/arm-musl-gcc" EXTRA_CFLAGS="-Os" busybox
+          arm-linux-gnueabi-strip --strip-all busybox
+          cp busybox "$HOME/initramfs-stage/busybox"
+          ls -lh "$HOME/initramfs-stage/busybox"
+
+      - name: Configure and build zero-base interactive owner kernel + modules
+        env: { HOSTCFLAGS: "-fcommon -w" }
+        run: |
+          KDIR="$HOME/owner-src/linux-3.18"
+          KB_OVERRIDES="TEXT_OFFSET=0x01008000 ZRELADDR=0x01008000 PARAMS_PHYS=0x01000100 INITRD_PHYS=0x01800000"
+          python3 "$GITHUB_WORKSPACE/tools/owner-interactive/patch_kernel_tree.py" \
+            --kernel-tree "$KDIR" --repo-root "$GITHUB_WORKSPACE"
+
+          cd "$KDIR"
+          cp "$GITHUB_WORKSPACE/tools/owner-handoff/kernel-build/owner-kernel-usb-builtin.config" .config
+          rm -f vmlinux System.map
+
+          # Zero-base relocated text, MMC strictly disabled (zero eMMC writes!),
+          # USB HID + USB Ethernet + Loop/Ext4/SquashFS + PTY built-in for USB Live OS.
+          ./scripts/config --file .config \
+            --set-val PHYS_OFFSET 0x0 \
+            -d MMC_MTK -d MTKEMMC_BOOT -d MTKSDMMC_USE -d MTKSDIO_BOOT \
+            -d MTK_USE_NEW_TUNE -d MTK_USE_LEGACY_TUNE -d KMSG_DUMP_EMMC \
+            -d MMC -d MMC_BLOCK -d MTKMSDC_PARTITION \
+            -e BLK_DEV_LOOP --set-val BLK_DEV_LOOP_MIN_COUNT 4 \
+            -e EXT4_FS -e EXT4_USE_FOR_EXT23 \
+            -e SQUASHFS -e SQUASHFS_ZLIB -e SQUASHFS_LZO \
+            -e USB_HID -e HID -e HID_GENERIC -e INPUT_EVDEV -e INPUT_KEYBOARD \
+            -e INPUT_JOYDEV -e USB_ANNOUNCE_NEW_DEVICES \
+            -e USB_USBNET -e USB_NET_AX8817X -e USB_NET_AX88179_178A \
+            -e USB_NET_CDCETHER -e USB_NET_RNDIS_HOST -e USB_RTL8152 \
+            -e UNIX98_PTYS -e DEVPTS_MULTIPLE_INSTANCES \
+            --set-str INITRAMFS_SOURCE ""
+
+          set +e; ok=0
+          for a in $(seq 1 80); do
+            out=$(make ARCH=$ARCH CROSS_COMPILE="$KERNEL_CROSS" HOSTCFLAGS="$HOSTCFLAGS" $KB_OVERRIDES olddefconfig 2>&1)
+            loc=$(printf '%s\n' "$out" | sed -nE "s/^([^:]+):([0-9]+): can.t open file \"([^\"]+)\".*/\1 \2/p" | head -1)
+            if [ -n "$loc" ]; then f=${loc% *}; n=${loc#* }; sed -i "${n}s@.*@# removed missing include@" "$f"; continue; fi
+            printf '%s\n' "$out" | grep -qiE '(^|[[:space:]])(error|\*\*\*)[[:space:]]' && ok=0 || ok=1; break
+          done
+          set -e; [ "$ok" = 1 ]
+
+          # Pass 1: build vmlinux + modules_prepare (without initramfs) so our
+          # display & watchdog modules build against the exact owner ABI/symvers.
+          make -j"$(nproc)" ARCH=$ARCH CROSS_COMPILE="$KERNEL_CROSS" HOSTCFLAGS="$HOSTCFLAGS" \
+            KCFLAGS="-Wno-error" $KB_OVERRIDES vmlinux
+
+          # Build simplefb.ko, owner_scanout.ko (zero-base, 1..3 active planes), owner_watchdog.ko
+          MOD_DIR="$HOME/owner-mods"
+          mkdir -p "$MOD_DIR"
+          cp "$KDIR/drivers/video/fbdev/simplefb.c" "$MOD_DIR/simplefb.c"
+          cp "$GITHUB_WORKSPACE/tools/owner-interactive/owner_scanout.c" "$MOD_DIR/owner_scanout.c"
+          cp "$GITHUB_WORKSPACE/tools/owner-interactive/owner_watchdog.c" "$MOD_DIR/owner_watchdog.c"
+          cp "$GITHUB_WORKSPACE/tools/owner-interactive/Makefile" "$MOD_DIR/Makefile"
+          make -C "$KDIR" M="$MOD_DIR" ARCH=$ARCH CROSS_COMPILE="$KERNEL_CROSS" \
+            HOSTCFLAGS="$HOSTCFLAGS" KCFLAGS="-Wno-error" KBUILD_MODPOST_WARN=1 $KB_OVERRIDES modules
+
+          cp "$MOD_DIR/simplefb.ko" "$MOD_DIR/owner_scanout.ko" "$MOD_DIR/owner_watchdog.ko" "$HOME/bundle/owner/"
+
+          # Pack deterministic interactive initramfs
+          python3 "$GITHUB_WORKSPACE/tools/owner-interactive/pack_interactive_initramfs.py" \
+            --init "$HOME/initramfs-stage/init" \
+            --busybox "$HOME/initramfs-stage/busybox" \
+            --simplefb "$MOD_DIR/simplefb.ko" \
+            --scanout "$MOD_DIR/owner_scanout.ko" \
+            --watchdog "$MOD_DIR/owner_watchdog.ko" \
+            --output "$HOME/initramfs-stage/owner-interactive.cpio"
+
+          # Pass 2: embed initramfs and link final zImage
+          ./scripts/config --file .config \
+            --set-str INITRAMFS_SOURCE "$HOME/initramfs-stage/owner-interactive.cpio" \
+            --set-val INITRAMFS_ROOT_UID 0 \
+            --set-val INITRAMFS_ROOT_GID 0
+          make ARCH=$ARCH CROSS_COMPILE="$KERNEL_CROSS" HOSTCFLAGS="$HOSTCFLAGS" $KB_OVERRIDES olddefconfig
+          make -j"$(nproc)" ARCH=$ARCH CROSS_COMPILE="$KERNEL_CROSS" HOSTCFLAGS="$HOSTCFLAGS" \
+            KCFLAGS="-Wno-error" $KB_OVERRIDES zImage
+
+          cp arch/arm/boot/zImage "$HOME/bundle/owner/zImage-owner-interactive"
+          cp System.map "$HOME/bundle/owner/System.map"
+          cp .config "$HOME/bundle/owner/owner.config"
+
+      - name: Verify kernel layout, size bounds, OWNDCFG1 offset, and generate manifest
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+
+          bundle = Path(os.environ["HOME"]) / "bundle"
+          zimg_path = bundle / "owner/zImage-owner-interactive"
+          zimg = zimg_path.read_bytes()
+          smap = (bundle / "owner/System.map").read_text()
+
+          # 1. Check _text == c1008000 (zero-base relocated text!)
+          text_addr = None
+          for line in smap.splitlines():
+              parts = line.split()
+              if len(parts) == 3 and parts[2] == "_text":
+                  text_addr = parts[0]
+                  break
+          assert text_addr == "c1008000", f"Expected _text=c1008000, got {text_addr}"
+          print(f"OK: _text = 0x{text_addr}")
+
+          # 2. Check zero eMMC/MMC block driver symbols in owner kernel
+          for forbidden in ("msdc_partwrite", "mmc_blk_probe"):
+              assert forbidden not in smap, f"Forbidden eMMC symbol present: {forbidden}"
+          print("OK: zero eMMC/MMC write drivers in owner kernel")
+
+          # 3. Check zImage + 16 KiB DTB fits inside 4 MiB staging allocation
+          max_zimg = 4 * 1024 * 1024 - 16384
+          print(f"zImage size: {len(zimg)} bytes (limit: {max_zimg} bytes)")
+          assert len(zimg) <= max_zimg, f"zImage too large ({len(zimg)} > {max_zimg})"
+
+          # 4. Locate unique OWNDCFG1 config block in zImage
+          magic = b"OWNDCFG1"
+          first = zimg.find(magic)
+          assert first >= 0, "OWNDCFG1 magic not found in zImage"
+          assert zimg.find(magic, first + 1) < 0, "Duplicate OWNDCFG1 magic in zImage"
+          print(f"OK: unique OWNDCFG1 block at byte offset 0x{first:x}")
+
+          def sha(p: Path) -> str:
+              return hashlib.sha256(p.read_bytes()).hexdigest()
+
+          manifest = {
+              "schema": "mg186-owner-interactive-bundle-v1",
+              "text_vaddr": "0x" + text_addr,
+              "phys_offset": "0x00000000",
+              "text_offset": "0x01008000",
+              "owndcfg1_offset": first,
+              "zimage_bytes": len(zimg),
+              "files": {},
+          }
+          for rel in [
+              "stock/owner_handoff.ko",
+              "stock/ram_log_probe.ko",
+              "stock/read_ram_cached",
+              "stock/read_ram_uncached",
+              "stock/read_kmeta",
+              "stock/read_registers",
+              "stock/owner-bind",
+              "stock/owner-bootd",
+              "stock/launch-on-tv.sh",
+              "owner/zImage-owner-interactive",
+              "owner/rootfs.ext4.gz",
+              "owner/simplefb.ko",
+              "owner/owner_scanout.ko",
+              "owner/owner_watchdog.ko",
+              "owner/System.map",
+              "owner/owner.config",
+          ]:
+              fp = bundle / rel
+              manifest["files"][rel] = {
+                  "bytes": fp.stat().st_size,
+                  "sha256": sha(fp),
+              }
+          (bundle / "build-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          print(json.dumps(manifest, indent=2))
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: owner-interactive-bundle
+          path: ~/bundle/
+          if-no-files-found: error

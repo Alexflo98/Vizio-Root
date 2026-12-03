@@ -1,0 +1,116 @@
+{
+  "schema": "mg186-xhci-binding-checkpoint-v1",
+  "date": "2026-11-30",
+  "status": "ACTUAL_ARM_BUILD_AND_JOINED_MODELS_PASS; LIVE_XHCI_UNTESTED",
+  "sources": {
+    "tools/owner-handoff/xhci_binding_linux.c": "791a5806ad191db9b8025603548e7895c72ac32d6a8ecdb367773b4c78faf4b4",
+    "tools/owner-handoff/xhci_binding_linux.h": "4eb0d69f0c059455e8a76a539b250ae4ce5ba2ada1beff8c3c051a5ead89c0ed",
+    "tools/owner-handoff/xhci_profile_linux.c": "f3f44fa93b8bdcb81e7dcfd721ebfceed50c62668892590be42f304a53220caf",
+    "tools/owner-handoff/xhci_profile_linux.h": "429dbddcb7c14ba7880bba654d34b6f01fa6b7a9ebccf885f17a0afd2966fb65",
+    "tools/owner-handoff/xhci_profile_data.h": "09885931f8e04632d2ef039915f03ccc53cc4f6ed671de7943a0c3158e2f9cee",
+    "tools/owner-handoff/xhci_static_mapping_linux.c": "882a0cfcff50e1842fa449d2c405a0ffbeb86e91eca20bf0cfb2a7ef2fb6c35b",
+    "tools/owner-handoff/xhci_static_mapping_linux.h": "bc874481d42c915b983bbb16f5792635d7098acc81be055a3d2510f26e8fcb10",
+    "tools/owner-handoff/generate_xhci_profile.py": "52d7462525d87f1ddac233cd3efdd49cd25a0b92f7fd1cc8815807e303a42ad4"
+  },
+  "profile": {
+    "symbol_bindings": 13,
+    "retained_ranges": 5,
+    "retained_bytes": 3045,
+    "selected_stable_fields": 15,
+    "generator_cases": 12,
+    "generator_checks": 26,
+    "generated_private_include_sha256": "ddb2c0d4528c5959a74cc0b7029aedbde9e8bcebbd6ec6019f1f6bae44c6a5bc",
+    "generator_review_sha256": "5730a9573cddee2cc9f1131ea953e59d366ea1d0d6812944efa32c7f6c4d0eda",
+    "scope": "Selected initialized built-in kernel driver compatibility; no whole-kernel authentication or discarded-init live reads."
+  },
+  "abi": {
+    "source_family_xhci_bytes": 2744,
+    "archived_extra_private_bytes": 2752,
+    "required_runtime_hcd_private_bytes": 2756,
+    "used_xhci_prefix_bytes": 16,
+    "mismatch": "Archive stores U3MAC pointer at xhci+0x1c; corresponding source-family field is commented out. Later cached fields differ; only independently confirmed earlier prefix is used.",
+    "generic_device_and_HCD_typed_assertions_pass": true,
+    "actual_platform_driver_bytes": 88,
+    "first_build": "Rejected initial0x50 size assertion. Corrected to independently compiled0x58; selected field offsets unchanged. Initial failed attempt preserved separately.",
+    "review_sha256": "d2e9cdb63b87cda2f3908ce2e9f16f28ad91bdb3cd1fbf01fcde025fd3b93a6e"
+  },
+  "build": {
+    "objects": {
+      "xhci_binding_linux.o": "71ca5b51ab9a913ef716534d7297996982b570185b15b0bfc4c587701850e2d3",
+      "xhci_profile_linux.o": "260b1263a75454a60e2ed6259c1519bbd38220f3a6b5f18d26b54e7897cc700c",
+      "xhci_static_mapping_linux.o": "1bdeb053a76800d9626449615d90f7ba77e1ca184d5292403861edee8a668dd6",
+      "abi_layout.o": "73c09b9aa8366431c8fd1b5acb02a688170f7bbc88c8f239c493738f98112097",
+      "xhci_binding_linked.o": "d1e1f6c0951fa195a35b0fed4dfbc893cc0148f568320b76137485765a85703b"
+    },
+    "compiler": "GCC 4.8.5",
+    "warnings_as_errors": true,
+    "stack_frame_warning_bytes": 1024,
+    "prepared_config_sha256": "898ebffead9af747e54d59ba5c12c9a4fde603c7835e4aa8aecfa1b8eb312863",
+    "exact_stock_config": false,
+    "active_config_delta": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "protected_inputs_unchanged": true,
+    "stock_export_records_verified": 14,
+    "build_manifest_sha256": "b5601c28a9daba076a783ae2b8071a387570cce002edbe14e9c0a04a57402d78"
+  },
+  "ARM_models": {
+    "numbered_cases": 191,
+    "additional_baseline": 1,
+    "focused_cases": 92,
+    "safe_read_failure_positions": 87,
+    "import_gate_cases": 12,
+    "maximum_instructions": 33321,
+    "maximum_stack_bytes_excluding_modeled_services": 204,
+    "candidate_instructions": 0,
+    "proof_sha256": "abccb8f284ea9e9569040500b70fb0d2e4d0cabd62a3886676c49a8fdeaeb0b8",
+    "manifest_sha256": "39986dba35929ab41dacf16432ce367bbf1faa4f26496c04ea320d459d9ccc3c",
+    "checker_sha256": "a1c71ecd356fafe2affc146a449b829e91b8edbc930c4921a693edc6cf4469a6",
+    "scope": "Actual linked profile/binder/static-map code; kernel services and objects modeled. Archived static-map observer executes on synthetic permanent metadata."
+  },
+  "claims": {
+    "TV_access_this_checkpoint": false,
+    "live_xhci_binding_tested": false,
+    "PM_mutex_owned_in_real_kernel": false,
+    "runtime_PM_excluded": false,
+    "controller_halted": false,
+    "complete_USB_DMA_coverage": false,
+    "loader_integrated": false,
+    "owner_kernel_audio": false
+  },
+  "limits": [
+    "System PM ownership is an external real-caller prerequisite; modeled lifetime checks are not PM acquisition.",
+    "Device lock and HCD refs protect normal lifetime, not frozen transfers, runtime PM or access-safe powered hardware.",
+    "Only selected prefix is supported; source full private layout does not match archive.",
+    "Permanent list and initialized core metadata assumptions remain; modeled instruction/stack limits are not hardware bounds.",
+    "Unbound MUSB banks and other peripheral DMA coverage, terminal recovery and audio remain open."
+  ],
+  "next": "Reversible diagnostic is packaged; raw halt core is modeled. Continue retained loader/clock/access/backend integration offline, keeping live qualification and hardware halt as distinct unproved steps.",
+  "subsequent_checkpoints": [
+    "docs/evidence/mg186-xhci-binding-diagnostic-2026-11-30.json",
+    "docs/evidence/mg186-xhci-halt-2026-11-30.json"
+  ]
+}

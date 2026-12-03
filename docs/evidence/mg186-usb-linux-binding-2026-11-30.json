@@ -1,0 +1,157 @@
+{
+  "schema": "mg186-usb-linux-binding-v1",
+  "date": "2026-11-30",
+  "status": "LIVE_PM_HELD_SLOT1_BINDING_PREPARE_RELEASE_PASS; CLEANUP_CONFIRMED; NO_TERMINAL_HANDOFF",
+  "sources": {
+    "tools/owner-handoff/usb_binding_linux.c": "f80b9c0bc158bd5f35b4f505671cc7bdb08549623659df3d3822f73fd8ae0c89",
+    "tools/owner-handoff/usb_binding_linux.h": "dc36a555e026971902449bfa18d277affb92c5f7928cf38e25ccacc9debe0d04",
+    "tools/owner-handoff/usb_binding_prepare.c": "ae1cdb03e349d4a7592d5fb8088f46b413682b550666de95afe5e341294774f0",
+    "tools/owner-handoff/usb_binding_prepare.h": "136026963935521259bc20278645ed6bff386b6b8e12ffefaf462f2bae720a5b",
+    "tools/owner-handoff/usb_module_profile_linux.c": "69f19eae9c579bb2f8239733891096b5bcfff1a74da650d8880fcc0a04b9ac81",
+    "tools/owner-handoff/usb_static_mapping_linux.c": "07f67823bc6e2cb9fb94e65d638e3f5d6177432aab3afa2f9e00ae30e0d42d47",
+    "tools/owner-handoff/owner_usb_binding_diag.c": "03b59382f011dfaec811bc964d6951803598d77d938024b48a3abde5ceea4429",
+    "tools/owner-handoff/USB-BINDING-DIAGNOSTIC.md": "3a18fb61db0a8acc4a3f8451a6e4ba730bcd65507366de7ffec88336a35a33bf"
+  },
+  "build": {
+    "compiler": "GCC 4.8.5",
+    "objects": {
+      "usb_binding_linux.o": "4896d75758829009e43e3378fe4293d3ce37bf4d539a589e5d8596b7e3039003",
+      "usb_binding_prepare.o": "c5017a76c49b3fb18ccdd41844a15a43c6c9831500ee12651c3d9e71b37633ab",
+      "usb_module_profile_linux.o": "cb3afdbaa8a4861a9ecc3a032836f4c082474dbaf157c2b4ccff067bd031bd84",
+      "usb_static_mapping_linux.o": "9107bd8b294c05083783469e867e4afe72565656046ee6151c9ebe881fd6ceda",
+      "abi_layout.o": "65917a0fd51b1f11042002d03a254fb7e8651636fcc106e3c1d4e9c2af30bf74",
+      "usb_binding_linked.o": "5b61339b4756573ec355511f2129ec423c8f6409bdc8e2b02321517d6c022327"
+    },
+    "prepared_config_sha256": "898ebffead9af747e54d59ba5c12c9a4fde603c7835e4aa8aecfa1b8eb312863",
+    "exact_stock_config": false,
+    "active_config_delta": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "protected_build_inputs_unchanged": true
+  },
+  "models": {
+    "case_count": 149,
+    "additional_positive_baseline_calls": 1,
+    "new_callback_read_fault_cases": 48,
+    "maximum_instructions": 66368,
+    "maximum_stack_bytes_excluding_modeled_services": 328,
+    "candidate_instructions": 0,
+    "unchanged_prior_exhaustive_profile_suite_repeated": false
+  },
+  "model_proof_sha256": "e863975707f45676f51d21e14ed782dba5874d27cdfdfc9557748f0ea5ce81b2",
+  "coverage": [
+    "All admitted masks1/2/3 and both QMU channel-count modes.",
+    "Strict expected-device acquisition; no missing-device skip or idle inference.",
+    "Typed generic and candidate-private owner/backlink/count/resource checks.",
+    "All12 added adapter service gates and48 added callback safe-read fault positions.",
+    "Reverse cleanup, HCD put while device locked, module released last.",
+    "Actual terminal retention refuses subsequent normal cleanup without effects."
+  ],
+  "claims": {
+    "TV_access_for_this_component": true,
+    "live_binder_tested": true,
+    "PM_mutex_integration_tested": true,
+    "DMA_idle_proved": false,
+    "owner_audio_playback": false,
+    "loader_linked": false,
+    "PM_mutex_integration_scope": "Reversible diagnostic only; loader preparation/terminal transition not integrated."
+  },
+  "next": "Implement and verify separate built-in xhci-mtk lifetime/resource binding and a reversible diagnostic; complete all controller/peripheral DMA contracts before retained terminal handoff and audio testing.",
+  "diagnostic": {
+    "module_sha256": "feedf58e415d0604de1642971761b7314a63804a554e63556d03cce4e3abcf51",
+    "module_bytes": 243372,
+    "stock_export_records_verified": 25,
+    "full_module_model_cases": 23,
+    "normal_contract_cases": 22,
+    "out_of_contract_defensive_cases": 1,
+    "maximum_model_instructions": 65870,
+    "maximum_stack_bytes_excluding_modeled_services": 464,
+    "model_proof_sha256": "b4f6027ee7bee44b940df2e71f99a87f069037440ded1e7a35514c76b2e631b4",
+    "model_manifest_sha256": "9bc6ebbf9b2cf352b67777f7c947d49ada3eb043fdd580d45995c7a1c8b91e19",
+    "independent_review_sha256": "1158029f801c157616cf50b7898f817086e76448dc0813062da8509d9ca2919c"
+  },
+  "live_observation": {
+    "date": "2026-11-30",
+    "attempts": 1,
+    "selected_platform_id": 1,
+    "expected_mask": 2,
+    "receipt": {
+      "status": "PASS",
+      "step": "complete",
+      "errno": 0,
+      "prepare_called": true,
+      "prepare_rc": 0,
+      "release_called": true,
+      "release_rc": 0,
+      "binding_phase": 3,
+      "binding_stage": 7,
+      "id": 2,
+      "id_meaning": "Post-device coordinator cursor; does not select or assert platform slot2.",
+      "callback_errno": 0,
+      "cleanup": "confirmed",
+      "pm": "released",
+      "self_pin": "none",
+      "binding_retained": false,
+      "mmio": "none"
+    },
+    "helper_removed": true,
+    "temporary_upload_removed": true,
+    "same_boot": true,
+    "online_cpus_before_after": "0-3",
+    "stock_usb_state_before_after": "live",
+    "stock_usb_reference_count_before_after": 0,
+    "captured_kernel_log_tail_lines": 80,
+    "captured_kernel_log_tail_unchanged": true,
+    "all_recorded_commands_succeeded": true,
+    "live_manifest_sha256": "588dd5139b5be6ccacf0bc3f2ac81824ef61ef75999971e1513049fb3ffe98fe",
+    "scope": "Real PM ownership, selected module/device/HCD lifetimes, OF conversion, private backlinks, static-map checks and immediate reverse cleanup. No wake/reboot, audio, USB registers, DMA stop, flash or terminal handoff.",
+    "publication": "Raw logs, run/boot identities, network addresses and binaries remain private."
+  },
+  "model_limits": [
+    "No TV, VM, actual kernel/module loading, device access, network, MMIO, or candidate instruction execution.",
+    "Caller genuinely holding the stock PM mutex in scheduling-allowed pre-offline context is an external prerequisite, not a tested boolean or acquired lock.",
+    "Kernel module/device/HCD refs, mutexes, bus lookup, safe reads and OF services are explicit models; their bodies do not execute.",
+    "The exact 80-byte stock static-list observer executes against synthetic sorted permanent metadata, not physical page tables.",
+    "CONFIG_OF_DYNAMIC=n uses a permanent node pointer; no runtime node reference/release event is fabricated.",
+    "The static mapping handle is owner bookkeeping; no ioremap/iounmap or exclusive resource claim is modeled or made.",
+    "Terminal cases prove only actual cleanup refusal/state preservation in the model, not CPU exclusion, DMA drain, watchdog, launch or playback readiness.",
+    "Real helpers may stall/fault; instruction and stack bounds here exclude modeled service behavior and are not physical timing guarantees."
+  ],
+  "remaining_limits": [
+    "The modeled149-case binder matrix and23-case fullmodule diagnostic matrix are separate from one actual live observation.",
+    "Live PASS is historical; no binding is retained after receipt. Fresh preparation is required before a later use.",
+    "Only selected slot1 was bound. Missing platform devices do not prove idle or absent physical controllers.",
+    "No active-transfer/DMA stop, complete peripheral coverage, terminal CPU exclusion, watchdog recovery or speaker playback is established."
+  ],
+  "subsequent_inventory": {
+    "document": "docs/mg186-usb-controller-coverage.md",
+    "separate_bound_driver": "xhci-mtk",
+    "root_hubs": 2,
+    "one_shared_xHC_engine": true,
+    "read_only_manifest_sha256": "b5a72d0a0ba01ac124bd0c173f4e11dbe04df7b69fc91e166b99920b7f832cf4",
+    "scope": "Ordinary current sysfs/DT metadata; xHCI owner binding, register access and halt were not tested."
+  }
+}

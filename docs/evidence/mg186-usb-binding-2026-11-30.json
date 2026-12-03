@@ -1,0 +1,141 @@
+{
+  "schema": "mg186-usb-binding-checkpoint-v1",
+  "date": "2026-11-30",
+  "status": "PORTABLE_LIFETIME_COORDINATOR_PASSES_HOST_AND_ACTUAL_ARM_OBJECT_MODELS",
+  "scope": "Offline local preparation-only component. No actual Linux acquisition/profile adapter, loader integration, MMIO access, TV access or deployment.",
+  "sources": [
+    {
+      "path": "tools/owner-handoff/usb_binding_prepare.h",
+      "bytes": 6909,
+      "sha256": "48c87bdc412e10b63a882ab54c28fce5bad79f2a6b4a440603cab899cea8e2db"
+    },
+    {
+      "path": "tools/owner-handoff/usb_binding_prepare.c",
+      "bytes": 4528,
+      "sha256": "ae1cdb03e349d4a7592d5fb8088f46b413682b550666de95afe5e341294774f0"
+    },
+    {
+      "path": "tools/owner-handoff/test_usb_binding_prepare.c",
+      "bytes": 15736,
+      "sha256": "a79d73c08d85872ec5a6189e59aa2a5aff06f9c75123d67893d4871ea59a89d9"
+    }
+  ],
+  "archives": [
+    {
+      "path": "private/audio-usb-terminal-binding-plan-2026-11-30/manifest.json",
+      "bytes": 379,
+      "sha256": "4d161c202950228e3ec3bcfb430471453f9bf5046fba2297a65de35287632c9a",
+      "files": 2
+    },
+    {
+      "path": "private/audio-usb-live-profile-plan-2026-11-30/manifest.json",
+      "bytes": 519,
+      "sha256": "520549ecf354a518001dba49b853ae8f3932b7302ee1e24ac31fb128c8c2c303",
+      "files": 3
+    },
+    {
+      "path": "private/audio-usb-binding-owner-2026-11-30/manifest.json",
+      "bytes": 1010,
+      "sha256": "502364d893d27119888b40a189e2d4b8860547ab2ee6d37aecc1bd7935c4a609",
+      "files": 6
+    },
+    {
+      "path": "private/audio-usb-binding-kernel-preliminary-2026-11-30/manifest.json",
+      "bytes": 3514,
+      "sha256": "717b477bc7f9308ca08bf157e22c28885655a7f8ba0447e42d618b7a9cce5fa0",
+      "files": 23
+    },
+    {
+      "path": "private/audio-usb-binding-kernel-2026-11-30/manifest.json",
+      "bytes": 3514,
+      "sha256": "355c5cc8f821f535ce34ed93b1afcf605eb64e106f58d7b8e39dd8b9d3c36a6d",
+      "files": 23
+    },
+    {
+      "path": "private/audio-usb-binding-review-2026-11-30/manifest.json",
+      "bytes": 244,
+      "sha256": "7318b7edbd4b61f5ae73a13132b865dd725f05e4d1cfefea21bb57e8ed24624b",
+      "files": 1
+    }
+  ],
+  "validation": {
+    "cases_per_mode": 150,
+    "checks_per_mode": 9740,
+    "modes": [
+      "host ASan/UBSan O1",
+      "host O2 DNDEBUG",
+      "actual GCC4.8 kernel object under Linux-user QEMU"
+    ],
+    "kernel_object": {
+      "path": "private/audio-usb-binding-kernel-2026-11-30/arm/usb_binding_prepare.o",
+      "bytes": 9628,
+      "sha256": "8c6baa43a7f874d8dbe3f70c0a0ee33f751423f9f33a7ab7bea0900cd7d61ac3"
+    },
+    "object_imports": {
+      "usb_binding_prepare": [
+        "__aeabi_unwind_cpp_pr0"
+      ]
+    },
+    "prepared_config_sha256": "898ebffead9af747e54d59ba5c12c9a4fde603c7835e4aa8aecfa1b8eb312863",
+    "exact_stock_config": false,
+    "active_config_delta": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "independent_review": "No concrete defect found in frozen source scope; review itself did not run tests.",
+    "superseded_arm_result": "150 cases/9540 checks; final source added 200 lock-held-at-HCD-put assertions. Preliminary archive preserved.",
+    "boundary": "All Linux module/device/HCD/lock/resource/map calls are model callbacks. Only the portable coordinator object is real compiled kernel code in this model."
+  },
+  "implemented": [
+    "One consumed attempt with required callbacks validated before state mutation; fixed expected nonzero ID mask subset3 and ascending IDs0/1.",
+    "Explicit handle-transfer contract on callback success or error; missing/busy/mismatched observations stop preparation.",
+    "Reverse acquired-resource cleanup with device locks retained through corresponding HCD puts and module reference released last.",
+    "Held success can be released preterminal or irreversibly marked retained; every later cleanup attempt is refused.",
+    "No allocation, direct private structure access, PM ownership flag, MMIO, terminal execution or live profile implementation."
+  ],
+  "review_findings": [
+    "Candidate module mtk_hcd embeds platform-device storage; module pin must precede device lookup. Device references, locks and HCD references have different lifetime roles.",
+    "Three returned slots do not mean three registered devices. Candidate init always skips slot2 and conditionally registers slots0/1.",
+    "Candidate hcd rsrc_start contains a virtual pointer. Validate actual OF index1 and profile; never use it directly as a physical mapping address.",
+    "Proposed compatibility check uses exact retained GNU note, fully completed module init, bounded section/note metadata and 1852 selected retained bytes with46 computed relocations. It is not full-module authentication and cannot inspect discarded init code."
+  ],
+  "next_steps": [
+    "Implement the retained-module metadata/profile validator and its real Linux adapter before candidate-private field admission.",
+    "Wire real device locks/HCD references/current OF resource and owner mapping into the existing PM-held preparation phase.",
+    "Establish full physical-controller coverage and bounded terminal hardware operation plan, including QMU-reserved channel handling.",
+    "Integrate clock/executor and other peripheral DMA protection, then supervised mute/watchdog/audio tests within a new device window."
+  ],
+  "claims": {
+    "live_module_identity": false,
+    "Linux_resources_acquired": false,
+    "controller_coverage_complete": false,
+    "DMA_drained": false,
+    "hardware_ready": false,
+    "owner_speaker_audio": false,
+    "deployed": false,
+    "TV_access": false
+  },
+  "reproducibility": "Public sources and native test commands are documented. Private archives, candidate firmware and prepared kernel/toolchain inputs are not shipped in a clone."
+}

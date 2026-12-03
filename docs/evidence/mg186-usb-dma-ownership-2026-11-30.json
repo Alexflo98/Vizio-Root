@@ -1,0 +1,97 @@
+{
+  "TV_access": false,
+  "archive": {
+    "files": 20,
+    "manifest_sha256": "200b1feeec4ec51a3b1a7fee3671080cc25523abb603afd432e9d2b53ccd480e",
+    "name": "audio-usb-dma-ownership-2026-11-30"
+  },
+  "builds_performed": false,
+  "candidate_module_sha256": "269ce90cdcaa276d7faa9837cdacc44550e73c5af4ca8ab2887916220138df0d",
+  "checker_sha256": "67c8d6ab5ed0973cdf5ddbd68995d1e6d16a0b79a657e028f97930e31b4cdc0b",
+  "checkpoint_date": "2026-11-30",
+  "current_live_module_identity_proven": false,
+  "deployed": false,
+  "factory_code_execution": false,
+  "launch_ready": false,
+  "network_access": false,
+  "next_offline_work": {
+    "not_blocked_offline": "Normal software-contract interpretation, exact release-sequence implementation/trace comparison, and a concrete ownership design can continue offline without waiting for TV access.",
+    "not_implemented": "No release primitive, kernel backend, detach operation, hardware observer or TV test was added by this evidence unit.",
+    "ownership_work_still_possible_offline": "Design the stock-context transition around the existing admission\u2192managed endpoint flush/dequeue\u2192IRQ/work synchronization ordering. Preserve the candidate QMU giveback-before-disable difference and unbounded vendor wait as concrete integration gaps; do not call normal usb_remove_hcd a bounded adapter for the QMU core.",
+    "precise_unresolved_fact": "This bounded archive review has no matching MT53xx/MG186 ordinary HSDMA revision/errata contract that strengthens the observed zero-control sequence into a separately acknowledged bus-drain guarantee. A matching specification or explicitly accepted vendor driver contract is required for that stronger interpretation; adding a guessed wait or readback does not supply it.",
+    "supported_offline": "Implement or model the exact ordinary candidate release sequence with explicit controller/channel/endpoint/direction input and failure-aware I/O callbacks; compare completing traces with these pinned instructions. Report a driver-contract-qualified abort/release outcome, preserving the exact32-bit read/modify/write behavior and actual sequence. This is implementation work, not a new hardware theorem."
+  },
+  "ordinary_release": {
+    "candidate_range": ".text[0x2128,0x226c)",
+    "explicit_properties": [
+      "No direct channel-control readback/idle poll after the zero write and no DMB/DSB in the release body.",
+      "The optional TX check scans channel control words and panics if same endpoint has(enable|transmit)==3; it does not wait for completion. Actual panic relocation is at0x1eb8.",
+      "Source/candidate release does not zero address/count. Program path separately writes address/count, DSB SY, then enable at0x20c0..0x20cc.",
+      "A barrier in the start path is not an acknowledgment that old peripheral writes have drained."
+    ],
+    "sequence": [
+      "Read interrupt status byte at base+0x200; if this channel bit set, write that bit in low8 of aligned32-bit register, preserving other bytes.",
+      "At0x218c write32 zero to base+0x204+16*channel.",
+      "TX: read16 TXCSR at base+0x102+16*endpoint; if0x9400 set, perform debug control scan, then clear0x9400 via aligned32-bit CSR read/modify/write.",
+      "RX: read16 RXCSR at base+0x106+16*endpoint; if0xe800 set, clear0xe800 via aligned32-bit CSR read/modify/write.",
+      "Clear controller used-channel bitmap bit and store software status1(FREE) at channel+0x14."
+    ],
+    "source": "drivers/usb/host/mtk_hcd.c:2682-2730",
+    "status_function": {
+      "behavior": "BUSERROR bit0x100 returns BUS_ABORT4. Control low-nibble0xd records address-start, writes control0, returns MODE1_SHORTPKT2. Otherwise address>=start+count returns FREE1; smaller address returns BUSY3. No polling or independent drain acknowledgment.",
+      "candidate_range": ".text[0x12c4,0x1364)",
+      "interpretation": "FREE has normal driver completion/abort meaning. It is not an independently observed bus-drain bit.",
+      "source": "drivers/usb/host/mtk_hcd.c:2824-2874"
+    }
+  },
+  "overall_completion_percent": null,
+  "ownership_limits": [
+    "QMU gives back URBs before later unlocked, unbounded queue disable.",
+    "Endpoint lock is dropped for completion callbacks; PM uses a different lock.",
+    "Framework admission and IRQ dispatch flags do not by themselves synchronize already-admitted work.",
+    "Normal endpoint flush and usb_kill_urb waits are not deadline-bounded.",
+    "Packaged module and source-family matches do not identify the live controller or silicon revision."
+  ],
+  "positive_contract": {
+    "candidate_abort_precedes_URB_giveback": true,
+    "framework_allows_URB_reuse_after_giveback": true,
+    "generic_Mentor_abort_order_differs_from_candidate": true,
+    "logging_only_stop_does_not_prove_DMA_survives_normal_removal": true,
+    "normal_teardown_flushes_transfers_before_stop": true,
+    "separate_hardware_drain_ack_established": false
+  },
+  "profile_sha256": "9a3ff26f04f55dec9aa694e34810893fec2a810475b14193aeeee93ddbafc62d",
+  "review_sha256": "2651cf7d75875c8cc9a223e600a38bb7fcb3e27dfd56afbf045c2c7630b733df",
+  "schema_version": 1,
+  "scope": "Ordinary USB DMA abort contracts and exact normal teardown/ownership routing",
+  "source_family_sha256": {
+    "drivers/usb/core/hcd.c": "bb8e26da98f894b93efbf2550dd0b4af6873518858303971608481e4fc9789c4",
+    "drivers/usb/core/hub.c": "6beadd29dac91a53012df2e60ae1fa957dcb6c5a32e300ab272425ee40cd9203",
+    "drivers/usb/core/message.c": "b437921042a193afbd1475d3f25ed44625a30fa20c60fdf4d8aa8c9b7337d987",
+    "drivers/usb/core/urb.c": "f2aa57f26c59a69848814b20a3be2ecabff21ec73d9fbd819299899b6d7ffc9b",
+    "drivers/usb/host/mtk_hcd.c": "4385c54c967550a04e77b6e3c1c889ca554ddc2c69007195f7db24ad2a470281",
+    "drivers/usb/host/mtk_hcd.h": "563c2ba473855e19db5a2188296d5ffc5ad896aa0d1f5753718e2bf2c8cd6d50",
+    "drivers/usb/host/mtk_qmu.c": "b39803f2fd613684582b253fe51b7b60e9f78a8cb7c240fa07ddf8a6bc077ff5",
+    "drivers/usb/musb/musb_dma.h": "aec3b551d7efec0f924d47ecc5a8cd7553484e441cb3fe17d9b5d7b6cb29eda5",
+    "drivers/usb/musb/musbhsdma.c": "04a44ce722f5fab93689707843989f7b2ecda9265dd7f7efc13a280381662a16",
+    "drivers/usb/musb/musbhsdma.h": "26170ba11fbfc7173a0cd3344b6330e3d8d2066409163682705b9b76b9989451",
+    "include/linux/usb/hcd.h": "7daaa67d4d10755502fd1a7d727aceb0c5377a411d93fc8ed57b08ca98584a8e"
+  },
+  "stock_Image_sha256": "5ff340ee26c17dec7c5e44fa598b277dae9502b4369575c808a66691b80e7883",
+  "validation": {
+    "counts": {
+      "candidate_branches": 7,
+      "candidate_ranges": 14,
+      "candidate_sites": 4,
+      "relocations": 20,
+      "stock_dispatch_sites": 3,
+      "stock_function_disassemblies": 2,
+      "stock_teardown_call_edges": 10
+    },
+    "device_access": false,
+    "factory_code_execution": false,
+    "result": "PASS_SCOPED_ARCHIVED_BYTE_BINDINGS",
+    "runs": 1,
+    "source_builds": 0
+  }
+}

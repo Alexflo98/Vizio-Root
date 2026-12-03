@@ -1,0 +1,185 @@
+{
+  "format": "MG186-STAR-CONTROL-RESOURCES-1",
+  "status": "IMPLEMENTED_COMPILED_AND_MODELED_OFFLINE",
+  "TV_access": false,
+  "local_only": true,
+  "sources": [
+    {
+      "path": "tools/owner-handoff/star_control_mapping_linux.c",
+      "bytes": 4161,
+      "sha256": "37eb77aa5d2fc1ae2f3827366c914af697313848a878b2486bf715703a399351"
+    },
+    {
+      "path": "tools/owner-handoff/star_control_mapping_linux.h",
+      "bytes": 1891,
+      "sha256": "1bf7953135d8b8643e1455a314afb7ab74320fe00f4006b7c09d1862e8973401"
+    }
+  ],
+  "resources": {
+    "policy_origin": "Matching source family; require exact current unique OF nodes and resource metadata.",
+    "windows": [
+      {
+        "compatible": "Mediatek, CKGEN",
+        "index": 0,
+        "start": "0xf000d000",
+        "bytes": 4096,
+        "star_base": "IPLL"
+      },
+      {
+        "compatible": "Mediatek, PDWNC",
+        "index": 0,
+        "start": "0xf0028000",
+        "bytes": 4096,
+        "star_base": "PDWNC"
+      }
+    ],
+    "original_Star_extents_unchanged": true,
+    "dynamic_OF_excluded": true,
+    "hardware_reads": false,
+    "ownership_transitions": false
+  },
+  "build": {
+    "manifest": {
+      "path": "private/audio-star-control-mapping-build-2026-11-30/manifest.json",
+      "bytes": 5775,
+      "sha256": "4c916f9795ed0474813eb6a977f65f4200fbe7657892ec9b983e1b2729ab51c2"
+    },
+    "report": {
+      "path": "private/audio-star-control-mapping-build-2026-11-30/arm/build-result.json",
+      "bytes": 3064,
+      "sha256": "030c319590d9e4daa863e4aa45262fc626ce3b1496c692265ee9dd956c318147"
+    },
+    "checks": {
+      "path": "private/audio-star-control-mapping-build-2026-11-30/artifacts-check.json",
+      "bytes": 2521,
+      "sha256": "872e107cfe98ba666dc56c695d7caa3b1cc8085b9a93f2f59d16d084a409a26e"
+    },
+    "objects": [
+      {
+        "path": "private/audio-star-control-mapping-build-2026-11-30/arm/star_control_mapping_linux.o",
+        "bytes": 22004,
+        "sha256": "9538ecbecdb92c1c46944afb53dd2917efd8c096988864d663b1bf2c23a8e4bf"
+      },
+      {
+        "path": "private/audio-star-control-mapping-build-2026-11-30/arm/star_mapping_linux.o",
+        "bytes": 141636,
+        "sha256": "5d51af2d4f5f1c5825c1c7f73aa961a9fcf25dc5e645211beb70208b60b20e64"
+      },
+      {
+        "path": "private/audio-star-control-mapping-build-2026-11-30/arm/star_control_mapping_combined.o",
+        "bytes": 161704,
+        "sha256": "60b5139231abf26858d8a0168e90a47732d48d2b039166459abb4ebfc0b4f855"
+      },
+      {
+        "path": "private/audio-star-control-mapping-build-2026-11-30/arm/abi_control_mapping.o",
+        "bytes": 129608,
+        "sha256": "bceb004c46a0c06f138a9a0ac24b5109ba394625bfe631a685f29005dbc4e808"
+      }
+    ],
+    "actual_export_pairs": 8,
+    "ABI_constants": 41,
+    "prior_grounded_checks": 20,
+    "new_output_layout_checks": 3,
+    "reused_mapper_byte_identical": true,
+    "compiler": "GCC 4.8.5",
+    "prepared_config_differences": 6,
+    "exact_stock_config": false
+  },
+  "model": {
+    "proof": {
+      "path": "private/audio-star-control-mapping-arm-2026-11-30/proof.json",
+      "bytes": 110908,
+      "sha256": "30e15028fedd1b07b7fcd96db2d143203536f6af514402dad68f5aaa4521ccfc"
+    },
+    "manifest": {
+      "path": "private/audio-star-control-mapping-arm-2026-11-30/manifest.json",
+      "bytes": 1521,
+      "sha256": "657122bf51058c3f5b4ba64c2858014655644c53073191bd9bd5ca4d4888ca1b"
+    },
+    "actual_ARM_composition_cases": 46,
+    "maximum_instructions": 4107,
+    "maximum_native_stack_bytes": 776,
+    "modeled_service_frames_included": false,
+    "actual_components": 2,
+    "both_original_mapper_calls_executed": true,
+    "kernel_services_modeled": true,
+    "genuine_binding_input_synthetic": true,
+    "real_binder_executed": false,
+    "MMIO": false,
+    "final_proof_promoted_byte_identically": true
+  },
+  "static_control_grounding": {
+    "report": {
+      "path": "private/audio-star-external-power-review-2026-11-30/report.json",
+      "bytes": 11367,
+      "sha256": "eda05462258e1ce3878b15e271cfdc4523536a0811e9ca876c7a41f1e348a3b0"
+    },
+    "manifest": {
+      "path": "private/audio-star-external-power-review-2026-11-30/manifest.json",
+      "bytes": 2838,
+      "sha256": "95aa5f594b5a8ae619ec0d53b1519dd9c8b9d390e82d89284396e897966bf136"
+    },
+    "later_observer_order": [
+      "PDWNC+0x90",
+      "PDWNC+0x94",
+      "CKGEN+0x164",
+      "CKGEN+0x1c0"
+    ],
+    "stop_at_first_mismatch": true,
+    "MAC_read_authority": false,
+    "full_initialization_or_DMA_drain_proof": false
+  },
+  "reviews": [
+    {
+      "path": "private/audio-star-control-mapping-source-review-2026-11-30/review.json",
+      "bytes": 4002,
+      "sha256": "65cbbd17808935f16baea3929790bfbfa2a3f46337825f60aa0817ec1c634dbb"
+    },
+    {
+      "path": "private/audio-star-control-mapping-source-review-2026-11-30/manifest.json",
+      "bytes": 166,
+      "sha256": "66c5621111ecbe77dc51670874b8278f26df64fed176f020c7408d9372a1472f"
+    },
+    {
+      "path": "private/audio-star-control-mapping-arm-review-2026-11-30/review.json",
+      "bytes": 6770,
+      "sha256": "cc19d59a7b21564fee91314cb4f100fb626c21cc3d5aabc582f42ac8a2821daa"
+    },
+    {
+      "path": "private/audio-star-control-mapping-arm-review-2026-11-30/manifest.json",
+      "bytes": 330,
+      "sha256": "d890972de554aae2dc34771386dc36a5b603a8de3f3f91ce0ff46303db4b8ffa"
+    }
+  ],
+  "cpu_policy": {
+    "decision": "KEEP_EXACT_HELPER_NO_NEW_FREEZER_TRANSACTION",
+    "report": {
+      "path": "private/audio-cpu-frozen-notifier-review-2026-11-30/review.json",
+      "bytes": 9033,
+      "sha256": "24738acc8509f2549860937f81c260ef727c3dfca4183db8ca1c5f00c5296be5"
+    },
+    "manifest": {
+      "path": "private/audio-cpu-frozen-notifier-review-2026-11-30/manifest.json",
+      "bytes": 9145,
+      "sha256": "aa44319ff167e231643a13fbda64f5bc9d538c1bae9790414223a180239f8ee3"
+    },
+    "selected_notifier_callbacks": 7,
+    "freezer_suspend_functions": 8,
+    "function_spans": 15,
+    "function_span_bytes": 6556,
+    "selected_static_word_checks": 26,
+    "instruction_execution": false,
+    "production_loader_changed": false,
+    "hard_task_freezing_requirement_found": false,
+    "complete_runtime_notifier_inventory": false,
+    "precommit_CPU_scheduler_restoration_proven": false
+  },
+  "limitations": [
+    "No TV access, MMIO, sound, module load, CPU operation or owner-kernel handoff.",
+    "Separate OF resource evidence does not create exclusive shared-controller ownership or establish electrical access.",
+    "Future four-field matching would not prove full power sequencing, clock delivery, initialization, DMA drain or RAM reuse.",
+    "Repeated metadata checks assume normal static-OF/kernel integrity and do not supply a hard deadline or arbitrary-corruption recovery.",
+    "Keep existing CPU helper with scoped frozen-event scheduler semantics; no new freezer justified by selected handlers alone.",
+    "Existing diagnostic, original mapper, generated loader and owner Image unchanged; remaining physical and DMA integration stays open."
+  ]
+}

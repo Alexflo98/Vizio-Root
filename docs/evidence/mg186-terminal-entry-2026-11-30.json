@@ -1,0 +1,148 @@
+{
+  "TV_access": false,
+  "actual_ARM_checks": {
+    "accepted_paths": 2,
+    "allocation_cases": 19,
+    "allocation_refusals": 17,
+    "allocation_stop": "Before first staging memcpy",
+    "coverage_clarifications": [
+      "Guard response to a nonzero CPU-offline result is exercised with modeled PM ownership and unchanged hotplug gate; it releases only PM ownership and never reaches watchdog writes. The callback does not simulate the individual CPU-mask mutations of partial hotplug failure. Thus the case covers failure propagation and absence of rollback calls, not a physical or fully modeled CPU-offline transaction.",
+      "The executed guard write hook admits stack/preempt, prepared PGD and expected watchdog locations only; it never admits writes to the modeled online CPU mask. CPU0/mask witness values are explicitly injected at each actual load.",
+      "Kernel/cache/logger callbacks are models. In particular record_handoff_stage is not opcode-executed in this proof; root separately bound its moved-global loads. Actual trace_map_range and inlined mapping-preparation instructions do execute against constructed PGD memory.",
+      "After the first modeled watchdog write, imported helper dispatch is refused; the internal record_handoff_stage callback for103 remains explicitly modeled. This is not a claim that no internal function call occurs after commitment.",
+      "All raw park cases execute exactly12 instructions with only the first at cpsid if and the next11 at its self-branch; there are no data reads/writes or SP/LR changes.",
+      "Seven relevant compiled imports were bound to actual archived __ksymtab entries; pm_mutex is an exact resolved private symbol. This is not all-import runtime verification or current live identity proof."
+    ],
+    "guard_cases": 34,
+    "pages_checked_per_accepted_path": 1024,
+    "raw_park_bytes": 8,
+    "raw_park_cases": 8,
+    "raw_park_sha256": "2774f639666270b0cbc252037872ec69d98385537162250097c20f0ebf0bec32",
+    "resolver_fragment_cases": 4,
+    "static_init_order": "At ae4 success enters abort-table hook/jump code. Trace tail uses owner_reset_finish at be4; alternate C-returning jump paths c68/ca0 converge on raw park ca4/ca8. Failure at ae0 branches6ac to restore/unregister/unmap/free/vfree cleanup. No whole init or reset-tail execution performed.",
+    "stock_export_bindings": 7
+  },
+  "archives": [
+    {
+      "files": 8,
+      "manifest_sha256": "c7c306ab4d67cae4bb1ee9d0548ba44906d51f424285f093e01993cd9b113bb0",
+      "name": "audio-terminal-entry-owner-2026-11-30"
+    },
+    {
+      "files": 2,
+      "manifest_sha256": "f9a76a4d3755e545b481961a15cc178e651a4cbafce30b2adad35f606aa12ec8",
+      "name": "audio-terminal-entry-review-2026-11-30"
+    },
+    {
+      "files": 24,
+      "manifest_sha256": "3ed25371069fdc75b3b6adf7051db57292d646a2788abe34b78812bad2adcaa8",
+      "name": "audio-terminal-entry-build-2026-11-30"
+    },
+    {
+      "files": 3,
+      "manifest_sha256": "15c2b6c536a3a3b705b8481783e57cd1cb50074b08f4f8698a69bb30c4ad2a50",
+      "name": "audio-terminal-entry-arm-2026-11-30"
+    },
+    {
+      "files": 3,
+      "manifest_sha256": "abc6b6457468a3f399643730157fc29c77460dff7af6e7917385456fdc33e09d",
+      "name": "audio-terminal-entry-allocation-2026-11-30"
+    }
+  ],
+  "build": {
+    "active_config_delta": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "exact_stock_config": false,
+    "module_sha256": {
+      "owner_handoff_lowlog": "1ed4c2f5f55e22166394afe1589a5f3ab849bc52b9f3354e7711b76ae4026239",
+      "owner_handoff_reference": "6782cb05268fae181a05e449f0e0fbde68159a573e600dfd3a796235c2112618"
+    },
+    "original_build_inputs_preserved": true,
+    "prepared_config_sha256": "898ebffead9af747e54d59ba5c12c9a4fde603c7835e4aa8aecfa1b8eb312863"
+  },
+  "checkpoint_date": "2026-11-30",
+  "contract": {
+    "CPU": "Checked set_cpus_allowed_ptr(current,CPU0), currentCPU0, required preferred API success, exact online maskCPU0, repeated current/online witness after preemption/IRQ/FIQ masking.",
+    "PM": "mutex_trylock before sleeping affinity/offline operations; retained after success; only owned mutex released on precommit error.",
+    "parameters": "Existing mg186-mute-lowlog-v1 layout parameters remain unchanged; input still requires watchdog_reset and trace_reset4. Strengthened generated source has a new exact hash; old source/modules are not relabeled.",
+    "post_jump_return": "A regular C return from do_handoff_jump branches to independent ARM assembly cpsid if; branch-self. No marker, data, literal, stack, logger, watchdog or ownership cleanup in that handler. It does not promise to catch an impossible return from separately declared __noreturn owner_reset_finish.",
+    "precommit_error": "Returns without USB/MMU handoff or watchdog arming. Restores only masks/preemption added by final guard and releases owned PM mutex. CPU affinity, partially/successfully offlined CPUs, hotplug gate and prepared idmap entries may remain changed; no full rollback or recovery claim.",
+    "required_symbols": [
+      "disable_nonboot_cpus",
+      "pm_mutex"
+    ],
+    "scope": "Generated guarded loader only; pinned legacy source and frozen archives unchanged.",
+    "terminal_success": "Returns0 withPMmutex retained,preemption disabled,IRQ/FIQ masked and watchdog writes issued+barrier. There is no later printk/sleep/normalcleanup on this generated path."
+  },
+  "deployed": false,
+  "generated_source_sha256": "a5920d35438bb8991d7ab43b9f554486f99047ab88a263a66678aed0fb55f4f9",
+  "host_checks": {
+    "C_cases_per_build": 35,
+    "C_checks_per_build": 1509,
+    "python_modes": [
+      "normal",
+      "-O"
+    ],
+    "python_test_groups_per_mode": 8
+  },
+  "launch_ready": false,
+  "legacy_loader_unchanged": true,
+  "legacy_source_sha256": "069d402add433b0a64d770ca8392aa5405697435df9b1e79d00b7103ab1c54c5",
+  "limits": [
+    "Only exact guard/trace-map, resolver fragment and raw-park owner opcodes execute in Unicorn. Kernel APIs, scheduler, offlining, PM mutex, cache flush and record_handoff_stage are explicit model callbacks. No kernel/module is loaded or executed on host/TV.",
+    "Controller clocks, MMU translation changes, hardware watchdog countdown/reset, actual CPU power state and asynchronous DMA are not modeled or proved. The guard has no clock/deadline callback; CPU offlining is a synchronous modeled result, not a bound on the real API.",
+    "Trace PGD writes execute against constructed ordinary memory; cache flush callbacks record ranges without implementing physical coherence. The record_handoff_stage model is explicit and does not execute its CP15/logger instructions.",
+    "Resolver fragment starts with seeded register context from its earlier init path. Whole allocation/layout/filesystem init and actual reset tail are not executed.",
+    "Raw park covers execution reaching its two instructions with a valid code mapping; arbitrary impossible return/misbranch from noreturn reset assembly is outside the claim.",
+    "Precommit errors release owned mutex/local masks only; CPU affinity, partial-offline/gate state and idmap preparation are not restored. Success pins no peripheral or memory ownership beyond the documented entry contract.",
+    "No peripheral shutdown or new live adapter is integrated; complete DMA-memory protection and launch/recovery binding remain open.",
+    "Archived proprietary inputs and detailed local evidence are separately held. Public commands reproduce host checks; hashes do not publish or reconstruct private artifacts."
+  ],
+  "next_step": "Compose bounded QMU/ordinary DMA operations with one shared transition budget, explicit plan conflicts and retained resources; separately bind terminal hardware observations and live controller identity/lifetimes.",
+  "overall_completion_percent": null,
+  "owner_Image_changed": false,
+  "reports_sha256": {
+    "private/audio-terminal-entry-allocation-2026-11-30/pins.json": "7efbc029715cf18b6b85c30206f9c5731509f4800dc67fb06d79d2e8f42a7a76",
+    "private/audio-terminal-entry-allocation-2026-11-30/proof.json": "15988ba895b53954cf30e8d8406018aaa2343504e0e8f817f6cc57f69f6de86d",
+    "private/audio-terminal-entry-arm-2026-11-30/final-review.json": "37b9e28ebd8aef5d4245c0c517e49ffae58f17c6001f30f6836a3e85f7a282e2",
+    "private/audio-terminal-entry-arm-2026-11-30/proof.json": "9a67af4cfaf64f0d711c34aae5a7ab1c76c315369ab88bde7e1ccb94b3bd83f3",
+    "private/audio-terminal-entry-build-2026-11-30/arm/build-result.json": "0eb276cb891ea614ae6a34da8f383c912f289691bf8abe70db7e778262a4e23c",
+    "private/audio-terminal-entry-build-2026-11-30/stage-recorder-global-bindings.json": "baa608507f4d874a36831677993f4a02c46c9a38a5a9b9493f2a7cf5f18a5af3",
+    "private/audio-terminal-entry-owner-2026-11-30/host-tests.json": "a4d04e22aa064fe6e5893657d554cd394954e5817ce8aafca2284829cfbe03d1",
+    "private/audio-terminal-entry-review-2026-11-30/source-review.json": "e060de31e87838db78881ae705755a7ae62f493dbb784ccad1c4c2c9a75c92be",
+    "private/audio-terminal-entry-review-2026-11-30/static-api-review.json": "632b95d5b15fd8914a08595b6a1a6cfef4a8a6227d0a65a4e9ce473ec1277722"
+  },
+  "schema_version": 1,
+  "scope": "Generated low-memory loader terminal-entry guard, exact GCC4.8 module, host and ARM models",
+  "sources_sha256": {
+    "tools/owner-trial/generate_lowlog_loader.py": "1d2373417f5d4b0733016325297237cf98244cd8f8bbe57c3c7018f5e17a35d3",
+    "tools/owner-trial/lowlog_layout.h": "bf13939ec0dc635ade4d52ba63f650b52a40ecc34d4eb39c46fd7ea7657ccccf",
+    "tools/owner-trial/test_generate_lowlog_loader.py": "4808c13390b64c3188f47c9b186e9fa614b60a4c56ab0c61fa6534129fa78805",
+    "tools/owner-trial/test_lowlog_terminal_entry.c": "c37de0165410f06d3d943a91e93d8fe0bce5ef6332f2010feb25bd5f17e09135",
+    "tools/owner-trial/test_lowlog_terminal_entry.py": "0cc3efbe3436ccd85b9d493dde028361d0886734fcd09b9a60396ef0fbca6b1f"
+  }
+}

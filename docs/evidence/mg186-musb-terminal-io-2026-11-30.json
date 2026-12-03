@@ -1,0 +1,203 @@
+{
+  "format": "MG186-MUSB-TERMINAL-IO-EVIDENCE-1",
+  "status": "PASS_OFFLINE_COMPILED_CAPTURE_DECODER_AND_BACKEND_MODELS",
+  "TV_access": false,
+  "sources": [
+    {
+      "path": "tools/owner-handoff/musb_io_linux.c",
+      "bytes": 22661,
+      "sha256": "c07c243bc828c6b05b709ad3dd8996fa112ce15c3aa2742a26a4ca77d11869a2"
+    },
+    {
+      "path": "tools/owner-handoff/musb_io_linux.h",
+      "bytes": 6424,
+      "sha256": "7e96f725a56e69804a2703f45d2323dc6260a082177e0135d54bb79beea4e765"
+    },
+    {
+      "path": "tools/owner-handoff/usb_controller_snapshot.c",
+      "bytes": 10829,
+      "sha256": "1a96fb76db1c7e7c2183f20b3620f1a874f3fb9fa830b54449538b106b155683"
+    },
+    {
+      "path": "tools/owner-handoff/usb_controller_snapshot.h",
+      "bytes": 5414,
+      "sha256": "cf1a798bb0acd04bd09d61ef6229edfbdcf8d0378e31b85558d57846a2408f48"
+    },
+    {
+      "path": "tools/owner-handoff/test_usb_controller_snapshot.c",
+      "bytes": 18660,
+      "sha256": "e5885638084b81e41612b39765b5d9b5038cde07ac9b4af0f20a3c5550859fa9"
+    }
+  ],
+  "host_tests": {
+    "cases_per_run": 506,
+    "checks_per_run": 3544,
+    "modes": [
+      "ASan/UBSan",
+      "optimized"
+    ],
+    "record": {
+      "path": "private/audio-usb-controller-snapshot-owner-2026-11-30/host-tests.json",
+      "bytes": 4464,
+      "sha256": "5b5ee4d851518fb24b8cf1d5623e4264483231aec5b4c2721946f5f4a85d65e3"
+    },
+    "manifest": {
+      "path": "private/audio-usb-controller-snapshot-owner-2026-11-30/manifest.json",
+      "bytes": 930,
+      "sha256": "e35abb2ad3a923db6dc61c4722fe68baf39a1ab3430dc09492624c3decb810d7"
+    }
+  },
+  "build": {
+    "identity": {
+      "path": "private/audio-musb-io-kernel-2026-11-30/arm/build-and-tests.json",
+      "bytes": 37876,
+      "sha256": "48fb0526c7308931ce5cb2192849863362f5c542b09c1a4223a7ffb83c81784e"
+    },
+    "objects": [
+      {
+        "path": "private/audio-musb-io-kernel-2026-11-30/arm/musb_io_linux.o",
+        "bytes": 130304,
+        "sha256": "8b90a9918f49194c45730a3cc3ac23e0b822309ccca4d2e625dade633867d27b"
+      },
+      {
+        "path": "private/audio-musb-io-kernel-2026-11-30/arm/usb_controller_snapshot.o",
+        "bytes": 14916,
+        "sha256": "155fbfac56fc4bf8d5bdfdf92264ff5c9512914f0c39937ed0196108fab2b9e5"
+      },
+      {
+        "path": "private/audio-musb-io-kernel-2026-11-30/arm/usb_terminal_sequence.o",
+        "bytes": 14932,
+        "sha256": "f05faa1ac71fb99da046dbca4f2881e04e757b05035e8dacafb886d6e5370299"
+      },
+      {
+        "path": "private/audio-musb-io-kernel-2026-11-30/arm/usb_dma_abort.o",
+        "bytes": 10044,
+        "sha256": "40cb89d1dc759df60fb87bfa5850cd594762ff03f8e27ec558379f13b6e986aa"
+      },
+      {
+        "path": "private/audio-musb-io-kernel-2026-11-30/arm/usb_qmu_stop.o",
+        "bytes": 7008,
+        "sha256": "7b7adce2b582fd513cdb851f99fc61c76cdd0e9a0daa21d7685ab5610a60df59"
+      },
+      {
+        "path": "private/audio-musb-io-kernel-2026-11-30/arm/terminal_clock.o",
+        "bytes": 8068,
+        "sha256": "4de772322705bde0fee0fed6aac1801cf5877301cba31e39a78bb46e6430e664"
+      },
+      {
+        "path": "private/audio-musb-io-kernel-2026-11-30/arm/terminal_clock_linux.o",
+        "bytes": 9404,
+        "sha256": "8ebff06d707f4105779dde00370cead53cae32cc31f30c2e08c887412a59c0d3"
+      },
+      {
+        "path": "private/audio-musb-io-kernel-2026-11-30/arm/usb_binding_linux.o",
+        "bytes": 110892,
+        "sha256": "3bb4a80bfe74da378b23c9902f5f40bcd4d761a88f44ce2765ce977eb91d7c9e"
+      },
+      {
+        "path": "private/audio-musb-io-kernel-2026-11-30/arm/usb_binding_prepare.o",
+        "bytes": 9608,
+        "sha256": "e581618864dc9b946e32d3ebce7d47c51e7e522febc2fb5304e054c78c6824ef"
+      },
+      {
+        "path": "private/audio-musb-io-kernel-2026-11-30/arm/usb_module_profile_linux.o",
+        "bytes": 46464,
+        "sha256": "f95e6d244b46ce54f05cdfc521a5f5b9ab8f98fe73d910aea4a8940efac48f0e"
+      },
+      {
+        "path": "private/audio-musb-io-kernel-2026-11-30/arm/usb_static_mapping_linux.o",
+        "bytes": 27812,
+        "sha256": "7030514e9eb3195e6853e91ebdaf15a049d3d15db1e8a38a6c1cfea96e7c6fe4"
+      },
+      {
+        "path": "private/audio-musb-io-kernel-2026-11-30/arm/abi_layout.o",
+        "bytes": 87912,
+        "sha256": "3d61cabd083ce76db61c02f95e40ad79af642bbfdd1bec26e6c252714ff40fbb"
+      },
+      {
+        "path": "private/audio-musb-io-kernel-2026-11-30/arm/musb_io_linked.o",
+        "bytes": 370932,
+        "sha256": "aa0ddbc1858999c9b769749b29bbc3313564c6a3b9ee984d68e3c2aba887b65c"
+      }
+    ],
+    "export_bindings": {
+      "path": "private/audio-musb-io-kernel-2026-11-30/stock-import-bindings.json",
+      "bytes": 2461,
+      "sha256": "5b61b21be077bd99bebd474501db1d9b735cf88775ae130f6a68d1590180a945"
+    },
+    "verified_exports": 22,
+    "ordering": {
+      "path": "private/audio-musb-io-kernel-2026-11-30/ordering-review.json",
+      "bytes": 1798,
+      "sha256": "fe002b927d343f435c347ac4f2bcdebbf88ad05e92775741669b7b6ed92f6f67"
+    },
+    "manifest": {
+      "path": "private/audio-musb-io-kernel-2026-11-30/manifest.json",
+      "bytes": 28533,
+      "sha256": "2c5b64193c21ad6e3184996b05db2ec95ee69f5dbec05bb24a901e1081d77f2c"
+    },
+    "compiler": "GCC 4.8.5 with prepared MG186 headers and six documented configuration differences; stock reports GCC 4.8.2",
+    "flags": [
+      "-Werror",
+      "-Wframe-larger-than=1024"
+    ],
+    "actual_kernel_decoder_harness": {
+      "cases": 506,
+      "checks": 3544,
+      "result": "PASS under qemu-arm; actual kernel decoder object, synthetic snapshots, userspace test driver"
+    }
+  },
+  "models": {
+    "cases": 49,
+    "max_instructions": 207357,
+    "proof": {
+      "path": "private/audio-musb-io-arm-2026-11-30/proof.json",
+      "bytes": 48188,
+      "sha256": "19c9a0ace7e49133be003b537a4793eb0416c87240fd59a9a6b8d48726a90a18"
+    },
+    "checker": {
+      "path": "private/audio-musb-io-arm-2026-11-30/check_musb.py",
+      "bytes": 19825,
+      "sha256": "36d51900b553dad2c6a9cc61b9922886dbf16cfc63fcb578cb4fb6d74bbbd1f0"
+    },
+    "manifest": {
+      "path": "private/audio-musb-io-arm-2026-11-30/manifest.json",
+      "bytes": 1674,
+      "sha256": "a063cddbbc9af0b94dd7e382fd085307e986a0cd640c1ce0fdc2b18dc00d062f"
+    },
+    "scope": [
+      "Actual backend/decoder/aggregate/primitive/clock instructions execute with synthetic retained binding and kernel metadata.",
+      "Native CPU identity/counter outcomes and register behavior are modeled. Stock division instructions execute; memory services are bounded models.",
+      "No binder acquisition, real scheduler/hotplug/device IO or loader/handoff runs. Retained allocations and physical DMA drain are not established."
+    ]
+  },
+  "independent_reviews": [
+    {
+      "path": "private/audio-musb-io-review-2026-11-30/review.json",
+      "bytes": 7658,
+      "sha256": "fb67139d86e8aa0c63bd6045d20278cecea4425fb25673a1b254e1eddae22860"
+    },
+    {
+      "path": "private/audio-musb-io-review-2026-11-30/model-review.json",
+      "bytes": 5194,
+      "sha256": "338e12d5a8bea52b691143a9753df0984712b456a1c8529f8d9329e64db0b9a8"
+    },
+    {
+      "path": "private/audio-musb-io-whitelist-review-2026-11-30/review.json",
+      "bytes": 9271,
+      "sha256": "9c736c97cc1ea5324d568a0a1e258709eed42bd63e7d1a653e65dd3308f4200e"
+    }
+  ],
+  "design_manifest": {
+    "path": "private/audio-musb-terminal-plan-2026-11-30/manifest.json",
+    "bytes": 3256,
+    "sha256": "26e7bd42e682a1c324e0a4b2baed58c7fe1d6fd34c6507520088deda32c16b74"
+  },
+  "limits": [
+    "MUSB slot1 only. A genuine retained binding, completed caller CPU-offline history and watchdog commitment remain obligations of the integrating loader. This backend has not yet been wired into that loader.",
+    "EMPTY is a complete scoped observation with no selected operation, not aggregate execution or complete controller idle. OK covers only selected primitive outcomes.",
+    "The shared absolute deadline and local 5 ms cap cover private capture, register discovery, decode, execution and final sampling. They cannot interrupt a stalled hardware instruction.",
+    "No transfer-buffer inventory, hardware transaction-drain acknowledgment, other-controller or whole-system DMA coverage, reclamation authorization or launch readiness established.",
+    "No TV access, playback, settings, persistent firmware writes or deployment. All changes local."
+  ]
+}

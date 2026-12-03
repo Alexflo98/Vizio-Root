@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-30",
+  "scope": "Offline mute-result parsing and package/recovery evidence consistency",
+  "continuation": "Active autonomous goal; complete protected-memory inventory and recovery acquisition/launch integration offline",
+  "overall_completion_percent": null,
+  "TV_access": false,
+  "TV_SSH_invoked": false,
+  "sound": false,
+  "deployed": false,
+  "handoff": false,
+  "launch_ready": false,
+  "kernel_or_modules_changed": false,
+  "parser": {
+    "test_groups_per_mode": 32,
+    "modes": [
+      "normal Python3.9.6",
+      "optimized Python3.9.6"
+    ],
+    "fixtures": "synthetic RAM/USB byte records",
+    "complete_failed_assertions_retained_as_failure": true,
+    "module_load_alone_never_passes": true,
+    "unsupported_or_inconsistent_evidence_refused": true
+  },
+  "wrapper": {
+    "test_groups_per_mode": 21,
+    "modes": [
+      "normal Python3.9.6",
+      "optimized Python3.9.6"
+    ],
+    "actual_assembler_used": true,
+    "fixture_substitutions": [
+      "Actual assembler with existing synthetic module hash substitution",
+      "Generated RAM/USB/recovery observations"
+    ],
+    "CLI_exit_codes": {
+      "0": "consistent recorded digital pass",
+      "1": "consistent supported digital failure, result saved",
+      "2": "refused evidence"
+    },
+    "commit_record": "result.json"
+  },
+  "archived_format_review": {
+    "result": "PASS_FORMAT_ONLY",
+    "RAM_text_bytes": 56392,
+    "USB_records": 857,
+    "ANSI_resets_each": 2,
+    "mute_events_found": 0,
+    "mute_verdict": null,
+    "RAM_header": "synthetic wrapper around earlier clock text; not original retained-header validation",
+    "new_TV_access": false,
+    "ram_text_sha256": "613490b0b8814951a84fdd33c317092d49371b31cca0b30de79124906da48eea",
+    "usb_log_sha256": "c3f310587014e7e10ec8836abc831f9e1515b14f3c2c3f4e4206c1e43dc13393"
+  },
+  "review": {
+    "kind": "read-only independent source audit",
+    "concrete_defect_found_in_final_sources": false,
+    "ANSI_delta_reviewed": true
+  },
+  "sources_sha256": {
+    "tools/owner-trial/verify_mute_result.py": "64f38790cb471b2f63454b50179a2df36c945ed1f04a09753096e69062abcfd0",
+    "tools/owner-trial/test_verify_mute_result.py": "3a8935cc3eb11c567dd6d2421f1b1ef640edd07c4aed864685347fbf7fa76442",
+    "tools/owner-trial/mute_result_log.py": "dcd92b1f539a31875c3c1b8f0425ced05f1c96a5ad385faebe355c24394dd59b",
+    "tools/owner-trial/test_mute_result_log.py": "2f8ec3d0a4ceda1da728b48c08ccb752b8d8dcf4b9b63862a72ea580f5eceb78",
+    "tools/owner-trial/assemble_mute.py": "1db22bb67c4a4a5114aa10e418fa22ec98febc2ae10de10f5229bd401ae09b11",
+    "tools/owner-trial/test_assemble_mute.py": "c334783a14e9dfdebc98881a9c6347da903178c10741d8342cc282d925c19c89",
+    "tools/owner-audio/reserve_dtb.py": "2e212454ee22f9cadeb66d12ee14ae9a3709bee2fb309cb882ebf9aa169af872",
+    "tools/owner-modules/pack_mute_diag.py": "63f0a909dc028cd321be1ac3aa99f429eb96769031a252cb393eb940b472f30c",
+    "tools/owner-modules/ram_log_receipt.py": "514c8589fc3e9278e9d1f1cea7e8471d57558756bfab5ca2d5f97e53392a464b",
+    "tools/owner-modules/arm_veneers.py": "a533cf41e852e5c7ed29c3fde829256ac1b288e01dc5247852fc4f81366dd48e",
+    "tools/owner-modules/mute_diag_probe.c": "ec5dbf51200ded0a4a0c8b28d43b2128fcc469c4c2e0a2c1b83ae889371e3fad",
+    "tools/owner-modules/mute_diag_init.c": "e45f0c7ceee82cc064fe77bb25dc65e69f792fc8443a1ee3db1b5e54669f237e",
+    "tools/owner-modules/usb_bootlog.h": "7c8da1aaa26331288484805059019bd187ea1d3ef1f19b61ec0d173ec89c2d40",
+    "tools/owner-handoff/kernel-build/owner_bootlog.c": "f1d6deef70cc7b07ba64207ef653c76c23e0f5a4e394005b4e2b8c5c7e99276d",
+    "tools/owner-audio/aproc_mute.c": "7180efc8dfeba22fc84f838471936abee048d89a0bbfce02a59ed3d4378bfa5e",
+    "tools/owner-audio/aproc_mute.h": "38d7e3631eab1ea2415b19a7e4e15e538f741e0cc60d72b35d9b5c7a66987b85",
+    "tools/owner-audio/aproc_mute_linux.c": "e2fe3989c6efa3964deacab7e0b664e75eb95592059b0579d1b6f568e823a4df",
+    "tools/owner-audio/aproc_mute_linux.h": "ba30c35cc3588309e776e41922f692cc542cd477fd6e2ce255a5b9c9f233c15f"
+  },
+  "format_source_printk_sha256": "8236c14c062d1155601911e7eb891ab72222f719f6e5a15ac55024fa90e8c89b",
+  "archive": {
+    "name": "audio-mute-result-2026-11-30",
+    "manifest_sha256": "143051925f4555b20ec7c1a1a791f04f8153e4a8beb003600e6d122bdc969e95",
+    "files": 23
+  },
+  "limits": [
+    "No fresh mute or recovery observation; synthetic fixtures do not establish hardware behavior.",
+    "A complete digital report does not prove electrical/acoustic mute, settling or audio playback.",
+    "Recorded recovery boot/release/CPU/module fields are consistency checks, not device authentication or watchdog causality.",
+    "Independent pins and acquisition provenance remain required; the verifier issues no launch approval.",
+    "Complete protected-memory inventory, recovery acquisition and actual staging/launch integration remain open."
+  ]
+}

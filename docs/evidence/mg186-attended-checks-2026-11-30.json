@@ -1,0 +1,104 @@
+{
+  "format": "MG186-ATTENDED-CHECKS-1",
+  "date": "2026-11-30",
+  "owner_home_confirmed": true,
+  "TV_access": true,
+  "local_only": true,
+  "xHCI": {
+    "result": "PASS_PREPARATION_AND_RELEASE",
+    "module_sha256": "6ad2df5b7a53f6b9a112d0212a09022e5d1809f7779cc57b385a2ba7f4a0a21e",
+    "transport_steps": 27,
+    "all_steps_returned_zero": true,
+    "load_attempts": 1,
+    "module_removed": true,
+    "temporary_removed": true,
+    "postflight_checks": {
+      "boot_matches_preflight": true,
+      "final_boot_matches_preflight": true,
+      "cpu_online_matches_preflight": true,
+      "driver_link_matches_preflight": true,
+      "captured_kernel_log_tail_unchanged": true,
+      "captured_tail_lines": 80
+    },
+    "MMIO": false,
+    "halt": false,
+    "private_evidence": [
+      {
+        "path": "private/audio-xhci-binding-live-2026-11-30/run-diagnostic.py",
+        "bytes": 14759,
+        "sha256": "fbb41a22be4350c7d702e0d5b70beb4b03b8dec21e65479cace2cf725f9113ae"
+      },
+      {
+        "path": "private/audio-xhci-binding-live-2026-11-30/preflight.json",
+        "bytes": 1042,
+        "sha256": "d3101b996d45e6c7a3a11e38b407ca6c9becd904f6e3f279804612e3bc356b14"
+      },
+      {
+        "path": "private/audio-xhci-binding-live-2026-11-30/live-preflight-observations.json",
+        "bytes": 55442,
+        "sha256": "3dc8263fc42efa4557584c1b8c889234748ca391f8e3c9f443adaf2415c6326d"
+      },
+      {
+        "path": "private/audio-xhci-binding-live-2026-11-30/result.json",
+        "bytes": 73294,
+        "sha256": "9b38cdc63032bdd1600eaa72ac73bd566bfd20f2bcca22c23097bb3ac6dca70b"
+      }
+    ]
+  },
+  "audio_baseline": {
+    "result": "PASS_READ_ONLY_CAPTURE_AND_CLEANUP",
+    "batches": 3,
+    "ordered_reads_per_batch": 9,
+    "pins": {
+      "205": {
+        "route": 0,
+        "direction": 1,
+        "output": 1,
+        "input": 1
+      },
+      "211": {
+        "route": 0,
+        "direction": 1,
+        "output": 0,
+        "input": 0
+      }
+    },
+    "meter_control_before_and_after": "0x80000200",
+    "stored_meter_count": "0x6c00",
+    "fresh_frequency_measurement": false,
+    "mute_assertion": false,
+    "electrical_or_acoustic_mute_proof": false,
+    "reader_sha256": "9b701dc7b249466a5ac7b0529b2539991bb182352f93c73c1e48145762e26d89",
+    "temporary_removed": true,
+    "transport_steps": 20,
+    "private_evidence": [
+      {
+        "path": "private/audio-home-readonly-live-2026-11-30/read-baseline.py",
+        "bytes": 5146,
+        "sha256": "2d3c18a514e4374062977c4b929560d4c4e9485532d3fd32ec828aaeedad3e86"
+      },
+      {
+        "path": "private/audio-home-readonly-live-2026-11-30/result.json",
+        "bytes": 63276,
+        "sha256": "6aecab8d8a55fe281af36815ec67d1faa675b10de960a02d509c23de45523762"
+      }
+    ]
+  },
+  "settings_writes": false,
+  "CPU_changes": false,
+  "owner_kernel_launch": false,
+  "audio_playback": false,
+  "reboot": false,
+  "eMMC_bootloader_or_fuse_writes": false,
+  "limits": [
+    "Separate historical snapshots, not simultaneous retained controller ownership.",
+    "No controller-register halt or DMA-drain result.",
+    "Stored audio register samples are not mute assertion or a fresh clock measurement.",
+    "Remaining Ethernet/other-DMA and fresh handoff/recovery requirements remain open."
+  ],
+  "independent_saved_result_review": {
+    "path": "private/audio-home-live-review-2026-11-30/live-review.json",
+    "bytes": 4373,
+    "sha256": "c3ee1b072d2da8c34f3f592629a19338b318da3d3922dda20455290db32dd8ba"
+  }
+}

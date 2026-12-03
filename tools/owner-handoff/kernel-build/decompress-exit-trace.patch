@@ -1,0 +1,42 @@
+--- a/arch/arm/boot/compressed/head.S
++++ b/arch/arm/boot/compressed/head.S
+@@ -12,6 +12,8 @@
+ #include <asm/assembler.h>
+ 
+ 	.arch	armv7-a
++#include "owner_decompress_address.h"
++#include "owner_decompress_trace.h"
+ /*
+  * Debugging stuff
+  *
+@@ -493,8 +495,11 @@
+ 		add	r2, sp, #0x10000	@ 64k max
+ 		mov	r3, r7
+ 		bl	decompress_kernel
++		owner_decomp_stage 20
+ 		bl	cache_clean_flush
++		owner_decomp_stage 21
+ 		bl	cache_off
++		owner_decomp_stage 22
+ 		mov	r1, r7			@ restore architecture number
+ 		mov	r2, r8			@ restore atags pointer
+ 
+@@ -1033,8 +1038,10 @@
+ 		bic	r0, r0, #0x000c
+ #endif
+ 		mcr	p15, 0, r0, c1, c0	@ turn MMU and cache off
++		owner_decomp_stage 25
+ 		mov	r12, lr
+ 		bl	__armv7_mmu_cache_flush
++		owner_decomp_stage 26
+ 		mov	r0, #0
+ #ifdef CONFIG_MMU
+ 		mcr	p15, 0, r0, c8, c7, 0	@ invalidate whole TLB
+@@ -1300,6 +1307,7 @@
+ #endif /* CONFIG_ARM_VIRT_EXT */
+ 
+ __enter_kernel:
++		owner_decomp_stage 23
+ 		mov	r0, #0			@ must be 0
+  ARM(		mov	pc, r4	)		@ call kernel
+  THUMB(		bx	r4	)		@ entry point is always ARM

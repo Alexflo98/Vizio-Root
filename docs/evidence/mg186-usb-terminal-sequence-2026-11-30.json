@@ -1,0 +1,143 @@
+{
+  "TV_access": false,
+  "archives": [
+    {
+      "files": 1,
+      "manifest_sha256": "627bbed17b4adee3908f24fc6484e383858889dd26e2e36e94480d15cfb1e5ce",
+      "name": "audio-usb-terminal-plan-2026-11-30"
+    },
+    {
+      "files": 4,
+      "manifest_sha256": "77ca00fb998cae49469357ef21f0edfd65148f2aa9436e80f3742d74e18334cb",
+      "name": "audio-usb-terminal-sequence-owner-2026-11-30"
+    },
+    {
+      "files": 31,
+      "manifest_sha256": "43f1f56317460fdea5805b79fcd5afd9532cc4263e5b4ad8736a5bf9e36c08da",
+      "name": "audio-usb-terminal-sequence-kernel-2026-11-30"
+    },
+    {
+      "files": 1,
+      "manifest_sha256": "61998ab21351c07694a03a9fbb226294e11024f7f39216381ab910951b5e14a8",
+      "name": "audio-usb-terminal-sequence-review-2026-11-30"
+    }
+  ],
+  "checkpoint_date": "2026-11-30",
+  "checks": {
+    "actual_ARM_cases": 201,
+    "actual_ARM_checks": 10252,
+    "cases_per_mode": 201,
+    "checks_per_mode": 10252,
+    "coverage": [
+      "3-operation mixed2-controller exact routing/order including QMUinactive-afterSTOP positive1,DMAcomplete0,andQMUinitialinactive0.",
+      "OppositeRX/TX same numericendpoint accepted while duplicatechannel,same-direction endpoint andQMUordinaryoverlap refused.",
+      "Every17IO failureposition in mixedtrace, both effect-free andmodeledpartialwrite variants; noadditional clocks beyondmandatory childpostcheck andnolateroperations.",
+      "Clockcallbackfailureall38positions; backwardanddeadlinepositions2..38, spanningchildepochs/transition/final success. Firstclockfailure consumes butstartsnochild.",
+      "Combinedwritefailure+postclockerror/backward/deadline retainsglobalcause,rawchildCLOCK_ERROR andwriteattemptcount.",
+      "Exactbudget equality versus1nsremaining;equal/frozenclock,budget1,initialzero,UINT64wrap.",
+      "One QMU poll-limit andone unplanned-hardware TXconflict stop lateroperations without extra post-failure clock.",
+      "Full36-operation3-controller plan with78modeledIO/193clocks andfixedreport bounds.",
+      "41 invalidvariants including lastoperation,missingcallbacks/pointers,bounds/enums/reservedchannel/collision; entire request/report unchanged andzero callbacks.",
+      "Repeatedvalid invocation after everyadmittedsuccess/failure isSPENT withno callbacks orreportchanges."
+    ],
+    "host_modes": [
+      "ASan/UBSan -O1",
+      "-O2 -DNDEBUG"
+    ],
+    "independent_review": "No concrete defect in frozen source/tests or compiled bindings; no repeated suites",
+    "method": "New GCC4.8 aggregate object plus exact previously checked child kernel objects, linked to a Linux-user model harness under QEMU"
+  },
+  "compiled": {
+    "active_config_delta": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "child_objects_sha256": {
+      "usb_dma_abort.o": "e2185e44d97d6e6ed40db3ecb5fa7a9e16f3d901a053c458b4918184e03b9431",
+      "usb_qmu_stop.o": "9193182b88d5dd442c7f6fad45e4ad9290c1c0a1189e143b71f2537021850497"
+    },
+    "complete_nested_stack_bound": null,
+    "exact_stock_config": false,
+    "harness_sha256": "d5685cfc5d5c41816c579cf7f9a2bef1e1ca5326816b558437202540379845f9",
+    "initial_import_gate": "Compilation succeeded; initial allowlist omitted kernel __memzero. Gate failure preserved; ARM header and call ABI reviewed before harness link.",
+    "object_imports": [
+      "__aeabi_unwind_cpp_pr0",
+      "__memzero",
+      "memset",
+      "owner_usb_dma_abort_once",
+      "owner_usb_qmu_stop_once"
+    ],
+    "object_recompiled_after_import_review": false,
+    "object_sha256": "c383c9dfa503a38509a50844f4a95055e95f6a3ed4c67d1456a6672ecdfcd506",
+    "prepared_config_sha256": "898ebffead9af747e54d59ba5c12c9a4fde603c7835e4aa8aecfa1b8eb312863",
+    "primary_frame_bytes": 192,
+    "prior_prepared_inputs_preserved": true,
+    "test_only_support_sha256": "fdf1946f5a801126b10743ab1ac0037e60943069b3c6a863c7f28ffda152c853"
+  },
+  "contract": {
+    "budget_ns": [
+      1,
+      5000000
+    ],
+    "clock": "One first/last state for all operations; every child sample is globally checked; next-child/final boundary checks; global cause retained independently of child CLOCK_ERROR.",
+    "controllers": "1..3 unique numeric slots in0..2; every declared slot used; profiles DMA8 or QMU7",
+    "failure": "Invalid/spent preserve caller state and invoke no callbacks. Admitted request consumed before firstclock, partial reports retained, no callbacks after firstfailure.",
+    "operations": "Nonempty plan with39 storage slots; conflicts and profiles limit valid maximum to36. Caller order preserved. No discovery or completeness claim.",
+    "storage": "3792-byte ARM report is caller-owned; no aggregate array on function stack.",
+    "success": "Supplied child sequences completed only; not shutdown, DMA drain or memory-reuse approval."
+  },
+  "deployed": false,
+  "launch_ready": false,
+  "limits": [
+    "All hardware/time callbacks are explicit models. Clock checks cannot interrupt stalls or establish real-time behavior of frozen/nonphysical clocks.",
+    "Test-only __memzero maps to userspace memset; compiler memory/unwind support uses libc/libgcc. No stock-kernel service or physical IO is exercised.",
+    "Terminal CPU/PM/IRQ exclusion and controller identity/mapping/lifetime must be supplied independently; this returning core does not enforce the loader park callsite.",
+    "Hardware observations, complete operation inventory/order, remaining bus masters, recovery and physical mute/audio remain unverified.",
+    "Private archives and proprietary source/build inputs are separately held; hashes do not publish their contents."
+  ],
+  "loader_changed": false,
+  "next_step": "Bind a terminal-safe raw clock and frequency, then acquire/validate actual terminal hardware plan and retained controller mappings before loader integration.",
+  "overall_completion_percent": null,
+  "owner_Image_changed": false,
+  "primitives_changed": false,
+  "reports_sha256": {
+    "private/audio-usb-terminal-plan-2026-11-30/plan.json": "b29c03dfa486a13ce6f8b36cd0ca9eb950bbfd8e511342cab94961166a0fc1fd",
+    "private/audio-usb-terminal-sequence-kernel-2026-11-30/arm/build-and-tests.json": "623a150d5bacb95c98c5f17efcac8207d8fb06c5c76d4a5e4883bc6b6ac1e7b5",
+    "private/audio-usb-terminal-sequence-kernel-2026-11-30/compiler-import-review.json": "80ec7d3bd811c7d1faf9eab06b6f589170f00176e4cb69a5af8c50d28a25322d",
+    "private/audio-usb-terminal-sequence-owner-2026-11-30/host-tests.json": "2e736d0188492e0b717b2346b2884810401997664963cfbf9d21c7fd871e4fac",
+    "private/audio-usb-terminal-sequence-review-2026-11-30/review.json": "d9e02380f8b9aa7007b35d63513bc155055e27bf9be4d2354ec08dd36a5b95f0"
+  },
+  "schema_version": 1,
+  "scope": "Consume-once executor of a caller-supplied QMU/DMA operation plan with one shared deadline",
+  "sources_sha256": {
+    "tools/owner-handoff/test_usb_terminal_sequence.c": "413f402f16ffd8c62c2d4a31037263a2e3fd68e05d3e42e423eb69cab24f0a1c",
+    "tools/owner-handoff/usb_dma_abort.c": "b4243c7e06dee7ace0442f685c364611c2ee7a4313354e0c94ed42ad285deace",
+    "tools/owner-handoff/usb_dma_abort.h": "3e04c61a904b8db22a400e7547f527a0d267468a9fe43f8b239e8feae9d761c8",
+    "tools/owner-handoff/usb_qmu_stop.c": "4c9fedb7efbd98a7bcb8b0add2dc04e567be45f84dbf5009d8665b87c91e675e",
+    "tools/owner-handoff/usb_qmu_stop.h": "87d8357c549c01e906b208bcfd7e494f9718184473c50a8c09f6ab365d16c514",
+    "tools/owner-handoff/usb_terminal_sequence.c": "2058449ab291d55c50ff0774709c08f201ae3d53544c07529b75d55ee317462f",
+    "tools/owner-handoff/usb_terminal_sequence.h": "e48a65f523428ab42ea679fbccb6a52433d7e631f5b7aa15d91249ff6b9479bf"
+  }
+}

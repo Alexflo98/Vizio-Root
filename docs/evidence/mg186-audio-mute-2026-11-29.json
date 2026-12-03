@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-29",
+  "timezone": "America/Los_Angeles",
+  "scope": "One-shot Linux mute diagnostic and firmware-side close/transfer investigation",
+  "overall_completion_estimate_percent": 36,
+  "estimate_basis": "Approximate engineering judgment for dependable replacement firmware; not test coverage or schedule",
+  "public_source_sha256": {
+    "tools/owner-audio/aproc_mute.c": "7180efc8dfeba22fc84f838471936abee048d89a0bbfce02a59ed3d4378bfa5e",
+    "tools/owner-audio/aproc_mute.h": "38d7e3631eab1ea2415b19a7e4e15e538f741e0cc60d72b35d9b5c7a66987b85",
+    "tools/owner-audio/aproc_mute_linux.c": "e2fe3989c6efa3964deacab7e0b664e75eb95592059b0579d1b6f568e823a4df",
+    "tools/owner-audio/aproc_mute_linux.h": "ba30c35cc3588309e776e41922f692cc542cd477fd6e2ce255a5b9c9f233c15f",
+    "tools/owner-audio/test_aproc_mute_linux.c": "3a8fbfedd8545fcfe893def9464717c619ee64ce9b654cba6308e1512c7db997",
+    "tools/owner-modules/mute_diag_probe.c": "ec5dbf51200ded0a4a0c8b28d43b2128fcc469c4c2e0a2c1b83ae889371e3fad",
+    "tools/owner-modules/mute_diag_init.c": "e45f0c7ceee82cc064fe77bb25dc65e69f792fc8443a1ee3db1b5e54669f237e",
+    "tools/owner-modules/pack_mute_diag.py": "63f0a909dc028cd321be1ac3aa99f429eb96769031a252cb393eb940b472f30c",
+    "tools/owner-modules/test_mute_diag_init.c": "5e1dea9e56f389a2f8631c5ea3c1dc6a6cb642bfd1bc0ec91b3df81f3f121d06",
+    "tools/owner-modules/test_pack_mute_diag.py": "4240b53ff1631911ed3c96e07ba9384cb88d36dcaa452ed778b76d7bb6c090bc"
+  },
+  "physical_activity": {
+    "stock_snapshot_only": true,
+    "same_boot_samples": 3,
+    "chip_word": "0x58860002",
+    "decoded_pins": {
+      "205": {
+        "route": 0,
+        "direction": 1,
+        "output": 1,
+        "input": 1
+      },
+      "211": {
+        "route": 0,
+        "direction": 1,
+        "output": 0,
+        "input": 0
+      }
+    },
+    "temporary_reader_removed": true,
+    "GPIO_or_clock_or_audio_setting_writes": false,
+    "owner_kernel_mute_assertion": false,
+    "electrical_or_acoustic_mute_verified": false,
+    "raw_boot_identity_published": false
+  },
+  "mute_backend": {
+    "profile": "v505g9-mute-diagnostic-v1",
+    "max_admitted_operations_per_lease": 1,
+    "deadline_ns": 5000000,
+    "register_span_bytes": 76,
+    "preflight_words": 5,
+    "expected_success_MMIO_accesses": 31,
+    "expected_success_writes": 6,
+    "retain_after_any_attempted_write": true,
+    "claim_performs_MMIO": false,
+    "automatic_initializer": false,
+    "unmute_operation": false,
+    "physical_readiness": false,
+    "external_profile_requirements": [
+      "Board identity and target-pin authority",
+      "No hotplug, suspend, rebinding, target-pin or pinmux competitor",
+      "Exclude unlocked GPIO output-query path; exact backlight timer absent",
+      "Resource claim cannot revoke static aliases or unknown MCU access",
+      "Fresh trial bindings and external watchdog"
+    ]
+  },
+  "validation": {
+    "host_ASan_UBSan_cases": 153,
+    "host_TSan_cases": 153,
+    "exact_Image_cases": 196,
+    "MMIO_deadline_boundaries": 62,
+    "actual_kernel_locks_and_IRQ_instructions_executed": true,
+    "modeled_services": [
+      "try_module_get",
+      "module_put",
+      "__request_region",
+      "__release_region",
+      "__arm_ioremap",
+      "__arm_iounmap",
+      "of_find_node_by_path",
+      "of_get_property",
+      "ktime_get"
+    ],
+    "modeled_hardware": [
+      "MMIO registers and input sampler",
+      "time",
+      "resource and mapping effects"
+    ],
+    "host_manifest_sha256": "7b31faf337b06ba879891a3c78f73c067bf3eb0dd3a44501b8e0105f07056f01",
+    "exact_Image_proof_sha256": "13e957d365942d2db18fb1c4bf856c80b9dcec52c26b3b98e32ee71873a87253"
+  },
+  "linked_Image": {
+    "sha256": "51c8f8f7bf6145918498354a1f055093a159f57e510a32141d19081091743979",
+    "components": 22,
+    "global_audio_functions": 58,
+    "exported_helpers": 12,
+    "audio_initializers": false,
+    "unchanged_reference_objects": [
+      "aproc_pll2.o",
+      "aproc_pll.o",
+      "aproc_clock.o",
+      "aproc_clock_diag.o",
+      "aproc_clock_linux.o",
+      "aproc_io_linux.o",
+      "of_reserved_mem.o"
+    ],
+    "never_deploy": true,
+    "reason": "Old initramfs and no fresh trial bindings"
+  },
+  "diagnostic_launcher": {
+    "module_sha256": "67c73c6ded296a0da6fe51c42fd69f223485091e0481673a42fd4cd51ff2f0f1",
+    "actual_module_backend_cases": 156,
+    "actual_kernel_relocations": 22,
+    "genuine_exports": 7,
+    "module_proof_sha256": "ae46f0d8869f8ca84364002dda1e8ca1b7b63bb179d26fcfe20d9bb512a38a12",
+    "complete_module_loader_executed": false,
+    "parameter": "arm=1; default arm=false in module",
+    "module_init_keeps_owner_alive_after_claim": true,
+    "module_exit": false,
+    "PID1_cases": 17,
+    "packaging_test_groups": 8,
+    "static_ARM_compile_passed": true,
+    "private_placeholder_init_never_deploy": true,
+    "deployable_trial_assembled": false,
+    "init_validation_sha256": "0dcfc234037c746ced1bdca16cb11cfed58a0b3acbe0cfe2273c1b19ced5aef0"
+  },
+  "firmware_inspection": {
+    "prepared_payload_bytes": 578048,
+    "prepared_payload_sha256": "b8d34df5271e52eb534ede4355a61ca41b2fa17ea837a3fe0805e5dfcfe8b598",
+    "architecture": "Raw ARM/Thumb; exact CPU subtype unresolved",
+    "close_fragment_cases": 22,
+    "transfer_fragment_cases": 29,
+    "close_proof_sha256": "f7299c83e0aec2ce57407b19922e768ae2b866e5478a85f2f594667fe9ebb423",
+    "transfer_proof_sha256": "62a889df6217ef5b60ca7092603dee444049cc2cd0acb5641aef5cbb71656751",
+    "findings": [
+      "Inspected close callbacks write software state; sender polls mailbox transport",
+      "Four transfer primitives use CPU/shared-memory ring copies",
+      "A fifth connects RAM samples with an address-driven audio port",
+      "Actual IRQ subhandler can rearm port after the tested close callbacks",
+      "This is not a complete worker-acknowledgement lifecycle simulation",
+      "Shared/cache waits and pointer helper returns do not define complete port drain"
+    ],
+    "limits": [
+      "Modeled RAM, scheduling, cache operations and peripheral values",
+      "APROC-visible addresses are not established host physical addresses",
+      "Port direction, disable/completion, IRQ exclusion and complete worker/cache order unresolved"
+    ]
+  },
+  "clock_followup": {
+    "UBoot_regular_files_scanned": 3319,
+    "Linux_regular_files_scanned": 51399,
+    "named_queries_resolved_bit31": false,
+    "maximum_safe_factory_count_multiplication": 178956,
+    "nominal_default_Fs5_APLL2_Hz": 147456000,
+    "nominal_alternate_Fs4_7_APLL2_Hz": 135475200,
+    "same_nominal_as_APLL1_for_default": true,
+    "different_selector_does_not_predict_different_count": true,
+    "strict_observer_changed": false,
+    "erratum_sha256": "17adea181ab6c32ce37ba49dfe85dffeb801d54e6a7a406a9ba8f355fa160c0a"
+  },
+  "remaining_physical_requirements": [
+    "Owner-kernel digital mute trial and independent electrical/acoustic validation",
+    "Complete register/alias ownership and specific port quiescence contract",
+    "Validated meter-status/freshness semantics",
+    "DSP startup, fresh acknowledgments and playback"
+  ],
+  "reproducibility": {
+    "public": "Source-model tests and commands in tutorial and tool READMEs",
+    "private": "Exact Image, proprietary inputs and instruction harnesses remain separately archived",
+    "hashes": "Identify artifacts without substituting for access or reproduction"
+  },
+  "previous_checkpoint": "mg186-audio-pll2-2026-11-29.json"
+}

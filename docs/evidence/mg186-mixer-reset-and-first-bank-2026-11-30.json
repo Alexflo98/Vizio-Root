@@ -1,0 +1,304 @@
+{
+  "format": "MG186-MIXER-RESET-FIRST-BANK-1",
+  "status": "OFFLINE_FIRMWARE_EVIDENCE_NOT_AN_ATTACH_PROTOCOL",
+  "TV_access": false,
+  "sound": false,
+  "production_firmware_changed": false,
+  "owner_Image_changed": false,
+  "local_only": true,
+  "reset_cases": 7,
+  "consumer_cases": 4,
+  "max_reset_instructions": 9681,
+  "max_consumer_instructions": 5757,
+  "actual_clear_bytes": 73728,
+  "nominal_pcm_bytes": 18432,
+  "copied_and_reported_sequence": [
+    1,
+    2,
+    0
+  ],
+  "first_bank_permission": "Conditional on real initialization and exclusive ownership; not granted by this model",
+  "findings": {
+    "clear_bytes_per_reset": 73728,
+    "nominal_selected_pcm_region_bytes": 18432,
+    "range_domain": "APROC CPU byte addresses; no host physical alias inferred",
+    "reset_ranges": [
+      [
+        7063280,
+        7137008
+      ],
+      [
+        7081712,
+        7155440
+      ],
+      [
+        7100144,
+        7173872
+      ]
+    ],
+    "reset_frame": {
+      "types": [
+        10,
+        11,
+        12
+      ],
+      "command": 6,
+      "argument1": 3,
+      "argument2": 0
+    },
+    "post_frame": {
+      "types": [
+        10,
+        11,
+        12
+      ],
+      "command": 6,
+      "argument1": 2,
+      "argument2": "bank0..2"
+    },
+    "start_shared_word_indices": [
+      324,
+      332,
+      1700
+    ],
+    "old_notification_words_preserved_by_reset": true,
+    "unique_reset_ack_established": false,
+    "first_copied_bank_under_verified_reset_and_no_interleaving": 1,
+    "copied_and_reported_sequence": [
+      1,
+      2,
+      0
+    ],
+    "unconditional_first_bank_permission": false,
+    "requirements_not_resolved": [
+      "genuine exclusive mixer/mailbox/notification ownership",
+      "selected worker safe point before reset/resynchronization",
+      "ownership of entire actual0x12000 reset extent",
+      "fresh causal completion and old notification retirement",
+      "host/APROC cache visibility",
+      "CPU handoff and full inherited DSP memory preservation"
+    ]
+  },
+  "proof_scopes": [
+    "Actual callback, factory helper, memory fill, both dispatchers and full top IRQ instructions. Synthetic byte-addressed RAM and MMIO input words; no skipped instructions/callback stubs. No hardware exception delivery, concurrent worker execution, cache/bus visibility, host address translation or DMA model.",
+    "Actual reset, bank-post callback, b9b0 consumer, division, CPU copy, descriptor metadata branch and shared publish/DSB instructions. Synthetic unique bank contents, destination, modeled host flag clear before each post; CP15 cache type fixed32-byte and MCR effects skipped; actual cache helper MMIO with synthetic immediate completion. No hardware/cache visibility, worker scheduling, IRQ notification delivery, live ownership or sound proof."
+  ],
+  "artifacts": [
+    {
+      "path": "private/audio-mixer-warm-attach-2026-11-30/report.json",
+      "bytes": 8472,
+      "sha256": "bd31a26a8fd0497352010211a9bbe122e197233df0d8ca6c5a65e8e55786d452"
+    },
+    {
+      "path": "private/audio-mixer-warm-attach-2026-11-30/manifest.json",
+      "bytes": 8903,
+      "sha256": "73e2d4f4fc110c56879cbf51cca00306b654c98d9dedcef41eedc38d42469fa8"
+    },
+    {
+      "path": "private/audio-mixer-warm-attach-2026-11-30/check-reset.py",
+      "bytes": 7953,
+      "sha256": "6842ae68e1c3fdca08531463415a2e73c01691fb864f2cc23e8194bcf4627745"
+    },
+    {
+      "path": "private/audio-mixer-warm-attach-2026-11-30/reset-proof.json",
+      "bytes": 23624,
+      "sha256": "da5cf0134e8e46e798bfecf9cf90f0410b83227e058eed67ebfaae5610d1b1a1"
+    },
+    {
+      "path": "private/audio-mixer-warm-attach-2026-11-30/check-consumer.py",
+      "bytes": 7340,
+      "sha256": "21bd11b100cd0838dcf9294af040d5cda46b7feb987c7c34a2ecdd61e1018c94"
+    },
+    {
+      "path": "private/audio-mixer-warm-attach-2026-11-30/consumer-proof.json",
+      "bytes": 24903,
+      "sha256": "ce5bd52111c61696d12419e11620af35996b8b0a7ba4fd41807a4c7d93b322a4"
+    },
+    {
+      "path": "private/audio-mixer-reset-independent-review-2026-11-30/review.json",
+      "bytes": 7143,
+      "sha256": "a8557947e3cba799e0d6ae3be3e08b28573f4d3fe1c3f60d4f936b9afef2e730"
+    },
+    {
+      "path": "private/audio-mixer-reset-independent-review-2026-11-30/manifest.json",
+      "bytes": 194,
+      "sha256": "0834538a77cea47b84feaaf7f99d8ac07562df037e37eef946131ebcc9b1e936"
+    },
+    {
+      "path": "private/audio-mixer-consumer-independent-review-2026-11-30/review.json",
+      "bytes": 3123,
+      "sha256": "42a89dc295a4a480e69041428f8e188a1bce586d69a35336894f70fb0d18dc8e"
+    },
+    {
+      "path": "private/audio-mixer-consumer-independent-review-2026-11-30/manifest.json",
+      "bytes": 194,
+      "sha256": "406291a17b3db538a0914d27b47ed8e9aa82266b50d46d0eca7ba3925a742650"
+    },
+    {
+      "path": "private/audio-image-2026-11-29/aproc-prepared.bin",
+      "bytes": 578048,
+      "sha256": "b8d34df5271e52eb534ede4355a61ca41b2fa17ea837a3fe0805e5dfcfe8b598"
+    }
+  ],
+  "independent_review": "Both sealed source reviews found no concrete defect within modeled scope; no duplicate execution by reviewer.",
+  "public_checkers": {
+    "status": "PASS",
+    "python_version": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+    "unicorn_version": "2.1.4",
+    "sources": [
+      {
+        "path": "tools/owner-audio/check_aproc_mixer_reset.py",
+        "bytes": 11155,
+        "sha256": "159f6440adb32ab31c8f98967bd9801785cc2099a94d28818d1aad7e0d3bee58"
+      },
+      {
+        "path": "tools/owner-audio/check_aproc_mixer_consumer.py",
+        "bytes": 11746,
+        "sha256": "bb0b727b1cfd3f27f19098499d56d5350b9cb2fe1a3d87b407983c6382df539c"
+      },
+      {
+        "path": "tools/owner-audio/test_aproc_mixer_checkers.py",
+        "bytes": 6532,
+        "sha256": "e2a76e00804511251aa6ef6f89006e8fe90f49d4f29f0a0211cabbb81e216a0a"
+      }
+    ],
+    "cases": {
+      "reset": 7,
+      "consumer": 4
+    },
+    "guards_per_mode": 14,
+    "guard_modes": [
+      "normal",
+      "optimized"
+    ],
+    "proof_semantics_match_sealed_except_checker_digest": true,
+    "actual_public_models_run_under": "normal Python",
+    "model_AST_parity": {
+      "path": "private/audio-mixer-public-checkers-2026-11-30/model-ast-parity.json",
+      "bytes": 852,
+      "sha256": "30d744923dc0b9ab6bf48d8c13684a244a86cf21103b70b4de4439e941a3ddd1"
+    },
+    "report": {
+      "path": "private/audio-mixer-public-checkers-2026-11-30/report.json",
+      "bytes": 3574,
+      "sha256": "94a68f3f30803b32f39717cd9dc4ee8e11f9b03f072907a81ed1853c975305b8"
+    },
+    "proofs": [
+      {
+        "path": "private/audio-mixer-public-checkers-2026-11-30/reset-proof.json",
+        "bytes": 23624,
+        "sha256": "4d143e6c058cbd42b4688180c4c45145420dbaa7b21efa64be41e12e691ea968"
+      },
+      {
+        "path": "private/audio-mixer-public-checkers-2026-11-30/consumer-proof.json",
+        "bytes": 24903,
+        "sha256": "65040ca741e2ff066ff4f68aeb4727503531b8331f551a327872f19d446915a5"
+      }
+    ],
+    "manifest": {
+      "path": "private/audio-mixer-public-checkers-2026-11-30/manifest.json",
+      "bytes": 2136,
+      "sha256": "bdb278d17b3f2e83425dd8eccb099822f2122b479657e8931d483b9844079692"
+    }
+  },
+  "subsequent_static_boundary": {
+    "status": "STATIC_BOUNDARY_IDENTIFIED_CONDITIONAL_ADOPTION_ONLY",
+    "new_execution_cases": 0,
+    "new_builds": 0,
+    "TV_access": false,
+    "selected_spans": 11,
+    "selected_bytes": 2340,
+    "preferred_conditional_route": "No reset: exclusive complete host transaction + retired relevant requests + known valid initialized no-overrun history + serialized selected consumer + fresh ordered private convergence and notification retirement; then next=(P+1)%3. A triple-equality snapshot alone is insufficient.",
+    "complete_indirect_consumer_inventory_proved": false,
+    "disable_status_words": [
+      325,
+      333,
+      1701
+    ],
+    "runtime_notification_gap": "pcm_flow reads shared7f0 but does not retire7e0. Flag and bank are published separately; real notification ownership and fresh observations required.",
+    "artifacts": [
+      {
+        "path": "private/audio-mixer-enable-boundary-2026-11-30/README.md",
+        "bytes": 8044,
+        "sha256": "812bc015ec42160929166305da9f7e5b8495ecf90178a242428a59800e95f337"
+      },
+      {
+        "path": "private/audio-mixer-enable-boundary-2026-11-30/report.json",
+        "bytes": 5109,
+        "sha256": "dcea1678db05cde2d3229297264a64c2a41586edd879daa28933e5a2d5b78999"
+      },
+      {
+        "path": "private/audio-mixer-enable-boundary-2026-11-30/manifest.json",
+        "bytes": 3861,
+        "sha256": "ee40305f215a6ccad858090ba2528e6374312d9c67a50a75c9bec91d68dda64b"
+      },
+      {
+        "path": "private/audio-mixer-no-reset-adoption-review-2026-11-30/review.json",
+        "bytes": 9803,
+        "sha256": "727a5d68716dc63913c1fa046e0b90d39b95342677c1f3f7559dca95ad39f2a5"
+      },
+      {
+        "path": "private/audio-mixer-no-reset-adoption-review-2026-11-30/manifest.json",
+        "bytes": 194,
+        "sha256": "d01105621747d9df868dc699af17ace6c6045aa08f094d11bddcf50fac01d2ec"
+      }
+    ]
+  },
+  "host_shadow_alternative": {
+    "status": "CONDITIONAL_PREFERRED_ROUTE_NOT_IMPLEMENTED",
+    "predicate": "next_producer == (cached_completed + 1) % 3",
+    "required_bound": "At most two posts unacknowledged by the host shadow; ordered nonregressing updates within the same valid initialization",
+    "lease": "All complete feeder, initialization, direct cached-index setter and lifecycle transactions excluded; real notification protocol remains active through drain and transfers afterward",
+    "private_DSP_descriptor_mapping_required": false,
+    "new_tests": 0,
+    "artifacts": [
+      {
+        "path": "private/audio-mixer-host-shadow-review-2026-11-30/review.json",
+        "bytes": 7848,
+        "sha256": "6c2e0186876cb4c112da9e33f33c351d23851af894bd13f12486981b6f6eb91d"
+      },
+      {
+        "path": "private/audio-mixer-host-shadow-review-2026-11-30/manifest.json",
+        "bytes": 194,
+        "sha256": "610f619772a17c8727ce0636c8208f5e3d5831982adb1f63e638364c3bff0b10"
+      }
+    ]
+  },
+  "host_address_contract": {
+    "status": "SHARED_AND_PCM_FORMULAS_GROUNDED_PRIVATE_DESCRIPTOR_ALIAS_UNESTABLISHED",
+    "shared_host": "VIRTUAL(P)+0x493400+4*word; P is actual processor-image physical base",
+    "pcm_host": "VIRTUAL(C+geometry_offset+bank*0xc00+plane*0x2400); C is actual component anchor",
+    "stock_binding": "Runtime FBM pool0x1c base/extent must be bound; no blanket32MiB or16MiB alignment assumption",
+    "current_RAM_API": "Dedicated dynamic pool, fixed reg rejected; no inherited stock binding",
+    "private_descriptor_alias_required_for_preferred_host_shadow_route": false,
+    "getter_caveat": "FBM_GetPoolInfo can initialize and u4GetDspWorkBuf can clear memory; not read-only collection calls",
+    "artifacts": [
+      {
+        "path": "private/audio-mixer-host-address-contract-2026-11-30/report.json",
+        "bytes": 11267,
+        "sha256": "91d64402e08d7784db1c9b7310b1260630c3b27e3cf0b7a153d355d80163d856"
+      },
+      {
+        "path": "private/audio-mixer-host-address-contract-2026-11-30/manifest.json",
+        "bytes": 880,
+        "sha256": "94925b4249abd9228c688db78aed041ed04cfcd1e4954a2a14fa324273086fdc"
+      }
+    ],
+    "provenance_correction": {
+      "extent": "Archived static FBM_GetPoolSize(0x1c) grounds0x1047c00, pagecover0x1048000.",
+      "base": "Cited check-board-inputs.py supplies0x65000000 literally. That chain establishes candidate exclusion against historical SystemRAM, not a captured FBM allocation base.",
+      "artifacts": [
+        {
+          "path": "private/audio-mixer-host-address-addendum-2026-11-30/report.json",
+          "bytes": 6758,
+          "sha256": "80e78d5cedfb297bbed744d63556d9e912be7ea19700ddae12f8529ffda9beea"
+        },
+        {
+          "path": "private/audio-mixer-host-address-addendum-2026-11-30/manifest.json",
+          "bytes": 466,
+          "sha256": "ea6747a17176338d68fb4189d2689b8ef17bc96ac0ca9c7ba69bab4fc03e12f4"
+        }
+      ]
+    }
+  }
+}

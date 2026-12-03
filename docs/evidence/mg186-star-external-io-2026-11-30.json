@@ -1,0 +1,174 @@
+{
+  "format": "MG186-STAR-EXTERNAL-IO-1",
+  "status": "NATIVE_BACKEND_CHECKED_WITH_ACTUAL_ARM_COMPONENT_MODEL",
+  "TV_access": false,
+  "local_only": true,
+  "component_execution": true,
+  "sources": [
+    {
+      "path": "tools/owner-handoff/star_external_io_linux.c",
+      "bytes": 13200,
+      "sha256": "36e19a4ed07d6ff7121a19969b56db7c0263636b8891b16ffe499532f70f5076"
+    },
+    {
+      "path": "tools/owner-handoff/star_external_io_linux.h",
+      "bytes": 5663,
+      "sha256": "c3c73c9f59e481d12be4beefcecefc4d59fc4768f385cae403b0027677d3e759"
+    }
+  ],
+  "source_review": {
+    "path": "private/audio-star-external-io-source-review-2026-11-30/review.json",
+    "bytes": 5650,
+    "sha256": "336cefea45912189c7409c6112d5401dde5de7e859dc3748d73cc4defaf73ae8"
+  },
+  "source_manifest": {
+    "path": "private/audio-star-external-io-owner-2026-11-30/manifest.json",
+    "bytes": 4455,
+    "sha256": "6824aa57bfc60000b909e3a492d6e8ab52189e95a752b6dcaa3142f3fc452eea"
+  },
+  "build": {
+    "manifest": {
+      "path": "private/audio-star-external-io-build-2026-11-30/manifest.json",
+      "bytes": 13361,
+      "sha256": "5333d34d8efbd13822742f3feb1268c0ea8d502935436be80006a5cbd4cdbeb9"
+    },
+    "artifact_check": {
+      "path": "private/audio-star-external-io-build-2026-11-30/artifacts-check.json",
+      "bytes": 9091,
+      "sha256": "cac12129f7de7a30da3648aab53d6ba244f940f4d5ae6ae41ab161ca6c8a1d1a"
+    },
+    "dependency_parity": {
+      "path": "private/audio-star-external-io-build-2026-11-30/executable-parity.json",
+      "bytes": 14347,
+      "sha256": "b62be1af58be39f6139044d289c095d4665ebe3d4319df2e363b64e7cd69a2ce"
+    },
+    "instruction_sites": {
+      "path": "private/audio-star-external-io-build-2026-11-30/instruction-sites.json",
+      "bytes": 1317,
+      "sha256": "c532252caec945fc033c4e339cd7e9685afb37a2f111686570b1b5271ff6e8bb"
+    },
+    "backend": {
+      "path": "private/audio-star-external-io-build-2026-11-30/arm/star_external_io_linux.o",
+      "bytes": 152324,
+      "sha256": "391ca534d92865f82e21a4bf916b0c4187810f4da918a41d98bf848ac91d8f22"
+    },
+    "composite": {
+      "path": "private/audio-star-external-io-build-2026-11-30/arm/star_external_io_combined.o",
+      "bytes": 324552,
+      "sha256": "454c11d40eaf48bebecfe34b73c43abc241b1c36e47c2e55467ad6f6ff61c55b"
+    },
+    "ABI": {
+      "path": "private/audio-star-external-io-build-2026-11-30/arm/abi_external_io.o",
+      "bytes": 139100,
+      "sha256": "a9951a1fc61e196247d4b7bde6ed0f380a8beb158af5b252c2080dee8f1cdb96"
+    },
+    "component_count": 5,
+    "export_target_name_matches": 10,
+    "ABI_constants": 142,
+    "grounded_ABI_comparisons": 35,
+    "unchanged_dependency_executable_parity": 4,
+    "exact_stock_config": false,
+    "active_config_delta": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "manifest_files_verified": 69
+  },
+  "contract": {
+    "prepare": "Genuine HELD binding; same task; actual PM/device/RTNL owners; CPU0 alone online; scheduling legal; actual owned control-map check; fresh READY clock; no MMIO/counter sample",
+    "terminal": "Genuine TERMINAL binding; same native CPU/thread/task; preempt1; IRQ/FIQ masked; retained owners and mappings; frozen READY/ACTIVE clock",
+    "read_order": [
+      "PDWNC+0x90",
+      "PDWNC+0x94",
+      "CKGEN+0x164",
+      "CKGEN+0x1c0"
+    ],
+    "ordered_read": "Actual LDR followed immediately by DSB SY",
+    "deadline": "Caller absolute deadline unchanged; shared clock epoch; no renewal",
+    "backend_error": "First error latches; successful read raw survives post-witness refusal",
+    "retention": "Every terminal outcome retains all resources; no cleanup/retry/park implemented"
+  },
+  "limits": [
+    "Not linked into diagnostic, loader or owner Image",
+    "No physical electrical-access, initialization, DMA-drain, RAM-reuse or audio proof",
+    "Numerical native checks do not authenticate historical CPU offlining/watchdog commitment",
+    "Physical read/counter traps or stalls cannot be caught by this component",
+    "Model numbers exclude service frames/latency and physical faults",
+    "Controlled drift tests do not establish corruption recovery or trap interception"
+  ],
+  "actual_ARM": {
+    "proof": {
+      "path": "private/audio-star-external-io-arm-2026-11-30/proof.json",
+      "bytes": 316512,
+      "sha256": "22bef1b8b57af76ef3ecf0997ccdd8ba3c0205fbeac531067fcc19718b74fffc"
+    },
+    "checker": {
+      "path": "private/audio-star-external-io-arm-2026-11-30/check_io.py",
+      "bytes": 27951,
+      "sha256": "19bf5acd991266a481698061f56246be0f585dfa8f0af41fd7bac8a61378d4c8"
+    },
+    "review": {
+      "path": "private/audio-star-external-io-arm-review-2026-11-30/review.json",
+      "bytes": 6645,
+      "sha256": "a32364ab63af0f5472593b301bd7f68c3ca3fae2faf5d80ca650feb809386521"
+    },
+    "review_manifest": {
+      "path": "private/audio-star-external-io-arm-review-2026-11-30/manifest.json",
+      "bytes": 299,
+      "sha256": "e48877a25c559f25d5a3f367f477bf8c4b2da96377d60aad921b57d14ae097af"
+    },
+    "cases": 102,
+    "maximum_visited_steps": 15387,
+    "maximum_stack_bytes_excluding_modeled_services": 808,
+    "actual_bodies": [
+      "native adapter",
+      "portable observer",
+      "terminal clock",
+      "control mapper",
+      "original mapper (two passes)",
+      "archived __do_div64"
+    ],
+    "modeled": [
+      "genuine held binding and clock acquisition/history",
+      "CPU witness values",
+      "physical counter leaves",
+      "MMIO values/effects",
+      "kernel memory/OF/probe/static-map services"
+    ],
+    "preliminary_cases": 101,
+    "production_changes_during_model": false,
+    "manifest": {
+      "path": "private/audio-star-external-io-arm-2026-11-30/manifest.json",
+      "bytes": 10289,
+      "sha256": "aa1f8ec7336dd489a04822f76b390e968104304a1bed495f87fca0a55eb3be67"
+    },
+    "report": {
+      "path": "private/audio-star-external-io-arm-2026-11-30/report.json",
+      "bytes": 2919,
+      "sha256": "738658a3da970b5fd5ea4b14303e2c711f7b91360f54a50b76cfaba009340836"
+    },
+    "archive_files_verified": 18
+  }
+}

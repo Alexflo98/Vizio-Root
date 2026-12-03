@@ -1,0 +1,128 @@
+{
+  "format": "MG186-XHCI-TERMINAL-IO-EVIDENCE-1",
+  "status": "PASS_OFFLINE_COMPILED_BACKEND_MODELS",
+  "TV_access": false,
+  "sources": [
+    {
+      "path": "tools/owner-handoff/xhci_io_linux.c",
+      "bytes": 12272,
+      "sha256": "93876c0867bfbcd5d06617118079d683bc9d709147417f5e1472f38448f71e86"
+    },
+    {
+      "path": "tools/owner-handoff/xhci_io_linux.h",
+      "bytes": 5385,
+      "sha256": "b30beae7ae9edf1039ce6f9b7a98fbd79239057f123a0586264a845849332438"
+    }
+  ],
+  "build": {
+    "identity": {
+      "path": "private/audio-xhci-io-kernel-v2-2026-11-30/arm/build-and-tests.json",
+      "bytes": 25608,
+      "sha256": "365a4a36b707b35fee1881a186e811de0c53498e5dce6934f516d94a081c8360"
+    },
+    "objects": [
+      {
+        "path": "private/audio-xhci-io-kernel-v2-2026-11-30/arm/xhci_io_linux.o",
+        "bytes": 110880,
+        "sha256": "6d9b108c10a061019e1d364ac4c2f862011f81aed7a281918ed6fca38f243b4f"
+      },
+      {
+        "path": "private/audio-xhci-io-kernel-v2-2026-11-30/arm/xhci_io_linked.o",
+        "bytes": 312940,
+        "sha256": "e1fd4ec50d1807465188455357adef21e2c70aac3ecf0d7665a5556800908bed"
+      },
+      {
+        "path": "private/audio-xhci-io-kernel-v2-2026-11-30/arm/abi_layout.o",
+        "bytes": 76952,
+        "sha256": "0888790ce809a4a0fc146118e4befc2dc1d7ee01e25609fe490ef465f3b4faac"
+      }
+    ],
+    "export_bindings": {
+      "path": "private/audio-xhci-io-kernel-v2-2026-11-30/stock-import-bindings.json",
+      "bytes": 1925,
+      "sha256": "f8997715ad90b85df02952f164b0d3a1a1133001125a3a5648e20fbf918dd2c0"
+    },
+    "verified_exports": 17,
+    "ordering": {
+      "path": "private/audio-xhci-io-kernel-v2-2026-11-30/ordering-review.json",
+      "bytes": 910,
+      "sha256": "6b0182c3fa75460a8cc9fd65dc114ea829ba671fca0d4c2d5f362be2b330fa67"
+    },
+    "manifest": {
+      "path": "private/audio-xhci-io-kernel-v2-2026-11-30/manifest.json",
+      "bytes": 14846,
+      "sha256": "c1524721a69be2652013f7e4d1a3b3c79a749090334b30bb9e882023584e31c6"
+    },
+    "compiler": "GCC 4.8.5 prepared MG186 kernel configuration, six previously documented stock differences",
+    "flags": [
+      "-Werror",
+      "-Wframe-larger-than=1024"
+    ]
+  },
+  "models": {
+    "cases": 50,
+    "max_instructions": 12199,
+    "proof": {
+      "path": "private/audio-xhci-io-arm-2026-11-30/proof.json",
+      "bytes": 31434,
+      "sha256": "6aeb636cfb71f487dc71ee433cadc5736ff63c2f6cd46e5f3ec8b083ce4ab592"
+    },
+    "checker": {
+      "path": "private/audio-xhci-io-arm-2026-11-30/check_io.py",
+      "bytes": 14284,
+      "sha256": "9cd2188cae7792f8fb32a0f6059d5e6c7069b0f133c36335bdd2cfa45d824201"
+    },
+    "final_review": {
+      "path": "private/audio-xhci-io-arm-2026-11-30/final-review.json",
+      "bytes": 345,
+      "sha256": "95745fe98c844587b0f5ecbb3b09693cc0f2a00ea74c1a594743e76844830400"
+    },
+    "manifest": {
+      "path": "private/audio-xhci-io-arm-2026-11-30/manifest.json",
+      "bytes": 1116,
+      "sha256": "ed41802e03871c3b222a12d48c7127845bd2f03ca07b07a08e8c80241fac9088"
+    },
+    "scope": "Actual backend/clock/halt instructions with synthetic kernel metadata and CPU/counter/register outcomes; pinned archived nonzero division path executes. No real binder acquisition, scheduler/hotplug, complete loader or TV operation."
+  },
+  "independent_reviews": [
+    {
+      "path": "private/audio-xhci-io-review-2026-11-30/review.json",
+      "bytes": 5331,
+      "sha256": "31e2fbbb9a92f31a5de067895bb4df2813f387b3d2c4a758660a166f231946b4"
+    },
+    {
+      "path": "private/audio-xhci-io-review-2026-11-30/model-review.json",
+      "bytes": 5377,
+      "sha256": "6655d938beba56fc0f77d3dc3c0d790a752c1209c0420d46ee138334319068c3"
+    }
+  ],
+  "access_review": {
+    "path": "private/audio-xhci-access-review-2026-11-30/review.json",
+    "bytes": 8660,
+    "sha256": "f2afe3649eee2c3bf8177b07b507a3dc69b2baade649a2edf170c2fb97aaa7fc"
+  },
+  "design_manifest": {
+    "path": "private/audio-xhci-io-design-2026-11-30/manifest.json",
+    "bytes": 514,
+    "sha256": "cd502df42fd65ffb8176f6071dbeab7eda23ed697da14c5504cf3f9a64eae82d"
+  },
+  "prior_build": {
+    "path": "private/audio-xhci-io-kernel-2026-11-30/manifest.json",
+    "bytes": 14531,
+    "sha256": "2f4605f3be01e499d21798c1ef11ea4ac0e201169a34a52a58330de8cace26f9"
+  },
+  "private_loader_build": {
+    "module": {
+      "path": "private/audio-xhci-loader-integration-build-2026-11-30/arm/owner_handoff_xhci_trial.ko",
+      "bytes": 460044,
+      "sha256": "4346682fb6e0880b7b2e71e97ffedfd53772395bda9a4f09844733ce0d9f1c83"
+    },
+    "scope": "Separate opt-in composite build only at this checkpoint; public generator unchanged; actual control-flow verification continues separately."
+  },
+  "limits": [
+    "Software witnesses cannot establish electrical readiness; stock resume ignores ports-enable timeout.",
+    "Caller must actually complete successful CPU offlining and watchdog commitment; state/mask observations do not prove historical calls.",
+    "Terminal outcomes retain all resources and require caller park on failure; no actual hardware recovery proven.",
+    "Complete USB and other DMA coverage, owner audio, physical recovery and independent boot remain open. All changes local."
+  ]
+}

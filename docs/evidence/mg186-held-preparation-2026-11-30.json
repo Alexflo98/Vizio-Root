@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-30",
+  "scope": "Offline held capture/package integration and metadata-reader size correction",
+  "continuation": "Active autonomous goal; continue with remaining reader builds/ownership and inventory/recovery prerequisites",
+  "overall_completion_percent": null,
+  "TV_access": false,
+  "TV_SSH_invoked": false,
+  "local_VM_access": true,
+  "sound": false,
+  "deployed": false,
+  "handoff": false,
+  "launch_ready": false,
+  "preparation": {
+    "test_groups_per_mode": 17,
+    "modes": [
+      "normal Python",
+      "optimized Python"
+    ],
+    "same_reader_process_required": true,
+    "same_run_and_provenance_required": true,
+    "freshness_required_in_rehearsal": true,
+    "actual_collector_and_assembler_used": true,
+    "published_files_reread": true,
+    "final_heartbeat_required": true,
+    "commit_record": "prepared.json",
+    "success_keeps_session_open": true,
+    "failure_poisons_and_closes_reader": true,
+    "fixture_substitutions": [
+      "Local framed peer and synthetic data",
+      "Existing fixed factory and mute module fixture SHA substitutions"
+    ]
+  },
+  "metadata_reader": {
+    "old_limit_bytes": 4096,
+    "required_table_bytes": 5760,
+    "new_limit_bytes": 8192,
+    "virtual_window": [
+      "0xbee00000",
+      "0xe8000000"
+    ],
+    "old_limit_confirmed_in_source_and_binary": true,
+    "old_binary_sha256": "6d63bca02920f82a6ab4a1402768a76c6a425cb9062b69416584b5e273c3c919",
+    "old_readers_unchanged": true,
+    "syscall_model_cases_per_mode": 66,
+    "modes": [
+      "host ASan/UBSan",
+      "optimized host",
+      "compiled ARM under QEMU Linux-user"
+    ],
+    "file_offset_bits": 64,
+    "read_policy": "One exact pread; no short-read stitching; output after read and close succeed",
+    "inherited_FDs_preserved": true,
+    "static_ARM_production_sha256": "3d951a36b99e35b942660c00295279ca76b8e872d68a8ca67c07e47655e5117b",
+    "production_device_path_executed": false
+  },
+  "source_sha256": {
+    "tools/owner-trial/prepare_held.py": "66c2d22d60c59be4aa9d199583516a9cbf0095799f86851ba5dd483d512458ae",
+    "tools/owner-trial/test_prepare_held.py": "579aef47c901dd6fb8dcf3c8e74c1d644bd2dc227f17b8c49f5e07a581f0761f",
+    "tools/owner-trial/read_kmeta.c": "ca83dda92355df16dd66b252f17b4b385c17ccaa3b2c0c0fa839e0237e20087f",
+    "tools/owner-trial/test_read_kmeta.c": "a15d0111461011e310873d688c5b834483a044846b82c2ad4f494c98a5e4ecb6",
+    "tools/owner-trial/test_read_kmeta.py": "e7cb5ac495219b152707b3e54b52821716e2d2bede59483b7da9f133001e1a74"
+  },
+  "private_manifests": {
+    "private/audio-held-preparation-2026-11-30/manifest.json": "8b0021bd19f30377b060f59c9759b5f6f1bde66ea436f76b521905e29ad96460",
+    "private/audio-metadata-reader-2026-11-30/manifest.json": "7c683c7da6b32aec6b310ea842f577f5caa7812fe90f984bc6c1298dba78780a"
+  },
+  "remaining": [
+    "Reproducible RAM cached/uncached and register-reader builds/behavior bindings",
+    "Reader executable ownership; path hashes alone do not exclude replacement races",
+    "Complete protected-memory inventory and verified USB/recovery prerequisites",
+    "Actual staging-loader binding and authorized physical mute test",
+    "Audio first-installation quiescence, routing, processor startup and controlled speaker playback"
+  ],
+  "limits": [
+    "Production device acquisition and kernel memory reads have not run.",
+    "Syscall models do not establish stock3.18 /dev/kmem behavior.",
+    "Prepared record is only an observation for the same open, unexpired session; it grants no launch readiness.",
+    "No hardware progress percentage is inferred from passing tests."
+  ]
+}

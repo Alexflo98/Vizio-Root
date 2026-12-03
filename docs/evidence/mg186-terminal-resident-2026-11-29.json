@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-29",
+  "scope": "Offline terminal APROC resident, strict compound package, first-installation audit and separate unlaunched mute-only preparation",
+  "overall_completion_estimate_percent": 36,
+  "estimate_basis": "Rough whole-firmware engineering judgment; no new physical audio capability",
+  "source_sha256": {
+    "tools/owner-audio/patch_aproc_terminal_v1.py": "64ebcd1cec00cde4bf780fedee8be8fbc25716235ef1da1d3e076f5f3b282561",
+    "tools/owner-audio/test_patch_aproc_terminal_v1.py": "30f9d791cb8f4de04b92901fa2d64f55ab1ed7435a933b7eb0f41e63c063248e",
+    "tools/owner-audio/check_aproc_terminal_v1.py": "0ecdb85d6e7f6d1c5bf84d3944243a28ab3c839d4e99efecbd21fb81f28bfb7d",
+    "tools/owner-audio/test_check_aproc_terminal_v1.py": "e0e9972bcb96d6a154d4df01d26f1ea2fa872a95773702726f53547f56e7bcea",
+    "tools/owner-audio/resident/README.md": "1bd9bce7fdac025df6b349ebf4f7334e477122aa9dd4dc6b49b61b0e3e46068b",
+    "tools/owner-audio/resident/build.py": "9f94bff03cbd02c27fe9d507dec352300ee43c153bca1ff88f5d59a684eb9e3e",
+    "tools/owner-audio/resident/entry.S": "8ebe40a7cfb14e2ce1c879d03806902a2ad440139ec6dda491ec472ec5c3ff6d",
+    "tools/owner-audio/resident/runtime.S": "b2bf71680b307de194efabc0ab6b5f4aa72b8928cd0728b46d5c87bc01491587",
+    "tools/owner-audio/resident/terminal.c": "89d95db7ed8e453a4c8f81070afe54aa64b1d18254b09fbfb4630065ce0cc385",
+    "tools/owner-audio/resident/terminal.h": "1eeb831a30b5d07516ef26869f04f523d1a635ece3fd55eec70222380b4a676d",
+    "tools/owner-audio/resident/terminal.ld": "c64d524f32ee70d38d6536d86df747ea877f2f81861389b2bccf8ffdd458bc50",
+    "tools/owner-audio/resident/test_build.py": "ef7c90f4faaf815dd2ff6d71816384ff6eafd4ab30cfcb500487ebb49efbc36c"
+  },
+  "resident": {
+    "extension_bytes": 131072,
+    "code_rodata_bytes": 2868,
+    "stack_bytes": 8192,
+    "modeled_stack_high_water_bytes": 744,
+    "context_bytes": 48,
+    "report_bytes": 668,
+    "extension_sha256": "7d6a730b0bb7af41255a51e1892dd89fcc9cf09b5b2d928b11a7b97031be5e9d",
+    "elf_sha256": "dec2e27b8c0b94fd57166ab8455aa048fcf54a45b74edb3fdccbab8b6182b340",
+    "base_sha256": "d1e95ed00fef67a265a5ffda8b5b29b32695c5c369501dcd86d0adde6ecf69de",
+    "profile_sha256": "fb033fdc0f1ed1fdcd279788be21309fc42c57f50f292718efac0549d28edd59",
+    "changed_base_bytes": 4,
+    "own_stack": true,
+    "terminal_park": true,
+    "observed_state_checked_before_remasking": true,
+    "result_zero": "Selected request bits observed clear; not physical drain",
+    "report_cache_visibility_verified": false,
+    "physical_bus_abort_recovery": false,
+    "callback_budget_is_not_elapsed_deadline": true,
+    "deployed": false
+  },
+  "validation": {
+    "actual_ARM_modeled_cases": 30,
+    "emulator_runs": 35,
+    "package_guard_tests_per_mode": 26,
+    "package_modes": [
+      "normal",
+      "optimized"
+    ],
+    "exact_package_checks": 27,
+    "structural_build_tests": 26,
+    "checker_CLI_tests_per_mode": 16,
+    "checker_CLI_modes": [
+      "normal",
+      "optimized"
+    ],
+    "hardware_claim": false,
+    "first_start_audit_new_execution_cases": 0,
+    "proof_sha256": "078a56d5a677d3b8688fb26c3c539defa7c929f9da0cc560f41e4316c4df727b",
+    "verification": "Recorded completed component results reverified by artifact hashes; historical suites not rerun"
+  },
+  "integration": {
+    "old_host_read_profile_accepts_combined_base": false,
+    "combined_terminal_host_backend_implemented": false,
+    "separate_extension_staging_backend_implemented": false,
+    "physical_decode_cache_visibility_verified": false,
+    "first_installation_transition_established": false,
+    "first_installation_dependency": "New command cannot establish prerequisites for its own initial installation",
+    "physical_quiescence_proven": false,
+    "owner_kernel_speaker_playback": false
+  },
+  "mute_preparation": {
+    "owner_authorized_TV_wake": true,
+    "compiled_modeled_cases": 156,
+    "Image_sha256": "9586c95fb6a3bfb566af27e3446acb821804829d5990d5f070e95159a710bcdc",
+    "module_sha256": "67c73c6ded296a0da6fe51c42fd69f223485091e0481673a42fd4cd51ff2f0f1",
+    "fresh_initramfs": true,
+    "audited_objects_unchanged": 4,
+    "logger_candidates": 32,
+    "logger_eligible_candidates": 0,
+    "supported_full_block_range": [
+      "0x1f000000",
+      "0x26000000"
+    ],
+    "outcome": "Stopped before handoff; unsuitable allocation location",
+    "new_mute_write": false,
+    "new_PLL_or_APROC_write": false,
+    "sound": false,
+    "memory_reclaim": false,
+    "reboot": false,
+    "owner_kernel_handoff": false,
+    "final_DT_ready": false,
+    "bound_decompressor_ready": false,
+    "temporary_helpers_removed": 4,
+    "temporary_modules_absent": true,
+    "asleep_verified": true,
+    "future_attempt_requires_fresh_bindings": true,
+    "offline_only_until_new_owner_window": true,
+    "stock_and_owner_memory_zone_layouts_differ": true
+  },
+  "private_manifest_sha256": {
+    "resident": "c971a33e877d9674d41b57e2a9031777b67da033425a84588c1e0ddbcea19796",
+    "instructions": "229db3eedd69a903251408a1bc9ed9eede0f68bd29c2e101f1b4a0d2e9b18f88",
+    "checker_cli": "cd4594751844be53a2e398c9e80edc90fe9267b2ffa9618cef4dc90f9a76a5e3",
+    "package_review": "734bb081ab150ee78917a704087ee4bb2f9f79a3edeced41c9efee8df8619fa1",
+    "first_start": "27d14706ec7365e4c79c5dcb177fda0a720f8bb661dafc57ca8c30f04a5dcef4",
+    "package": "e1bc2abb17e616efa624df9b4778c5e9275f05d11fee78f4cb48bf68786d1135",
+    "mute_build": "cfe1261c945502a3522646af2bdffaaa4f04be52310ba3c153b534e19f1c0a38",
+    "mute_review": "ec9b57ea2d738d698279b3977f0cf0e09cca93039bf8c31c1251f43eb15d5ffc",
+    "mute_closure": "3ce45785c1cd364505309b047b58dd14943f1028dc1989c4a54f368100e5ec13"
+  },
+  "next_steps": [
+    "Resolve bounded retained logger allocation against exact stock zone layout",
+    "Prepare a fresh mute-only trial in a new owner test window",
+    "Establish initial processor ownership and installation route before deploying resident",
+    "Implement combined host binding and separate extension staging against that route"
+  ],
+  "previous_checkpoint": "mg186-read-stop-2026-11-29.json"
+}

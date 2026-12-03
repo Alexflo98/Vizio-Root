@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-29",
+  "timezone": "America/Los_Angeles",
+  "scope": "Offline owner APROC read-v1 callback, complete cooperating-writer inventory, and six-lane stop race",
+  "overall_completion_estimate_percent": 36,
+  "estimate_basis": "Approximate engineering judgment toward dependable replacement firmware, not test coverage or schedule",
+  "TV_access": false,
+  "new_RAM_handoff": false,
+  "sound_or_setting_change": false,
+  "deployed": false,
+  "normal_boot_integration": false,
+  "production_host_reader": false,
+  "physical_mailbox_visibility_verified": false,
+  "physical_audio_quiescence_verified": false,
+  "input_payload": {
+    "bytes": 578048,
+    "sha256": "b8d34df5271e52eb534ede4355a61ca41b2fa17ea837a3fe0805e5dfcfe8b598",
+    "redistributed": false
+  },
+  "output_payload": {
+    "bytes": 578048,
+    "sha256": "48110e60c4780012b0cc3476c86a1cafde65fd2938c3c9b96accddcfe81eb30f",
+    "redistributed": false,
+    "replacement_offset": "0xd70c",
+    "replacement_bytes": 64,
+    "replacement_sha256": "16bab6b17953d452c9a4a400be50e9f796af0bff147ca4c8e27733d15a6c575c",
+    "all_bytes_outside_replacement_unchanged": true,
+    "protocol": "owner-aproc-read-v1",
+    "reply_words": {
+      "3": "nonzero completion cookie",
+      "4": "one target data word"
+    },
+    "factory_four_word_reader_compatible": false,
+    "original_helper_calls": 3,
+    "zero_operand_DSB_sites": 2,
+    "target_reads": 1
+  },
+  "cases": {
+    "public_patcher_assembly": 11,
+    "public_verifier_CLI_API": 8,
+    "actual_owner_firmware_instructions": 18,
+    "host_ownership": 33,
+    "firmware_lane_contract": 48
+  },
+  "source_inspection": {
+    "execution_cases": 0,
+    "platform_members": 1961,
+    "factory_compatible_function_extracts": 9,
+    "named_APROC_BIM_functions": 262,
+    "hardware_pending_clear_contract_found": false
+  },
+  "source_sha256": {
+    "tools/owner-audio/aproc_read_v1.S": "029fad69fa0395d8f66c3968a76a450ae63df4b2f6cde9e6096a3f6019b1318f",
+    "tools/owner-audio/patch_aproc_read_v1.py": "88418d55e6c6857bc4c84c226e5dc369a9c0bb9321b87a6fa716d1eb117272f4",
+    "tools/owner-audio/test_patch_aproc_read_v1.py": "f7394db4a4a39d2405eb55b8c588c4f7f93845815ef98eead386c731a5d8f52c",
+    "tools/owner-audio/check_aproc_read_v1.py": "4c421a8f67846839896455eb67ad45f1470cc2a45f8675bb7efd2f31f4417a12",
+    "tools/owner-audio/test_check_aproc_read_v1.py": "c8f5469ce028f09974f26a2080395c25ce6208ea2099304c33ffa25054ad29f0"
+  },
+  "private_manifest_sha256": {
+    "completion_source": "ec9ac9de53a93f61d44c4b715fc470b110b32fc70babc3cf0476774951b34837",
+    "host_ownership": "951865d7d38ec96f7b8b89897fcc93da0423f4a850f6f95882f3e499a16b6c22",
+    "lane_contract": "7000073d97e0a863754b47666dc9520c1bba6a53af51802dc49ecbaef1ea8f9c",
+    "owner_callback": "b6061731a16e06b547ad5df53f1a4339e292eacad92213f6cdae3fef31e4b5fb"
+  },
+  "proof_sha256": {
+    "owner_callback": "714d6f5d134d15b01b0b4cfda52bf23df4d622d80afb72598cb10d9f5943468d",
+    "host_ownership": "cc50f7be8ca36d15f80d0d6e55f35d5634635ba82ea1ed6a1e3627014f607f9b",
+    "lane_contract": "4d094e3bd51a05d2fad61c7c8e0813b871e029974d73ba37e563ef8e11049626"
+  },
+  "validation": {
+    "python": "Python 3.9.6",
+    "unicorn": "2.1.4",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "public_verifier_matches_independent_source": true,
+    "optimized_python_checks_active": true,
+    "existing_output_preserved": true,
+    "instruction_limit_per_verifier_run": 10000,
+    "modeled": [
+      "RAM/register values",
+      "pending IRQ contexts",
+      "OS semaphore/cache services"
+    ],
+    "barrier_sites_and_zero_operands_checked_effects_skipped": true,
+    "not_modeled": [
+      "physical bus ordering",
+      "hardware request clear",
+      "physical interrupt delivery",
+      "full firmware boot"
+    ]
+  },
+  "host_contract": {
+    "ordinary_sender_wrappers": 5,
+    "second_sender_wrappers": 2,
+    "producer_semaphores": 2,
+    "completion_semaphores": 1,
+    "gates_nonrecursive": true,
+    "both_gates_exclude_identified_wrappers": true,
+    "gates_exclude_raw_BIM_clients": false,
+    "gates_stabilize_lifecycle": false,
+    "gates_retire_pending_requests": false,
+    "cookie_precedes_source_ack": true,
+    "cookie_implies_next_request_admission": false,
+    "initial_matching_cookie_and_reuse_must_be_refused": true,
+    "submitted_timeout_requires_retirement_or_recovery": true
+  },
+  "lane_contract": {
+    "banks": 3,
+    "explicit_lanes_per_bank": 6,
+    "stop_prefix_end_before": "0x1db8",
+    "full_routine_is_reconfiguration": true,
+    "dirty_flag_cleared_before_first_request": true,
+    "lane3_request_raw_bit": 31,
+    "software_clear_by_IRQ_path": true,
+    "nested_rearm_of_lanes": [
+      0,
+      1,
+      2
+    ],
+    "lane3_hardware_clear_modeled": false,
+    "requires_local_IRQ_rearm_exclusion": true,
+    "request_clear_is_physical_drain": false
+  },
+  "unchanged_kernel_Image_sha256": "51c8f8f7bf6145918498354a1f055093a159f57e510a32141d19081091743979",
+  "unchanged_kernel_components": 22,
+  "new_kernel_execution_claim": false,
+  "provenance_recovery": {
+    "original_text_bytes": 4586,
+    "recovered_sha256": "80dc7c254a21c0873294d697af8fde45a7bc159dc20bf5e241875a2174980b73",
+    "body_sha256": "c9ebe490f7b8b0fd7f8dcd3f6ec3704baff4156aa992955babd513a9f595f604",
+    "prior_errata_and_archives_unchanged": true,
+    "superseded_private_callback_variants_are_not_authoritative": true,
+    "ownership_report_four_field_proposal_superseded_by_two_word_format": true
+  },
+  "next_steps": [
+    "Implement version-bound host transaction with complete ownership and separate admission/reply states",
+    "Build bounded APROC-resident six-lane prefix with enforced IRQ/rearm exclusion",
+    "Resolve mailbox visibility and physical lane completion before hardware promotion",
+    "Separately bound mute-only trial when owner availability is established"
+  ],
+  "previous_checkpoint": "mg186-aproc-protocol-2026-11-29.json"
+}

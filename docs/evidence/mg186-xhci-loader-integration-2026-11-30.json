@@ -1,0 +1,98 @@
+{
+  "format": "MG186-XHCI-LOADER-INTEGRATION-EVIDENCE-1",
+  "status": "PASS_OFFLINE_GENERATED_LOADER_CONTROL_FLOW",
+  "TV_access": false,
+  "source": [
+    {
+      "path": "tools/owner-trial/generate_lowlog_loader.py",
+      "bytes": 17995,
+      "sha256": "541349faa60034558a2cbc2f907ac3e01983347b43bfe5b605d747689ce5af1d"
+    },
+    {
+      "path": "tools/owner-trial/test_generate_xhci_loader.py",
+      "bytes": 3491,
+      "sha256": "d037869a414b4dc9c78d4e6de302297368758d6edf2931b5de92b0b9665ccfc3"
+    },
+    {
+      "path": "tools/owner-handoff/owner_handoff.c",
+      "bytes": 23845,
+      "sha256": "069d402add433b0a64d770ca8392aa5405697435df9b1e79d00b7103ab1c54c5"
+    }
+  ],
+  "generation": {
+    "normal_tests": 12,
+    "optimized_tests": 12,
+    "identity": {
+      "path": "private/audio-xhci-loader-public-generation-2026-11-30/tests.json",
+      "bytes": 1162,
+      "sha256": "d1a0a3f828ffe27b12b4c85269137f2697f19627d7ec8f59115f8b9c58d6b88c"
+    },
+    "default_output_unchanged": true,
+    "default_sha256": "a5920d35438bb8991d7ab43b9f554486f99047ab88a263a66678aed0fb55f4f9",
+    "optin_sha256": "bec95bfd56191f85c92ac2e7dab491903163f1da17cafff3154b1862354574e9",
+    "fixture_budget_ns": 20000000,
+    "fixture_max_polls": 1000000
+  },
+  "build": {
+    "module": {
+      "path": "private/audio-xhci-loader-integration-build-2026-11-30/arm/owner_handoff_xhci_trial.ko",
+      "bytes": 460044,
+      "sha256": "4346682fb6e0880b7b2e71e97ffedfd53772395bda9a4f09844733ce0d9f1c83"
+    },
+    "module_identity": {
+      "path": "private/audio-xhci-loader-integration-build-2026-11-30/module-identity.json",
+      "bytes": 8035,
+      "sha256": "d54275e36e9113f71d81bd9f5780a6c56c4c47749a09607967b28aa52570dde6"
+    },
+    "verified_stock_exports": 48,
+    "manifest": {
+      "path": "private/audio-xhci-loader-integration-build-2026-11-30/manifest.json",
+      "bytes": 14517,
+      "sha256": "e0ff1f8ec02191302fc5eff2f6a7bd7fc4ca42854c3f48795d35b019df131a4d"
+    },
+    "scope": "Eight-component composite stock-compatible ARM module, offline only. Prepared config retains its six documented stock differences."
+  },
+  "component_executable_parity": {
+    "path": "private/audio-xhci-loader-public-generation-2026-11-30/executable-parity.json",
+    "bytes": 11171,
+    "sha256": "6945d8680a9b43687becd8bae29c04dcc6e164d8e28b4a1ac7c8ae23e6aaefff"
+  },
+  "source_review": {
+    "path": "private/audio-xhci-loader-integration-review-2026-11-30/review.json",
+    "bytes": 5453,
+    "sha256": "35ed43f5769c3b97c01a8db95142c8f662d937ec086d69087625b39d4c2bb0e2"
+  },
+  "actual_arm": {
+    "cases": 70,
+    "groups": 35,
+    "maximum_instructions": 526,
+    "proof": {
+      "path": "private/audio-xhci-loader-integration-arm-2026-11-30/proof.json",
+      "bytes": 162240,
+      "sha256": "1cb7938b4ef28e3c18dad423a15e9bc5f1445fee4879bd6915d6f455b5193f77"
+    },
+    "checker": {
+      "path": "private/audio-xhci-loader-integration-arm-2026-11-30/check-control-flow.py",
+      "bytes": 22050,
+      "sha256": "33cae380466b6b5fc5814821e2b4ba182a60a11cf184feba873ae48d83049c3a"
+    },
+    "final_review": {
+      "path": "private/audio-xhci-loader-integration-arm-2026-11-30/final-review.json",
+      "bytes": 3622,
+      "sha256": "8181493b4302906e6c19a187ae1a594fb66850d64cc464024c0b14873ab5ae38"
+    },
+    "manifest": {
+      "path": "private/audio-xhci-loader-integration-arm-2026-11-30/manifest.json",
+      "bytes": 1336,
+      "sha256": "f3a54d9caf543137e3c37e3704e82b27a095cab76b80b66737c47c83312b0741"
+    },
+    "scope": "Actual generated guard, trace mapping, cleanup, terminal dispatch and raw park instructions. Kernel and binder/clock/backend APIs modeled; earlier init admission seeded; stop before MMU/cache jump."
+  },
+  "limits": [
+    "No complete emulated boot, actual CPU shutdown, physical watchdog recovery, xHCI halt or audio test.",
+    "Successful component halt does not cover MUSB or other bus masters.",
+    "Retained-failure init return0 preserves module residency; it is not successful handoff.",
+    "Public default output unchanged; explicit opt-in needs complete remaining DMA/memory/recovery requirements before live launch.",
+    "All changes local; no GitHub push or TV connection."
+  ]
+}

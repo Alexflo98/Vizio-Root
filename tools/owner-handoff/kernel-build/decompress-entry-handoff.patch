@@ -1,0 +1,13 @@
+--- a/arch/arm/boot/compressed/head.S
++++ b/arch/arm/boot/compressed/head.S
+@@ -1308,6 +1308,10 @@
+ 
+ __enter_kernel:
+ 		owner_decomp_stage 23
++		movw r3, #(OWNER_DECOMP_LOG_PHYS & 0xffff)
++		movt r3, #(OWNER_DECOMP_LOG_PHYS >> 16)
++		movw r12, #0x4e52
++		movt r12, #0x4f57
+ 		mov	r0, #0			@ must be 0
+  ARM(		mov	pc, r4	)		@ call kernel
+  THUMB(		bx	r4	)		@ entry point is always ARM

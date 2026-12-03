@@ -1,0 +1,137 @@
+{
+  "format": "MG186-STAR-STOP-REQUEST-1",
+  "status": "PURE_REQUEST_CORE_HOST_AND_ACTUAL_ARM_CHECKED",
+  "local_only": true,
+  "TV_access": false,
+  "sources": [
+    {
+      "path": "tools/owner-handoff/star_stop_request.c",
+      "bytes": 3050,
+      "sha256": "bb67b48d63cca752b42b0cd5f551666bdb0369b54ef94eaa9a3be0bd40bbfd01"
+    },
+    {
+      "path": "tools/owner-handoff/star_stop_request.h",
+      "bytes": 5020,
+      "sha256": "29f483f720408b7566ecdef69854e5f120352ecb0543255398d1b01a14a2df22"
+    },
+    {
+      "path": "tools/owner-handoff/test_star_stop_request.c",
+      "bytes": 9746,
+      "sha256": "b705b729a974e33c263c313520d2274fe17b3e33c9d2e3e82f70744417d8a298"
+    }
+  ],
+  "host": {
+    "manifest": {
+      "path": "private/audio-star-stop-request-host-2026-11-30/manifest.json",
+      "bytes": 5412,
+      "sha256": "68f511db0032d78ea6e26ba16c68166020660dd7a681e6f501f71196851b7d76"
+    },
+    "report": {
+      "path": "private/audio-star-stop-request-host-2026-11-30/report.json",
+      "bytes": 1561,
+      "sha256": "6b98119e7e235d02f1db900c4bb7235cd1cee32d7ed709b47e962e1d6821d668"
+    },
+    "modes": [
+      "Clang ASan+UBSan O1",
+      "Clang O2"
+    ],
+    "scenarios_per_mode": 119,
+    "checks_per_mode": 11758,
+    "preliminary_checks": 11143,
+    "added_assertions": 615
+  },
+  "source_review": {
+    "report": {
+      "path": "private/audio-star-stop-request-final-review-2026-11-30/review.json",
+      "bytes": 9523,
+      "sha256": "cb37d859171d1990ff55c196a611376449e50d706f4159d2e8f1f06e617db0d6"
+    },
+    "manifest": {
+      "path": "private/audio-star-stop-request-final-review-2026-11-30/manifest.json",
+      "bytes": 308,
+      "sha256": "e13df9f6d40e88fda4482e19c4c7023999caabff937d6aa056ee58af685698a2"
+    },
+    "findings": []
+  },
+  "static_access_review": {
+    "report": {
+      "path": "private/audio-star-mac-access-next-2026-11-30/report.json",
+      "bytes": 6513,
+      "sha256": "058acfbe3b2f3b1bf044efedf844ef82594270bd5e63b94387f38b3493cecf21"
+    },
+    "manifest": {
+      "path": "private/audio-star-mac-access-next-2026-11-30/manifest.json",
+      "bytes": 688,
+      "sha256": "fce8e923f0de11d68f0cb121228d82f06fd304281437ae35a0d3a19cf10fcba4"
+    },
+    "selected_function_count": 13,
+    "selected_function_bytes": 7176,
+    "executed_instructions": 0
+  },
+  "contract": {
+    "sequence": [
+      "write54=1ff",
+      "read34",
+      "write34=raw|2",
+      "read38",
+      "write38=raw|2",
+      "read50",
+      "write50=raw"
+    ],
+    "maximum_reads": 3,
+    "maximum_writes": 4,
+    "maximum_clocks": 15,
+    "new_refusals": [
+      "TX/RX START bit0 or RESUME bit2 before its write",
+      "any all-ones read before subsequent write"
+    ],
+    "success_label": "REQUESTS_ISSUED",
+    "absolute_deadline_unchanged": true,
+    "failed_write_may_have_applied": true,
+    "all_resources_retained": true,
+    "descriptor_mutation": false,
+    "cleanup": false,
+    "retry": false
+  },
+  "not_established": [
+    "Native MAC access backend",
+    "Electrical first-read safety",
+    "DMA completion/drain",
+    "Ring/buffer inventory and old-RAM non-reuse",
+    "Loader integration or owner audio"
+  ],
+  "actual_ARM": {
+    "manifest": {
+      "path": "private/audio-star-stop-request-build-2026-11-30/manifest.json",
+      "bytes": 4701,
+      "sha256": "7e32336f4340397ff0203435c66be432fa4bb5205221a9b1f45f3eabb558630e"
+    },
+    "build_report": {
+      "path": "private/audio-star-stop-request-build-2026-11-30/arm/build-and-tests.json",
+      "bytes": 6977,
+      "sha256": "c9f813a593e153a199032d01aaf9fb68ec3c4eb5216eb2fba2fd0f05515f3e6b"
+    },
+    "linked_identity": {
+      "path": "private/audio-star-stop-request-build-2026-11-30/linked-identity.json",
+      "bytes": 3928,
+      "sha256": "886109c944a0657aa62d91972fc60019764337894472b939bd176c88efdad5b2"
+    },
+    "object": {
+      "path": "private/audio-star-stop-request-build-2026-11-30/arm/star_stop_request.o",
+      "bytes": 8020,
+      "sha256": "f692f81941677d90abfaa97973ef101539ccb8540eb1fb6cf8b1c5ec56181cda"
+    },
+    "scenarios": 119,
+    "checks": 11758,
+    "text_bytes": 832,
+    "relocations": [
+      "R_ARM_ABS32 memset",
+      "R_ARM_ABS32 memcpy"
+    ],
+    "stock_export_pairs": 3,
+    "callbacks": "synthetic",
+    "memory_unwind_services": "Linux-user harness and libraries",
+    "exact_stock_config": false,
+    "config_delta_count": 6
+  }
+}

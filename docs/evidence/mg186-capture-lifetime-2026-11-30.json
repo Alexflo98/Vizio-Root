@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-30",
+  "scope": "Autonomous offline capture/lifetime integration; all new work local",
+  "continuation": "Active; continue with held package assembly and reader bindings",
+  "overall_completion_percent": null,
+  "completion_measurement": "Verified milestones; earlier unsupported percentage remains withdrawn",
+  "TV_access": false,
+  "TV_SSH_invoked": false,
+  "local_VM_access": true,
+  "sound": false,
+  "handoff": false,
+  "deployed": false,
+  "launch_ready": false,
+  "capture": {
+    "read_commands": 54,
+    "whole_session_seconds": 60,
+    "allocation_snapshots": 4,
+    "artifact_types": 8,
+    "component_order": [
+      "logger-before",
+      "context",
+      "logger-after"
+    ],
+    "commit_record": "capture.json",
+    "synthetic_test_groups_per_mode": 14,
+    "modes": [
+      "normal Python",
+      "optimized Python"
+    ],
+    "all_command_failure_positions_checked": true,
+    "serialized_artifacts_reverified": true,
+    "protected_inventory_complete": false
+  },
+  "keeper": {
+    "fixed_targets": [
+      "ram_log_probe",
+      "mtk_mod"
+    ],
+    "profile": "mg186-mute-modules-v1",
+    "normal_unload_pin_chain": "ordinary open FD -> keeper -> both target modules",
+    "host_model_cases_per_mode": 23,
+    "modes": [
+      "ASan/UBSan",
+      "optimized C"
+    ],
+    "stock_imports_checked": 16,
+    "full_compared_layouts": [
+      "module",
+      "file",
+      "file_operations"
+    ],
+    "misc_layout_compiled_and_stock_instructions_checked": true,
+    "module_sha256": "c4a9af20e4bff83e5e17e81cd5a8efc6e5a07e24ab353641b5828a42bd7276a5",
+    "source_sha256": "ecfe2930b768f3a186d7711878d16aa117b48e541fdc251f845d5691e4228c8d",
+    "stock_options_identical": false,
+    "active_config_delta": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "loaded_on_TV": false
+  },
+  "held_transport": {
+    "worker_process_test_groups_per_mode": 17,
+    "worker_modes": [
+      "ASan/UBSan",
+      "optimized C"
+    ],
+    "adapter_groups_per_mode": 11,
+    "adapter_modes": [
+      "normal Python",
+      "optimized Python"
+    ],
+    "actual_host_adapter_and_compiled_worker_integration": true,
+    "complete_synthetic_capture_over_one_local_stream": true,
+    "static_ARM_build": true,
+    "ARM_rehearsal_groups": 6,
+    "ARM_rehearsal_mode": "QEMU Linux-user with VM kernel services and native VM fixture children",
+    "production_worker_sha256": "cdd39071cca4d7de9408e260831dc20d0d2d16bff2a0cf788837c3557babb90d",
+    "rehearsal_worker_sha256": "4e6df719398798f387ea1a40522f122033603b6ec6179a369bc4842cbc6bd613",
+    "production_device_acquisition_executed": false,
+    "heartbeat_renews_deadline": false,
+    "failure_retry": false
+  },
+  "source_sha256": {
+    "tools/owner-trial/capture_mute.py": "15aa6d05f33a0b9ad891de552f44beee724c6120a039d44852e3d4bd47636e8a",
+    "tools/owner-trial/test_capture_mute.py": "24ae93f76abae7f90edb99bb29642dac57d02a9186fbed03344899e7454021ed",
+    "tools/owner-modules/owner_trial_lease.c": "ecfe2930b768f3a186d7711878d16aa117b48e541fdc251f845d5691e4228c8d",
+    "tools/owner-modules/test_owner_trial_lease.c": "5dcb0aacc87fa3ad027b89a53142360e9f1e07272a621d876b36522276f168ea",
+    "tools/owner-modules/test_owner_trial_lease.py": "ab3ca3bb12426fdfc19c2f8144b0565c7f6e0214e7a474ce4dfdfc334e84ff84",
+    "tools/owner-trial/held_reader.py": "5cfb2eb776cfc6d37956c9330ac2ab710599487b0f3759ac58c48ccca68dbfd9",
+    "tools/owner-trial/test_held_reader.py": "261a0a133a9c11736c26d21095d322f89b6022def3cac939c11f1d26eb34d23a",
+    "tools/owner-trial/held_read_worker.c": "9b31b9d7abdb412e81d74c2feffefa68c1a682c71f970f32885dddb3500c2eb3",
+    "tools/owner-trial/test_held_read_worker.py": "ae0ea65b28a52fe4e0ef7d8d8ef272715faa10adb1cccdc4c65182bb3b8ce97b"
+  },
+  "private_manifests": {
+    "private/audio-mute-capture-session-2026-11-30/manifest.json": "671600cdd00d5eaf1fc0c05cac5d90e7e2a63784f6b833b6c3a9f1a3b5a4a5c8",
+    "private/audio-trial-lease-2026-11-30/manifest.json": "b35e96f77b044a51c5b20dccf8a6625cd13a3386cf1a7787d904a021507c11b9",
+    "private/audio-held-reader-2026-11-30/manifest.json": "c7d854af0b4c510f6c6e398ba02748cea3f407d4537ee95d16df593c10d4bb4d"
+  },
+  "remaining": [
+    "Keep final package binding and verification inside the same held session.",
+    "Bind actual deployed worker/readers and reader ownership; hashes alone do not exclude replacement races.",
+    "Complete protected-memory inventory, USB evidence write/recovery readiness and final loader/build/DT binding.",
+    "Authorized real module/VFS/reader validation and owner-observed hardware trial.",
+    "Audio quiescence/routing/startup, controlled speaker playback and independent cold boot."
+  ],
+  "limits": [
+    "Host models and QEMU rehearsal do not establish real stock Linux3.18 device lifecycle or hardware readiness.",
+    "Module references do not freeze driver state or stop DSP/DMA.",
+    "Local SSH cleanup does not prove remote task termination; surviving children may retain the pin.",
+    "No actual reader, worker, keeper or low-window logger has been deployed by this checkpoint."
+  ]
+}

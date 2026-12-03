@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-30",
+  "scope": "One bounded offline preparation block: existing RAM logger observation collector",
+  "overall_completion_percent": null,
+  "completion_measurement": "Earlier 36 percent estimate withdrawn; report verified milestones",
+  "continuation": "One block completed; await the next owner request",
+  "TV_access": false,
+  "SSH_invoked": false,
+  "VM_access": false,
+  "kernel_build": false,
+  "sound": false,
+  "handoff": false,
+  "launch_ready": false,
+  "implemented": {
+    "entry": "tools/owner-trial/collect_ram_log.py",
+    "remote_operations": 8,
+    "operations": [
+      "Two reader-file SHA256 checks",
+      "Initial boot/module/parameter snapshot",
+      "Complete cached read",
+      "Complete uncached read",
+      "Two reader-file SHA256 rechecks",
+      "Final boot/module/parameter snapshot"
+    ],
+    "snapshot_brackets_boot_and_module_state": true,
+    "parameter_fields": [
+      "profile",
+      "tag",
+      "physical",
+      "length",
+      "retained",
+      "attempts"
+    ],
+    "full_bytes_per_reader": 65536,
+    "whole_observation_budget_seconds": 60,
+    "per_command_timeout_seconds": 10,
+    "SSH_connect_timeout_seconds": 3,
+    "stdout_limits_by_operation": true,
+    "stderr_limit_bytes": 4096,
+    "retry": false,
+    "remote_interface": "Existing independently reviewed reader PHYSICAL_HEX returns exactly 65536 bytes",
+    "module_load_unload_allocation_or_memory_write": false,
+    "explicit_boot_tag_reader_pins_and_known_hosts_required": true,
+    "private_exclusive_output_directory": true,
+    "raw_results_retained": true,
+    "complete_record_published_last": true,
+    "failure_record_best_effort": true,
+    "expired_observation_not_a_lease": true
+  },
+  "validation": {
+    "test_groups_per_mode": 18,
+    "modes": [
+      "normal Python",
+      "optimized Python"
+    ],
+    "synthetic_transport": true,
+    "simulated_CLI": true,
+    "synthetic_assembler_integration": true,
+    "assembler_fixture_substitution": "Existing synthetic module SHA pin only; other byte validators execute",
+    "real_local_process_output_timeout_and_exit_checks": true,
+    "actual_SSH_or_reader_binary_execution": false,
+    "actual_ARM_execution": false,
+    "cases_include": [
+      "Wrong boot/tag/profile and module not live",
+      "Invalid address/size/attempt fields before memory reads",
+      "Boot/module changes within and between snapshots",
+      "Both reader-file hashes changed before or after reads",
+      "Short/long blocks and corruption at either end in both modes",
+      "Failure at every transport operation without retry",
+      "Clock changes and elapsed deadline",
+      "Existing output and publication failure",
+      "Output caps and timeout after local child closes pipes"
+    ]
+  },
+  "limits": [
+    "This is only the RAM logger subrecord, not a complete mute capture manifest",
+    "Matching snapshots and hashes do not prove continuous allocation/module/reader lifetime",
+    "Reader pins require independent review and do not prevent replacement between checks",
+    "Killing local SSH does not prove the remote reader exited",
+    "No physical allocation retention, acoustic mute, startup or playback was established"
+  ],
+  "next_step": "Implement matching memory/display/USB collection in a separately requested block; retain ownership and launch/recovery as outstanding integration",
+  "source_sha256": {
+    "tools/owner-trial/collect_ram_log.py": "8f9121d621521f401489f60023051f5ea8a026be699fecff2f4b85b9f442de00",
+    "tools/owner-trial/test_collect_ram_log.py": "11d7fc04e2f4e1df74a1557f69aafd5362c28f5e29e183cc3a9d91d9b851c05a",
+    "tools/owner-modules/ram_log_receipt.py": "514c8589fc3e9278e9d1f1cea7e8471d57558756bfab5ca2d5f97e53392a464b",
+    "tools/owner-trial/assemble_mute.py": "1db22bb67c4a4a5114aa10e418fa22ec98febc2ae10de10f5229bd401ae09b11",
+    "tools/owner-trial/test_assemble_mute.py": "c334783a14e9dfdebc98881a9c6347da903178c10741d8342cc282d925c19c89",
+    "tools/owner-audio/reserve_dtb.py": "2e212454ee22f9cadeb66d12ee14ae9a3709bee2fb309cb882ebf9aa169af872",
+    "tools/owner-modules/pack_mute_diag.py": "63f0a909dc028cd321be1ac3aa99f429eb96769031a252cb393eb940b472f30c"
+  },
+  "private_tests_manifest_sha256": "bade40305990aa460491d20bc671fa06183da8df7873015a7398fc943024ffbd",
+  "previous_checkpoint": "mg186-initial-audio-staging-2026-11-30.json"
+}

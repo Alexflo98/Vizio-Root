@@ -1,0 +1,123 @@
+{
+  "format": "MG186-STAR-BINDING-DIAGNOSTIC-1",
+  "status": "PACKAGED_AND_CHECKED_OFFLINE_NOT_LOADED",
+  "TV_access": false,
+  "local_only": true,
+  "source": {
+    "path": "tools/owner-handoff/owner_star_binding_diag.c",
+    "bytes": 12822,
+    "sha256": "5f400d50736607cb921badb8b2b182b0cdc15ec503102a98ea3a83fcc9f92bfc"
+  },
+  "runbook": {
+    "path": "tools/owner-handoff/STAR-BINDING-DIAGNOSTIC.md",
+    "bytes": 7960,
+    "sha256": "91b02e88f0002823a6854db833b631e962d0de3f615f4965087ce9756d947d14"
+  },
+  "module": {
+    "sha256": "2a96ff4eb3df6d7e478c05ccad04f849f1232fb29c9eb145fd6deeed063038de",
+    "bytes": 440648,
+    "vermagic": "3.18.25 SMP preempt mod_unload ARMv7 ",
+    "components": 5,
+    "actual_export_pairs": 29,
+    "reused_executable_components_matching": 4,
+    "exact_stock_config": false,
+    "prepared_configuration_differences": 6,
+    "compiler": "GCC 4.8.5"
+  },
+  "observation": {
+    "budget_ns": 250000000,
+    "scan_steps": 4096,
+    "retained_workers": 16,
+    "exit_polls": 4096,
+    "hard_wall_time_bound": false,
+    "cleanup_on_known_expired_path": true,
+    "mmio": false,
+    "driver_callbacks": false,
+    "terminal_handoff": false
+  },
+  "full_module_model": {
+    "actual_ARM_cases": 49,
+    "pass_receipts": 5,
+    "clean_fail_receipts": 39,
+    "unconfirmed_receipts": 5,
+    "actual_compiled_components": 5,
+    "kernel_services_modeled": true,
+    "maximum_instructions": 50115,
+    "maximum_native_stack_bytes": 584,
+    "modeled_kernel_stack_included": false,
+    "real_module_loader_or_sysfs": false,
+    "proof": {
+      "path": "private/audio-star-diagnostic-arm-2026-11-30/proof.json",
+      "bytes": 255897,
+      "sha256": "dfd13b5bbb26a500f78c11937ae90fd96dace9e941553b7c265db6cadfbd3ca1"
+    },
+    "manifest": {
+      "path": "private/audio-star-diagnostic-arm-2026-11-30/manifest.json",
+      "bytes": 32212,
+      "sha256": "134859fc57a73f739e902dc5cbf773dc907b3168b7630dd7484701c90d1fd45c"
+    }
+  },
+  "coordinator": {
+    "normal_full_suite_groups": 23,
+    "optimized_full_suite_groups": 23,
+    "final_proof_pin_refresh_groups_per_mode": 1,
+    "production_source_changed_after_full_suite": false,
+    "transport_mocked": true,
+    "all_model_receipts": 49,
+    "accepted_pass": 5,
+    "accepted_clean_fail": 37,
+    "preserved": 7,
+    "additional_preservation_reason": "Two clean module admission failures emit run=invalid and cannot be attributed to a fresh valid run.",
+    "live_preflight_created": false,
+    "live_result_created": false,
+    "report": {
+      "path": "private/audio-star-binding-live-2026-11-30/offline-tests.json",
+      "bytes": 3182,
+      "sha256": "1f17368083ccc040ce4efb6e9f5b2508e159a6515b24f4132477ab3b7524e848"
+    },
+    "manifest": {
+      "path": "private/audio-star-binding-live-2026-11-30/preparation-manifest.json",
+      "bytes": 1785,
+      "sha256": "ad2b4afb1757fb1708f412c6d2e34a82c8752f38f3cb3ada0a54d9b2b1736192"
+    }
+  },
+  "package_manifest": {
+    "path": "private/audio-star-diagnostic-package-2026-11-30/manifest.json",
+    "bytes": 3541,
+    "sha256": "4b96d10d851a45fd0ac45f68b4cca5ca2c3121c7fa7b8446a2414c6d5644d3c8"
+  },
+  "build_manifest": {
+    "path": "private/audio-star-diagnostic-build-2026-11-30/manifest.json",
+    "bytes": 11762,
+    "sha256": "ff39f2302e20ae7fcf689c577826f7ae9373a95b64a352e1f373152030a06b81"
+  },
+  "export_and_parity": {
+    "path": "private/audio-star-diagnostic-build-2026-11-30/module-identity.json",
+    "bytes": 6311,
+    "sha256": "9ee14317d222060fec4428830668dd22579e18d92a239d8d4865207e78509379"
+  },
+  "reviews": [
+    {
+      "path": "private/audio-star-diagnostic-review-2026-11-30/review.json",
+      "bytes": 5823,
+      "sha256": "b7bcfc87f1658ab8e5d094dcc69f0cbd2fd30d92241963d7f92a1fbfb58bf4af"
+    },
+    {
+      "path": "private/audio-star-diagnostic-arm-review-2026-11-30/review.json",
+      "bytes": 4718,
+      "sha256": "2e828de99c52cc2216e9d1bda38aa96224d64c6dbfce5b87617272b86e14c1a9"
+    },
+    {
+      "path": "private/audio-star-coordinator-review-2026-11-30/review.json",
+      "bytes": 5557,
+      "sha256": "9de48b09b1e168c563aa807ffed8ad2a9e51c2e7f55485dd3d536c8408f09786"
+    }
+  ],
+  "limitations": [
+    "No TV connection, live preflight, upload, load, register operation, CPU change or audio test occurred in this checkpoint.",
+    "Unknown cleanup self-pins code/state only; it is not recovery or safe exit for a task owning locks.",
+    "Models do not prove real scheduling, concurrent task-list behavior, module loadability, hardware register access or DMA completion.",
+    "The Star binding and diagnostic are not integrated into the generated loader or owner Image.",
+    "Exact mapping/access, DMA protection, CPU-offline ordering, recovery integration, owner speaker playback and independent startup remain open."
+  ]
+}

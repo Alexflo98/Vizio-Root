@@ -1,0 +1,168 @@
+{
+  "last_observation_utc": "2026-11-21T04:10:13.310425+00:00",
+  "device": {
+    "model": "V505-G9",
+    "board_family": "MG186",
+    "factory_firmware": "2.600.596.0-10"
+  },
+  "physical_owner_kernel_cold_boot_observed": false,
+  "physical_fallback_after_pre_init_failure_observed": false,
+  "identification": {
+    "stock_kernel_gnu_build_id": "c2a34e54fbdbd5b649981fab6af5695db32f3481",
+    "owner_kernel_gnu_build_id": "44727eaf40e9dd1fcd305cf5d79e82ca2aa2aa0a",
+    "factory_component_sha256": "21c98185f8e85fb205f1368e9821fab1eae561a0d7ac165f3dbbbfe1605eef43",
+    "saved_loader_sha256": "2dc85413a9032f47983de7e3c377a23f36434b3cefaaf929bc30a0ac75bd4485",
+    "owner_package_sha256": "56f99afb95ac964d4f40793e8e53d46c5c0c815a882a44578034a4f4317540b5",
+    "owner_kernel_and_device_tree_sha256": "ea3f2d6cd50da9797a50ff7fc724462325128261ed0d7a2509c8cc0a7735bdfa"
+  },
+  "physical_kernel_slots": {
+    "source": "SHA-256 computed on the TV using the same boot session",
+    "partition_bytes_each": 31457280,
+    "factory_component_bytes": 4916448,
+    "A_component_matches_factory": true,
+    "B_component_matches_factory": true,
+    "full_partitions_identical": false,
+    "different_byte_count": 703,
+    "all_differences_after_factory_component": true,
+    "root_filesystem_observations": [
+      "B",
+      "B"
+    ]
+  },
+  "emulated_marker_checks": {
+    "machine": "generic ARM virt with the archived trial initramfs and synthetic writable FAT32 medium",
+    "initramfs_sha256": "de318fbd6c7f50c82a51f360205318e82c135e49a2b4ac6d4a33525e5dc521a6",
+    "marker_length_bytes": 76,
+    "writes": {
+      "wrong_id": {
+        "operations": 0,
+        "bytes": 0
+      },
+      "first_matching_boot": {
+        "operations": 7,
+        "bytes": 3584
+      },
+      "second_matching_boot": {
+        "operations": 0,
+        "bytes": 0
+      }
+    }
+  },
+  "emulated_ordinary_file_check": {
+    "independently_verified_stock_file_in_root": true,
+    "read_regions": [
+      "MBR",
+      "FAT32 volume boot sector"
+    ],
+    "outcome": "Unknown image type",
+    "same_after_removing_file": true
+  },
+  "emulated_emmc_read_failures": {
+    "error_model": "One request returns zero bytes. Subsequent requests could read either slot. Both options used their recorded stock command and stock data.",
+    "cases": [
+      {
+        "initial_kernel_slot": "A",
+        "single_error_on": null,
+        "reads": [
+          {
+            "slot": "A",
+            "bytes_requested": 512,
+            "bytes_returned": 512
+          },
+          {
+            "slot": "A",
+            "bytes_requested": 3409888,
+            "bytes_returned": 3409888
+          }
+        ],
+        "outcome": "stock kernel bulk read complete; stopped before further boot processing",
+        "command_return": null
+      },
+      {
+        "initial_kernel_slot": "A",
+        "single_error_on": "header",
+        "reads": [
+          {
+            "slot": "A",
+            "bytes_requested": 512,
+            "bytes_returned": 0
+          }
+        ],
+        "outcome": "reached interactive console input",
+        "command_return": 1
+      },
+      {
+        "initial_kernel_slot": "A",
+        "single_error_on": "bulk",
+        "reads": [
+          {
+            "slot": "A",
+            "bytes_requested": 512,
+            "bytes_returned": 512
+          },
+          {
+            "slot": "A",
+            "bytes_requested": 3409888,
+            "bytes_returned": 0
+          }
+        ],
+        "outcome": "reached interactive console input",
+        "command_return": 1
+      },
+      {
+        "initial_kernel_slot": "B",
+        "single_error_on": null,
+        "reads": [
+          {
+            "slot": "B",
+            "bytes_requested": 512,
+            "bytes_returned": 512
+          },
+          {
+            "slot": "B",
+            "bytes_requested": 3409888,
+            "bytes_returned": 3409888
+          }
+        ],
+        "outcome": "stock kernel bulk read complete; stopped before further boot processing",
+        "command_return": null
+      },
+      {
+        "initial_kernel_slot": "B",
+        "single_error_on": "header",
+        "reads": [
+          {
+            "slot": "B",
+            "bytes_requested": 512,
+            "bytes_returned": 0
+          }
+        ],
+        "outcome": "reached interactive console input",
+        "command_return": 1
+      },
+      {
+        "initial_kernel_slot": "B",
+        "single_error_on": "bulk",
+        "reads": [
+          {
+            "slot": "B",
+            "bytes_requested": 512,
+            "bytes_returned": 512
+          },
+          {
+            "slot": "B",
+            "bytes_requested": 3409888,
+            "bytes_returned": 0
+          }
+        ],
+        "outcome": "reached interactive console input",
+        "command_return": 1
+      }
+    ],
+    "limits": [
+      "This is behavior after the eMMC driver reports failure; low-level controller retries are outside the model.",
+      "The test stops at the first console-input request. A separate hardware watchdog, earlier stage on a later reset, or other boot path can behave differently.",
+      "No conclusion about selection or acceptance of an external image or a kernel hang after handoff."
+    ]
+  }
+}

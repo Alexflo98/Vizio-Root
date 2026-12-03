@@ -1,0 +1,166 @@
+{
+  "TV_access": false,
+  "archives": [
+    {
+      "files": 3,
+      "manifest_sha256": "f95b183d0dd88236d7ba5f36e7803a6cecff34d94030d8984f7e02c56cb7b3ad",
+      "name": "audio-terminal-clock-profile-2026-11-30"
+    },
+    {
+      "files": 3,
+      "manifest_sha256": "9c9d7497cceaec4136e75d525f507acffe3714f4bd4c07714af4c5f58ea0634d",
+      "name": "audio-terminal-clock-division-2026-11-30"
+    },
+    {
+      "files": 12,
+      "manifest_sha256": "881ba0cb35614047e6e7ca745695fe3a57ca85efd8d3392352eec70b2da7a5d9",
+      "name": "audio-terminal-clock-owner-2026-11-30"
+    },
+    {
+      "files": 44,
+      "manifest_sha256": "0226b7eac61c365b3415b721fa0943e1025aaf64e2427206817243133cc0f4d1",
+      "name": "audio-terminal-clock-kernel-2026-11-30"
+    },
+    {
+      "files": 3,
+      "manifest_sha256": "ceba281ff8de103d7e34c6ab2eeb7c84cd5eb4ed82d3485d619627490d709077",
+      "name": "audio-terminal-clock-binding-arm-2026-11-30"
+    }
+  ],
+  "checkpoint_date": "2026-11-30",
+  "checks": {
+    "actual_ARM_core_and_USB_cases": 154,
+    "actual_ARM_core_and_USB_checks": 3216,
+    "actual_ARM_resolver_prepare_cases": 64,
+    "actual_archived_rate_getter_instructions_emulated": true,
+    "all_40_pinned_function_bytes_corrupted_and_refused": true,
+    "cases_per_mode": 154,
+    "checks_per_mode": 3216,
+    "counter_instructions_executed": false,
+    "coverage": "Rate extremes, exact floor conversion, epoch/equal ticks, backward/wrap/overflow, invalid/spent/poisoned state, frozen selected reader/rate, two-controller aggregate deadline/clock failures and retained partial writes. Resolver additionally covers addresses, code bytes, CPU, selected reader and zero/nonzero cached rate.",
+    "host_modes": [
+      "ASan/UBSan -O1",
+      "-O2 -DNDEBUG"
+    ]
+  },
+  "compiled": {
+    "active_config_delta": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "division_nonzero_body_matches_stock_bytes": 232,
+    "division_special_ARM_ABI_used": true,
+    "exact_stock_config": false,
+    "harness_sha256": "8b49abf5c21c29d510073cc987e2335d78347e30d6b0cec371f51dc1da78d592",
+    "object_imports": {
+      "terminal_clock": [
+        "__aeabi_unwind_cpp_pr0",
+        "__do_div64"
+      ],
+      "terminal_clock_linux": [
+        "__aeabi_unwind_cpp_pr0",
+        "kallsyms_lookup_name",
+        "memcmp",
+        "owner_terminal_clock_prepare"
+      ]
+    },
+    "objects_sha256": {
+      "terminal_clock.o": "23dbd649dc8a2b31a1dc3bd7aee206013f2faa8d092b3bda42380497b201bdde",
+      "terminal_clock_linux.o": "a99ceba188c966ee63529a414728ad402c835d360ee8fa218aa3ae858f4ad7d1"
+    },
+    "prepared_config_sha256": "898ebffead9af747e54d59ba5c12c9a4fde603c7835e4aa8aecfa1b8eb312863",
+    "prepared_inputs_preserved": true,
+    "reused_objects_sha256": {
+      "prepared-div64.o": "a4bd8f71e31b19ba4eca470e93b02dc582db3df1a2cec145b31a2fa6f718d708",
+      "usb_dma_abort.o": "e2185e44d97d6e6ed40db3ecb5fa7a9e16f3d901a053c458b4918184e03b9431",
+      "usb_qmu_stop.o": "9193182b88d5dd442c7f6fad45e4ad9290c1c0a1189e143b71f2537021850497",
+      "usb_terminal_sequence.o": "c383c9dfa503a38509a50844f4a95055e95f6a3ed4c67d1456a6672ecdfcd506"
+    },
+    "zero_divisor_harness_behavior": "__div0 aborts; adapter must refuse zero before conversion"
+  },
+  "contract": {
+    "failure": "Latched failure performs no further counter reads and preserves the last valid sample and output. No reset, reprepare, automatic retry or hardware write.",
+    "prebind": "Linux preflight requires fresh state and CPU0, resolves four exact stock symbols and checks 12/12/16 code bytes. PM exclusion, checked affinity and retained lifetimes are caller prerequisites. Preflight errors preserve state.",
+    "prepare": "The core consumes state before loading the actual selector or calling the getter. Unsupported/null/MMIO selection and zero Hz are refused. It freezes the supported raw reader and cached rate without reading the counter.",
+    "readiness": "READY is a software binding only, not an ownership or physical-readiness certificate.",
+    "sampling": "The first raw sample fixes the epoch. Later calls use the frozen reader/rate, reject backward movement or visible wrap and delta greater than 18446744073 before multiplication, then perform exact floor division."
+  },
+  "deployed": false,
+  "launch_ready": false,
+  "limits": [
+    "Only pinned wrapper, coreprepare and cached-rate getter instructions executed in Unicorn. Symbol lookup and memcmp are explicit models; no actual kernel resolver or host binary executed.",
+    "Every test refuses execution entering either physical-counter leaf, the MMIO-counter selector or any unreviewed code address. Pinned counter bytes are compared as data only. now_ns and division are outside this resolver proof.",
+    "All stock data/code addresses refer to synthetic mapped memory. PM exclusion, CPU0 affinity, lifetime and valid real mappings remain caller preconditions; the seeded CPU ID is one modeled observation.",
+    "No current kernel authentication, counter access/liveness/frequency accuracy, physical timing, IRQ/DMA ownership, recovery or TV readiness is demonstrated.",
+    "Preflight profile failures preserve fresh state and permit a later explicit caller decision; no automatic retry exists. Admitted core prepare consumes state before one actual selector load and cached getter.",
+    "Core/USB QEMU runs model rawtick/rate/IO callbacks. They execute the exact prepared division helper; libc/libgcc and test-only memory/divide-zero support supply harness dependencies.",
+    "Raw hardware leaf cannot return a recoverable access error; traps/stalls, rate accuracy, secure/hypervisor changes and complete hidden wraps remain outside the software proof.",
+    "Kernel resolver is not connected to the generated loader. Actual device/mapping/lifetime binding, hardware plan acquisition, other DMA producers and recovery/physical mute/audio remain open.",
+    "Archived proprietary inputs and local proofs are separately held; public source/tests and hashes do not reconstruct private artifacts."
+  ],
+  "loader_changed": false,
+  "next_step": "Bind actual USB platform devices/driver lifetimes and validated MMIO aperture under the existing PM-held preparation phase; acquire terminal hardware operation plan before enabling loader integration.",
+  "overall_completion_percent": null,
+  "owner_Image_changed": false,
+  "reports_sha256": {
+    "private/audio-terminal-clock-binding-arm-2026-11-30/final-review.json": "0a5746463f4e3dc38b7def9d74a66977de61b299c9812f9f3bf4d8b16fba1790",
+    "private/audio-terminal-clock-binding-arm-2026-11-30/proof.json": "6486d70843cb6d7323af9b7f534e51a0c0acaf4d1c2c88ae7765c7ea1842e0fb",
+    "private/audio-terminal-clock-division-2026-11-30/review.json": "e297d3da7f126cd37d29fb1381178031bca608cef640b7a5f83e32c9dc204a24",
+    "private/audio-terminal-clock-kernel-2026-11-30/arm/build-and-tests.json": "bee2f8a609f2093f20e09e0ffb09ef808224e3bd22755bb5d577ee2b6f27c004",
+    "private/audio-terminal-clock-kernel-2026-11-30/stock-import-bindings.json": "c0d14dac1409c1ae421cacf75cb78c6b1d5aa61e91b1e0f584d01e6ba56d160c",
+    "private/audio-terminal-clock-owner-2026-11-30/host-tests.json": "8846d679a6f59b9aab4fe32dfcf2926337885c3ac13ccf5ca7d1a4960f5ee71f",
+    "private/audio-terminal-clock-profile-2026-11-30/proof.json": "3d7f0b4748570cc672602167791bfef5331fea65f7b8f7d8bb03d87f95443257",
+    "private/audio-terminal-clock-profile-2026-11-30/review.json": "e83955003c2b1d3e9fe798c0c00654e838c8cda047434c13f3397dc5827729e0"
+  },
+  "schema_version": 1,
+  "scope": "Stock MG186 clock resolver and consumed raw-counter/rate adapter, with actual kernel division and USB aggregate integration models",
+  "sources_sha256": {
+    "tools/owner-handoff/terminal_clock.c": "3e17c19e4ab9112d2361c43dc20fc78d092e96b7e58dff28cd37e04e5e907f82",
+    "tools/owner-handoff/terminal_clock.h": "6175ebd4b15a5485432ea2641647aaa183cabc8d5bbfc151c1704555914c4b2b",
+    "tools/owner-handoff/terminal_clock_linux.c": "af6d7a09bbab36de7289fe818c2bf13d7fc0c12e1581bc182dffc614d50cea3a",
+    "tools/owner-handoff/terminal_clock_linux.h": "60c681ea55cda3a92b23c1f56c6df7c8e9b441f84311ea05e4af52eadbb29289",
+    "tools/owner-handoff/test_terminal_clock.c": "950797f97ae0f08769657f1ca474a38f5a07f4678cbd1252652f087dfd8417d4",
+    "tools/owner-handoff/usb_dma_abort.c": "b4243c7e06dee7ace0442f685c364611c2ee7a4313354e0c94ed42ad285deace",
+    "tools/owner-handoff/usb_dma_abort.h": "3e04c61a904b8db22a400e7547f527a0d267468a9fe43f8b239e8feae9d761c8",
+    "tools/owner-handoff/usb_qmu_stop.c": "4c9fedb7efbd98a7bcb8b0add2dc04e567be45f84dbf5009d8665b87c91e675e",
+    "tools/owner-handoff/usb_qmu_stop.h": "87d8357c549c01e906b208bcfd7e494f9718184473c50a8c09f6ab365d16c514",
+    "tools/owner-handoff/usb_terminal_sequence.c": "2058449ab291d55c50ff0774709c08f201ae3d53544c07529b75d55ee317462f",
+    "tools/owner-handoff/usb_terminal_sequence.h": "e48a65f523428ab42ea679fbccb6a52433d7e631f5b7aa15d91249ff6b9479bf"
+  },
+  "stock_profile": {
+    "Image_sha256": "5ff340ee26c17dec7c5e44fa598b277dae9502b4369575c808a66691b80e7883",
+    "actual_encoding": "Both supported named readers execute ISB; MRRC p15,0,r0,r1,c14; BX lr (physical counter).",
+    "function_ranges": 18,
+    "instruction_and_literal_checks": 37,
+    "live_reader_rate_or_access_observed": false,
+    "physical_leaves": 3,
+    "rate": "Runtime cached getter; initialization may prefer a DT property. No hardcoded 24 MHz rate or forced CNTFRQ equality.",
+    "supported_named_readers": [
+      "arch_counter_get_cntpct",
+      "arch_counter_get_cntvct"
+    ],
+    "symbol_checks": 22
+  }
+}

@@ -1,0 +1,108 @@
+name: build-owner-kernel
+
+# Rebuilds the owner zImage (with the embedded marker initramfs + appended stock
+# DTB) from the owner config with USB host controller + storage built-in, so the
+# USB DONE.TXT confirmation works on real hardware. Cross-compile only.
+
+on:
+  push:
+    paths:
+      - 'tools/owner-handoff/kernel-build/**'
+      - '.github/workflows/build-owner-kernel.yml'
+  workflow_dispatch:
+
+env:
+  ARCH: arm
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Host deps + lockfile stub
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libssl-dev libelf-dev kmod wget xz-utils ca-certificates \
+            lzop lz4 u-boot-tools
+          sudo tee /usr/local/bin/lockfile >/dev/null <<'EOF'
+          #!/bin/sh
+          for a in "$@"; do case "$a" in -*) ;; *) : > "$a" 2>/dev/null || true ;; esac; done
+          exit 0
+          EOF
+          sudo chmod +x /usr/local/bin/lockfile
+
+      - name: GCC 5.5 cross-toolchain + old runtime libs
+        run: |
+          curl -sSL --retry 3 --max-time 180 -o tc.tar.xz \
+            "https://mirrors.edge.kernel.org/pub/tools/crosstool/files/bin/x86_64/5.5.0/x86_64-gcc-5.5.0-nolibc-arm-linux-gnueabi.tar.xz"
+          mkdir -p "$HOME/tc" && tar -xf tc.tar.xz -C "$HOME/tc"
+          CC=$(find "$HOME/tc" -type f -name 'arm-linux-gnueabi-gcc' | head -1)
+          echo "CROSS_COMPILE=${CC%gcc}" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/oldlibs"; base="https://launchpad.net/ubuntu/+archive/primary/+files"
+          for deb in libisl15_0.18-1_amd64.deb libmpfr4_3.1.6-1_amd64.deb libmpc3_1.1.0-1_amd64.deb; do
+            curl -sSL --retry 3 --max-time 120 -o "/tmp/$deb" "$base/$deb"; dpkg -x "/tmp/$deb" "$HOME/oldlibs"
+          done
+          sudo cp -av "$HOME/oldlibs/usr/lib/x86_64-linux-gnu/." /usr/lib/x86_64-linux-gnu/; sudo ldconfig
+
+      - name: Fetch + verify Panasonic source
+        run: |
+          wget -q -O linux-3.18.tgz https://ospo.panasonic.com/oss/source/tv/EUIDTV19M/linux-3.18.tgz
+          echo "73a6b541cf18ef97d02e7da37dc6519198bc98ea0dade117081b12ed1c4a2c02  linux-3.18.tgz" | sha256sum -c -
+          tar xzf linux-3.18.tgz
+
+      - name: Configure (owner config, USB=y, embedded initramfs)
+        working-directory: linux-3.18
+        env: { HOSTCFLAGS: "-fcommon -w" }
+        run: |
+          cp "$GITHUB_WORKSPACE/tools/owner-handoff/kernel-build/owner-kernel-usb-builtin.config" .config
+          # The public Panasonic source is incomplete (missing vendor files like
+          # mtk_msdc_dbg.h). For the warm-handoff + USB-marker TEST kernel we don't
+          # need eMMC/mmc, audio, or the vendor storage diagnostics — disable the
+          # broken-unneeded drivers so the build completes. Boot is initramfs; the
+          # confirmation channel is USB (kept =y).
+          ./scripts/config --file .config \
+            -d MMC_MTK -d MTKEMMC_BOOT -d MTKSDMMC_USE -d MTKSDIO_BOOT \
+            -d MTK_USE_NEW_TUNE -d MTK_USE_LEGACY_TUNE -d KMSG_DUMP_EMMC \
+            -d MMC -d MMC_BLOCK -d MTKMSDC_PARTITION || true
+          # drivers/Makefile builds mmc_common/ unconditionally (obj-y) and that
+          # vendor dir has missing headers in the public source; skip the whole dir
+          # (eMMC not needed for the initramfs + USB-marker test).
+          sed -i '/obj-y.*+= *mmc_common\//s/^/# /' drivers/Makefile
+          grep -n "mmc_common" drivers/Makefile || true
+          # embed the marker initramfs (uncompressed cpio; kernel re-compresses, RD_GZIP=y)
+          gunzip -kc "$GITHUB_WORKSPACE/tools/owner-handoff/kernel-build/owner-initramfs.cpio.gz" > "$GITHUB_WORKSPACE/owner-initramfs.cpio"
+          sed -i "s@^CONFIG_INITRAMFS_SOURCE=.*@CONFIG_INITRAMFS_SOURCE=\"$GITHUB_WORKSPACE/owner-initramfs.cpio\"@" .config
+          grep -nE "CONFIG_INITRAMFS_SOURCE|USB_MTK53xx_HCD=|^CONFIG_USB_STORAGE=" .config
+          # stub missing vendor Kconfig includes (conf-driven), then olddefconfig
+          set +e; ok=0
+          for a in $(seq 1 80); do
+            out=$(make ARCH=$ARCH CROSS_COMPILE=$CROSS_COMPILE HOSTCFLAGS="$HOSTCFLAGS" olddefconfig 2>&1)
+            printf '%s\n' "$out" | tail -2
+            loc=$(printf '%s\n' "$out" | sed -nE "s/^([^:]+):([0-9]+): can.t open file \"([^\"]+)\".*/\1 \2/p" | head -1)
+            if [ -n "$loc" ]; then f=${loc% *}; n=${loc#* }; sed -i "${n}s@.*@# removed missing include@" "$f"; echo ">> commented $f:$n"; continue; fi
+            printf '%s\n' "$out" | grep -qiE '(^|[[:space:]])(error|\*\*\*)[[:space:]]' && ok=0 || ok=1; break
+          done
+          set -e; [ "$ok" = 1 ] || { echo "olddefconfig failed"; exit 1; }
+
+      - name: Build zImage + append stock DTB
+        working-directory: linux-3.18
+        env: { HOSTCFLAGS: "-fcommon -w" }
+        run: |
+          # The tarball ships vmlinux as a dangling symlink to the vendor's gone
+          # build path, so ld's O_CREAT follows it into a missing dir (ENOENT).
+          rm -f vmlinux System.map
+          make -j"$(nproc)" ARCH=$ARCH CROSS_COMPILE=$CROSS_COMPILE HOSTCFLAGS="$HOSTCFLAGS" KCFLAGS="-Wno-error" zImage
+          cat arch/arm/boot/zImage "$GITHUB_WORKSPACE/tools/owner-handoff/kernel-build/stock.dtb" > "$GITHUB_WORKSPACE/zImage-with-stock-dtb"
+          ls -l arch/arm/boot/zImage "$GITHUB_WORKSPACE/zImage-with-stock-dtb"
+          # sanity: embedded init + USB driver present in vmlinux
+          echo "USB_MTK53xx in vmlinux:"; grep -c -a "MtkUsbHcd\|mtk53xx" vmlinux || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: owner-zImage-usb-builtin
+          path: |
+            zImage-with-stock-dtb
+            linux-3.18/vmlinux
+          if-no-files-found: error

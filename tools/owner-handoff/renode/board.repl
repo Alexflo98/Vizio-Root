@@ -1,0 +1,33 @@
+memory: Memory.MappedMemory @ sysbus 0
+    size: 0x10000000
+
+gic: IRQControllers.ARM_GenericInterruptController @ {
+        sysbus new Bus.BusMultiRegistration { address: 0xF2011000; size: 0x1000; region: "distributor" };
+        sysbus new Bus.BusMultiRegistration { address: 0xF2012000; size: 0x1000; region: "cpuInterface" }
+    }
+    architectureVersion: .GICv2
+    supportsTwoSecurityStates: false
+    sharedPeripheralCount: 256
+
+cpu: CPU.ARMv7A @ sysbus
+    cpuType: "cortex-a15"
+    genericInterruptController: gic
+
+archTimer: Timers.ARM_GenericTimer @ cpu
+    frequency: 24000000
+    EL3PhysicalTimerIRQ -> gic#0@29
+    EL1PhysicalTimerIRQ -> gic#0@30
+    EL1VirtualTimerIRQ -> gic#0@27
+
+counter: Timers.Mg186Counter @ sysbus 0xF00281E0
+    frequency: 24000000
+
+timer0: Timers.Mg186Timer @ sysbus 0xF0008000
+    frequency: 24000000
+    counter: counter
+    IRQ -> gic@75
+
+uart0: UART.Mg186Serial @ sysbus 0xf000c000
+
+uartAux: UART.Mg186Serial @ sysbus 0xf0028800
+    auxiliaryBank: true

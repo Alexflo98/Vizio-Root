@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-30",
+  "scope": "Offline reproducible memory readers and immutable held-reader copies",
+  "continuation": "Active autonomous goal; continue offline inventory and recovery preparation",
+  "overall_completion_percent": null,
+  "TV_access": false,
+  "TV_SSH_invoked": false,
+  "local_VM_access": true,
+  "deployed": false,
+  "sound": false,
+  "handoff": false,
+  "launch_ready": false,
+  "owner_kernel_changed": false,
+  "reader_syscall_models": {
+    "cases_per_build": {
+      "ram_cached": 44,
+      "ram_O_SYNC": 44,
+      "registers": 56
+    },
+    "builds": [
+      "host ASan/UBSan",
+      "optimized host",
+      "static ARM under QEMU"
+    ],
+    "device_syscalls": "explicit harness substitutes",
+    "production_executed": false,
+    "physical_cache_behavior_proved": false
+  },
+  "stock_archive_review": {
+    "kind": "static instruction/source review; no execution",
+    "code_ranges": 15,
+    "instruction_words": 32,
+    "branches": 8,
+    "syscall_table_entries": 4,
+    "memfd_syscall": 385,
+    "required_seal_mask": 15,
+    "runtime_policy_proved": false
+  },
+  "linux_sealed_component": {
+    "per_mode": {
+      "hash_vectors": 39,
+      "bundle_cases": 5,
+      "process_cases": 46
+    },
+    "modes": [
+      "ASan/UBSan",
+      "optimized"
+    ],
+    "executed_payloads": "generated benign static ELF fixtures only"
+  },
+  "linux_sealed_worker": {
+    "groups_per_mode": 11,
+    "modes": [
+      "ASan/UBSan",
+      "optimized"
+    ],
+    "keeper": "rehearsal regular-file receipt",
+    "executed_payloads": "generated benign static ELF fixtures only"
+  },
+  "ARM_sealed_copy_inspection": {
+    "all_four_real_binaries_full_dump_equal": true,
+    "seals_each": 15,
+    "blocked_mutations_each": 5,
+    "production_readers_executed": false,
+    "worker_rehearsal_query_groups": 6,
+    "syscall_services": "Linux VM via QEMU Linux-user, not stock kernel"
+  },
+  "host_session_tests": {
+    "capture_groups": 17,
+    "held_adapter_groups": 16,
+    "preparation_groups": 19,
+    "modes": [
+      "normal Python",
+      "optimized Python"
+    ],
+    "fixture_substitutions": [
+      "synthetic factory/mute module pins and capture data",
+      "local framed peer"
+    ],
+    "SSH_invoked": false
+  },
+  "session_contract": {
+    "bundle_profile": "mg186-sealed-readers-v1",
+    "production_handshake": "MG186-HELD-READ-SEALED-2",
+    "rehearsal_handshake": "MG186-HELD-READ-SEALED-REHEARSAL-2",
+    "command_limit": 54,
+    "total_seconds": 60,
+    "digest_scope": "sealed-executable-copy",
+    "original_paths_pinned": false,
+    "sealed_bundle_validated_before_and_after_capture": true
+  },
+  "production_readers": {
+    "cached": {
+      "sha256": "93a9d1214c862aa62e62909f2cd9b758f396cd0f937e795d0ff14f4e6f355a24",
+      "bytes": 587604,
+      "executed": false
+    },
+    "uncached": {
+      "sha256": "988bcd85ae39833e4977aadd2c8ec34bc714baad8d0824abb3b34946f9d4d084",
+      "bytes": 587604,
+      "executed": false
+    },
+    "metadata": {
+      "sha256": "3d951a36b99e35b942660c00295279ca76b8e872d68a8ca67c07e47655e5117b",
+      "bytes": 587800,
+      "executed": false
+    },
+    "registers": {
+      "sha256": "757caae3283f78b72e8e97c7e342e453045877a06f8509278921f038b8f550d1",
+      "bytes": 587704,
+      "executed": false
+    }
+  },
+  "workers": {
+    "held-read-worker-sealed": {
+      "sha256": "4b1f2345bace357943073af560daef33effe9ba02478b1cf0af1e937e2ac9433",
+      "bytes": 608140
+    },
+    "held-read-worker-sealed-rehearsal": {
+      "sha256": "a605020ce566b5849313bc9f5634018bbe48269d7b3cd5558005e85e94ac0a01",
+      "bytes": 608076
+    }
+  },
+  "review": "Independent final source review found no concrete defect; this does not replace hardware validation.",
+  "sources_sha256": {
+    "tools/owner-trial/capture_mute.py": "faaff4c4b851867a149addb6e48a5e6ae9c154557e72d206e350604323191873",
+    "tools/owner-trial/collect_ram_log.py": "8f9121d621521f401489f60023051f5ea8a026be699fecff2f4b85b9f442de00",
+    "tools/owner-trial/collect_tv_context.py": "b0acf520477e96e701482c4ef4f1c46c0030410e3d78d244402f64d344d01eed",
+    "tools/owner-trial/assemble_mute.py": "1db22bb67c4a4a5114aa10e418fa22ec98febc2ae10de10f5229bd401ae09b11",
+    "tools/owner-trial/held_reader.py": "a80eaaea5458a305c9a5124231170f93397e01dec4179f8258fca6f175046ed5",
+    "tools/owner-trial/prepare_held.py": "7e4df1e8497d7aff6b435df573f5ac76f8f621e7dcf09373b2c249f9309d2f37",
+    "tools/owner-trial/test_capture_mute.py": "b64d5ca4cdb4b07ab9039411a53395368025014fbe05000bb3ba74cee7ec8244",
+    "tools/owner-trial/test_held_reader.py": "646ea0d7ca5ee46cb2b199ae12488fba41aa56cc01850f339b5045ec08361aa2",
+    "tools/owner-trial/test_prepare_held.py": "96d1bd804deef5f75fa4ba7c2cfa163cfd5be8330ef32fa1d74e4823f2fc26cd",
+    "tools/owner-trial/test_collect_ram_log.py": "11d7fc04e2f4e1df74a1557f69aafd5362c28f5e29e183cc3a9d91d9b851c05a",
+    "tools/owner-trial/test_collect_tv_context.py": "47ba4565061d2f0e01f0ec0642d821a68342879b6003c641c7df33c6bd924ac9",
+    "tools/owner-trial/test_assemble_mute.py": "c334783a14e9dfdebc98881a9c6347da903178c10741d8342cc282d925c19c89",
+    "tools/owner-trial/held_read_worker.c": "62df05a2adb57303ced1f6a94cca900ecd1e99a02fdd28cacee2b575f8ac35f0",
+    "tools/owner-trial/test_held_read_worker.py": "ae0ea65b28a52fe4e0ef7d8d8ef272715faa10adb1cccdc4c65182bb3b8ce97b",
+    "tools/owner-trial/sealed_readers.c": "78ad661c4bedf6a4fd94ce0f189b1b7645cb49e3afce8e210702d26a189a452c",
+    "tools/owner-trial/sealed_readers.h": "6012d55c07517bf3156720a5c5f206fa1c1523d512658af69edbb5c08d90b207",
+    "tools/owner-trial/test_sealed_readers.py": "363f71d84e39576e26b160814b4ff7eb729b8b202e14bf30e37310f18e875941",
+    "tools/owner-trial/test_sealed_worker.py": "b91cc777a79eea22496ac6ce71c0406ba442dfebaa08d7034aceb9701e8aca0f",
+    "tools/owner-modules/ram_log_receipt.py": "514c8589fc3e9278e9d1f1cea7e8471d57558756bfab5ca2d5f97e53392a464b",
+    "tools/owner-modules/arm_veneers.py": "a533cf41e852e5c7ed29c3fde829256ac1b288e01dc5247852fc4f81366dd48e",
+    "tools/owner-modules/pack_mute_diag.py": "63f0a909dc028cd321be1ac3aa99f429eb96769031a252cb393eb940b472f30c",
+    "tools/owner-audio/reserve_dtb.py": "2e212454ee22f9cadeb66d12ee14ae9a3709bee2fb309cb882ebf9aa169af872",
+    "tools/owner-trial/read_ram.c": "3420c210221f79e35f57df3517417694232e55337c03a453ebc5f223131ae7a2",
+    "tools/owner-trial/read_registers.c": "6662b2c8396272d293f703aba625ea4b37f550662235598dfd8898622851c970",
+    "tools/owner-trial/test_read_ram.c": "cbb966b422a22542bf6cbd8fdbbd7892293212c8f4ddf8bf0f712d0ca7775697",
+    "tools/owner-trial/test_read_registers.c": "e0cca611948e7d4ffa36a1a81bfae206dd460b184282fb922b51f7f8be916576",
+    "tools/owner-trial/test_memory_readers.py": "97dcafefb657e39d0b75eeca4ccb97f3bc91ef22cb7b3dcd138acd901e7c109f",
+    "tools/owner-trial/read_kmeta.c": "ca83dda92355df16dd66b252f17b4b385c17ccaa3b2c0c0fa839e0237e20087f"
+  },
+  "local_archives": {
+    "audio-memory-readers-2026-11-30": {
+      "manifest_sha256": "8786701cc9aed08687d9567128d3a5df56411000f5fd0bca2057f0f1b549072f",
+      "files": 31
+    },
+    "audio-sealed-reader-stock-2026-11-30": {
+      "manifest_sha256": "060cdaafa7957c4575d7107c443ee24166d048c31b1ff37bc21c804bc7e98209",
+      "files": 2
+    },
+    "audio-sealed-readers-2026-11-30": {
+      "manifest_sha256": "41b4eb51234a297077db42e751e05d7e6566e309ed3fca586126c1511454a7a8",
+      "files": 49
+    }
+  },
+  "reused_metadata_archive": {
+    "name": "audio-metadata-reader-2026-11-30",
+    "manifest_sha256": "7c683c7da6b32aec6b310ea842f577f5caa7812fe90f984bc6c1298dba78780a"
+  },
+  "limits": [
+    "No real memory-reader or production worker execution, module loading, TV connection or handoff.",
+    "Seals protect normal filesystem mutation of retained copies, not arbitrary kernel corruption.",
+    "Worker and BusyBox bootstrap remain independently reviewed premises.",
+    "Module references do not freeze driver state or stop DSP/DMA.",
+    "Complete protected-memory inventory, fresh recovery evidence and final board/package/staging binding remain open.",
+    "No owner-kernel speaker playback or independent startup proof."
+  ]
+}

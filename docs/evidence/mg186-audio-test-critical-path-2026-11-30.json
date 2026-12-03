@@ -1,0 +1,113 @@
+{
+  "format": "MG186-AUDIO-TEST-CRITICAL-PATH-1",
+  "status": "OFFLINE_CRITICAL_PATH_AUDIT_NO_AUDIO_LAUNCH",
+  "TV_access": false,
+  "sound": false,
+  "local_only": true,
+  "owner_preference": "Audible testing now permitted; prior nighttime quiet-only preference superseded. No ready test or live command follows from this preference alone.",
+  "production_symbol_scan": {
+    "scope": "Named occurrences in tools C/header files excluding test_*; not an exhaustive indirect-call proof",
+    "output": [
+      "tools/owner-audio/pcm_flow.c:72:struct owner_pcm_flow_result owner_pcm_flow_push(",
+      "tools/owner-audio/aproc_boot.h:81:int owner_aproc_boot_run(const struct owner_aproc_boot_ops *ops,",
+      "tools/owner-audio/pcm_flow.h:70:struct owner_pcm_flow_result owner_pcm_flow_push(",
+      "tools/owner-audio/aproc_boot.c:34:int owner_aproc_boot_run(const struct owner_aproc_boot_ops *ops,"
+    ],
+    "interpretation": "Only definitions and declarations were found for boot_run and pcm_flow_push."
+  },
+  "source_contracts": [
+    {
+      "path": "tools/owner-audio/aproc_boot.h",
+      "bytes": 4310,
+      "sha256": "957dc4c80b36e884c9cd1515a40f65412c43bd45d2ef68c77b71695da8ab16a4"
+    },
+    {
+      "path": "tools/owner-audio/aproc_boot.c",
+      "bytes": 2593,
+      "sha256": "c144cf94d9bbae4dc9d14f7dd4dc1c1e4be73667828e9e56e4cad89a5e1738e9"
+    },
+    {
+      "path": "tools/owner-audio/pcm_flow.h",
+      "bytes": 3166,
+      "sha256": "d4741c37baed2fa4b9e7b0d54a3cf9b7d1cb614cea61d6b981669d770993cfea"
+    },
+    {
+      "path": "tools/owner-audio/pcm_flow.c",
+      "bytes": 4662,
+      "sha256": "208743513feb37a19f974cf918df514f72336d905aa331cb0c735c70d4a38390"
+    },
+    {
+      "path": "tools/owner-audio/aproc_controls.h",
+      "bytes": 3012,
+      "sha256": "4747d4ae0974cd1dbefc7647001d46fe0d4b81473122c3b83a7124cfbd6ca32f"
+    }
+  ],
+  "cooperative_factory_route": {
+    "report": {
+      "path": "private/audio-cooperative-owner-route-2026-11-30/report.json",
+      "bytes": 3644,
+      "sha256": "841808890c51979d977624da8e8edd419b545f2a033621e3317b022519b2c2ea"
+    },
+    "final_manifest": {
+      "path": "private/audio-cooperative-owner-route-2026-11-30/final-manifest.json",
+      "bytes": 8086,
+      "sha256": "e1a08c45d0a56f740d7ecebbcff87fc293b16843cabd041144216db01f0a8087"
+    },
+    "selected_spans": 24,
+    "selected_bytes": 8284,
+    "executed_instructions": 0,
+    "conclusion": "No supported retained stream/bank/feeder lease found in inspected APIs."
+  },
+  "deferred_inventory": {
+    "report": {
+      "path": "private/audio-star-ring-inventory-review-2026-11-30/report.json",
+      "bytes": 13971,
+      "sha256": "95830dff4337a4da2d7e97b0069d02baa1ac96cef462b76cd1db6538ab0d5120"
+    },
+    "manifest": {
+      "path": "private/audio-star-ring-inventory-review-2026-11-30/manifest.json",
+      "bytes": 1314,
+      "sha256": "2ccb4ebc0fe6f939edc7725ddebfd5cd913d22d803a9df3e1dcf04a69b78451f"
+    },
+    "design_manifest": {
+      "path": "private/audio-star-ring-inventory-plan-2026-11-30/manifest.json",
+      "bytes": 1373,
+      "sha256": "945f0e4c4c1ee44465de187db415350a6a316d67e347132799ba879469bd55b8"
+    },
+    "production_implemented": false,
+    "TV_access": false
+  },
+  "stock_baseline_only": {
+    "callback_proof": {
+      "path": "private/audio-2026-11-28/callback-proof.json",
+      "bytes": 2575,
+      "sha256": "59f49ba9dda6cc5d14568e8d25d516ff032a5351c201b0ebaf5036fd84bee98f"
+    },
+    "AUD_Init_disassembly": {
+      "path": "private/audio-startup-2026-11-28/AUD_Init.txt",
+      "bytes": 7952,
+      "sha256": "d67f281d1779c902fc139d416d2db1317ed6bc65231a330fcaf5b56722d17823"
+    },
+    "ALSA_init_disassembly": {
+      "path": "private/audio-startup-2026-11-28/AUD_InitALSAPlayback_MixSnd.txt",
+      "bytes": 6066,
+      "sha256": "b1fca0fe20c3ee52af875a7f329f25d29ffb096007a675b39ad4cb860f51a6a1"
+    },
+    "playback_helper_exists": false,
+    "limits": [
+      "Original stock playback would not prove owner transport or owner-kernel audio",
+      "PCM open enables pads/unmutes before user samples; low amplitude does not bound startup transients",
+      "AUD_Init logs after500 iterations but continues polling state0xa; no hard completion timeout",
+      "PCM device number selects vendor stream; card/substream metadata is not unique mixer ownership"
+    ]
+  },
+  "next": "Investigate exact DSP mixer-reset/start effects, completion and first-bank ownership for warm owner-kernel attachment without whole-DSP-arena clear or PLL retuning.",
+  "not_established": [
+    "Launch-ready owner audio Image",
+    "Native owner startup/PCM backend integration",
+    "Warm DSP attachment",
+    "Cooperative owner transport under stock",
+    "Complete warm-handoff RAM protection",
+    "Any new physical audio result"
+  ]
+}

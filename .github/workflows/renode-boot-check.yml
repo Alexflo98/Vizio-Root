@@ -1,0 +1,48 @@
+name: renode-boot-check
+
+# Boots the CI-built owner zImage on the Mg186Star Renode board model and checks
+# it reaches the marker init's early-userspace print. Boot-only (no USB model).
+
+on:
+  push:
+    paths:
+      - 'tools/owner-handoff/renode/**'
+      - 'tools/owner-handoff/kernel-build/zImage-owner-usb-builtin'
+      - '.github/workflows/renode-boot-check.yml'
+  workflow_dispatch:
+
+jobs:
+  boot:
+    runs-on: ubuntu-latest
+    container:
+      image: antmicro/renode:1.16.1
+      options: --user 0:0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch cmdline maxcpus=1 (Renode models one core; skip SMP bringup)
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          apt-get update && apt-get install -y device-tree-compiler >/dev/null 2>&1 || true
+          Z=tools/owner-handoff/kernel-build/zImage-owner-usb-builtin
+          python3 - "$Z" <<'PY'
+          import sys
+          z=open(sys.argv[1],'rb').read()
+          p=z.rfind(b'\xd0\x0d\xfe\xed')           # appended DTB magic
+          open('kernel.part','wb').write(z[:p]); open('app.dtb','wb').write(z[p:])
+          print("split: kernel",p,"dtb",len(z)-p)
+          PY
+          fdtput -t s app.dtb /chosen bootargs "console=ttyMT0,115200n1 root=/dev/ram nosmp maxcpus=0"
+          cat kernel.part app.dtb > zImage-up
+          ls -l zImage-up
+      - name: Renode boot check
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          renode --version || true
+          renode --disable-xwt --console -e "\$bin=@zImage-up; include @tools/owner-handoff/renode/boot-check.resc" 2>&1 | tee renode.log || true
+          echo "================= verdict ================="
+          if grep -q "RENODE_BOOT_CHECK: PASS" renode.log; then
+            echo "PASS: owner kernel reached early userspace in Renode"
+          else
+            echo "FAIL / inconclusive — tail of console:"; tail -60 renode.log
+            exit 1
+          fi

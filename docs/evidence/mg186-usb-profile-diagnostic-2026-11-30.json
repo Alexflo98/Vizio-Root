@@ -1,0 +1,257 @@
+{
+  "schema": "mg186-usb-profile-diagnostic-checkpoint-v1",
+  "date": "2026-11-30",
+  "status": "LIVE_READ_ONLY_PROFILE_AND_STATIC_MAPPING_PASS; CLEANUP_CONFIRMED; SEPARATE_BINDER_RESULT_FOLLOWS",
+  "sources": [
+    {
+      "path": "tools/owner-handoff/usb_static_mapping_linux.c",
+      "bytes": 5857,
+      "sha256": "07f67823bc6e2cb9fb94e65d638e3f5d6177432aab3afa2f9e00ae30e0d42d47"
+    },
+    {
+      "path": "tools/owner-handoff/usb_static_mapping_linux.h",
+      "bytes": 2389,
+      "sha256": "180b781cac694858d07e1969b82b5ae42d7c637d29933fae4529898b98769df5"
+    },
+    {
+      "path": "tools/owner-handoff/owner_usb_profile_diag.c",
+      "bytes": 3653,
+      "sha256": "c6d34e22bf0beca4fc113f92c6e06783e1de0d7ffda23f0cdb99d8fff8e74dc7"
+    },
+    {
+      "path": "tools/owner-handoff/USB-PROFILE-DIAGNOSTIC.md",
+      "bytes": 8455,
+      "sha256": "03e9157f7dd1ada1e4782a6edade3d078cf098fd6e376add8db07ce300ce7304"
+    },
+    {
+      "path": "tools/owner-handoff/usb_module_profile_linux.c",
+      "bytes": 17876,
+      "sha256": "69f19eae9c579bb2f8239733891096b5bcfff1a74da650d8880fcc0a04b9ac81"
+    },
+    {
+      "path": "tools/owner-handoff/usb_module_profile_linux.h",
+      "bytes": 3786,
+      "sha256": "071b059c10f5d4ae97770dfd8930932654c7cf9e8360816016dfcd90a07ab3aa"
+    },
+    {
+      "path": "tools/owner-handoff/usb_module_profile_data.h",
+      "bytes": 2453,
+      "sha256": "b96995bd0ef302544005e05ef48aeb8190ca7c8674a7e56e63fd82453abe9b9b"
+    }
+  ],
+  "archives": [
+    {
+      "path": "private/audio-usb-profile-diagnostic-build-2026-11-30/manifest.json",
+      "bytes": 7908,
+      "sha256": "17796c0224a7949f43f705dd12a7851d193208c5f8b891f5ddcb63d04f53fe69",
+      "files": 52
+    },
+    {
+      "path": "private/audio-usb-static-mapping-arm-2026-11-30/manifest.json",
+      "bytes": 1835,
+      "sha256": "882c5871520276c369d0fdbc06efe8f76270a7bb02829e926b8e49325333cd28",
+      "files": 9
+    },
+    {
+      "path": "private/audio-usb-static-mapping-review-2026-11-30/manifest.json",
+      "bytes": 244,
+      "sha256": "ca684cc9142038ff20234a00a22b21fb3f5986fca51a61857282690ec5d8baec",
+      "files": 1
+    },
+    {
+      "path": "private/audio-usb-profile-diagnostic-review-2026-11-30/manifest.json",
+      "bytes": 244,
+      "sha256": "e5add0dea56f482943135d4a10a385ce3e670e3097ddf29f59d369551889ff31",
+      "files": 1
+    },
+    {
+      "path": "private/audio-usb-profile-diagnostic-package-2026-11-30/manifest.json",
+      "bytes": 2301,
+      "sha256": "e09921554746691e41d8752639c98c6ffd7f61c15e947ea5987e0dd5ccc79292",
+      "files": 15
+    }
+  ],
+  "package": {
+    "module": {
+      "path": "private/audio-usb-profile-diagnostic-package-2026-11-30/owner_usb_profile_check.ko",
+      "bytes": 119644,
+      "sha256": "03c4587211b831bc5de90dbd8674a3e415cb56388df43ba8daae75ee78f9f641"
+    },
+    "record": {
+      "path": "private/audio-usb-profile-diagnostic-package-2026-11-30/PACKAGE.json",
+      "bytes": 1947,
+      "sha256": "a473255f736f8b36b380ca0119df10e7ec76cadf845f901aa0879013ecbfc288"
+    },
+    "name": "owner_usb_profile_check",
+    "vermagic": "3.18.25 SMP preempt mod_unload ARMv7 ",
+    "undefined_imports_bound_to_archived_exports": 17
+  },
+  "build": {
+    "prepared_config_sha256": "898ebffead9af747e54d59ba5c12c9a4fde603c7835e4aa8aecfa1b8eb312863",
+    "exact_stock_config": false,
+    "active_config_delta": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "warnings_as_errors": true,
+    "stack_frame_warning_limit": 1024,
+    "fresh_isolated_overlay": true,
+    "prior_build_inputs_preserved": true
+  },
+  "validation": {
+    "linked_module_cases": 169,
+    "direct_mapping_cases": 138,
+    "joined_wrapper_cases": 31,
+    "stock_helper_bytes": 80,
+    "helper_sha256": "f6e1158c246ef9f7e9585f4bbfc30c6307c86ce223fd737828dc2d8902bb663e",
+    "helper_byte_mutations": 80,
+    "actual_stock_observer_instructions": 521,
+    "candidate_instructions": 0,
+    "max_instructions": 64408,
+    "adapter_and_observer_only_stack_bytes": 256,
+    "mapping_abi": {
+      "mapping_aperture_bytes": 36,
+      "mapping_expected_physical": 32,
+      "mapping_mac_variable": 4,
+      "mapping_mac_virtual": 8,
+      "mapping_mapped_bytes": 24,
+      "mapping_mapped_flags": 28,
+      "mapping_mapped_physical": 20,
+      "mapping_mapped_virtual": 16,
+      "mapping_module": 0,
+      "mapping_size": 40,
+      "mapping_static_metadata": 12,
+      "profile_size": 68,
+      "work_size": 1500
+    },
+    "exact_linked_module_sha256": "03c4587211b831bc5de90dbd8674a3e415cb56388df43ba8daae75ee78f9f641",
+    "proof": {
+      "path": "private/audio-usb-static-mapping-arm-2026-11-30/proof.json",
+      "bytes": 268355,
+      "sha256": "148670d384cb312ae9b8b520ab0530295388588cc415e941385f26152a93d1cc"
+    },
+    "independent_reviews": "No concrete defect found in bounded static-check and diagnostic/runbook source reviews.",
+    "prior_profile_suite": "Earlier2241-case profile matrix retained unchanged; new linked-module paths tested without replaying it."
+  },
+  "implemented": [
+    "Exact80-byte stock static-map observer gate, actual MAC-variable safe read/re-read and retained vm_struct range/flags/physical relation; output only on success.",
+    "Explicit single-attempt admission and fixed receipt. Target module reference released exactly once on every post-pin outcome, scratch cleared before receipt, no binding retained.",
+    "Valid module loading may publish FAIL; PASS requires fresh exact-run complete/errno0/released receipt. Invalid inputs are not echoed and load-time spoofed receipt is replaced.",
+    "Actual private module package with source/include/build/identity/model bindings and manual single-load/read/remove runbook. One separately authorized temporary live diagnostic passed and was removed; no persistent installation."
+  ],
+  "next_steps": [
+    "See subsequent separate live binder result for PM-held selected-slot preparation and cleanup.",
+    "Establish complete physical-controller/other-peripheral DMA coverage, then integrate retained lifetimes and terminal handoff recovery before audio testing."
+  ],
+  "claims": {
+    "TV_access": true,
+    "module_loaded_on_TV": true,
+    "current_selected_driver_profile_verified": true,
+    "current_static_mapping_metadata_verified": true,
+    "current_device_tree_reg1_description_matches_profile": true,
+    "live_binder_OF_conversion_verified": false,
+    "binder_tested_on_TV": false,
+    "device_binding_complete": false,
+    "DMA_idle": false,
+    "DMA_drained": false,
+    "hardware_ready": false,
+    "owner_audio_playback": false,
+    "owner_kernel_launched": false,
+    "persistent_deployment": false
+  },
+  "limits": [
+    "The169-case linked-module matrix is offline evidence; its safe-read/refcount/lookup/string services and target layouts are modeled. The subsequent live PASS is a separate observation on one TV.",
+    "The live receipt verifies selected retained compatibility bytes/metadata and the static-map profile, not whole-module authentication, discarded init behavior or physical page tables.",
+    "The normal initialized permanent-list contract is assumed; the stock observer has no arbitrary corruption-loop or bus-stall bound.",
+    "Offline stack observations exclude modeled kernel service frames; emulator instruction caps are not hardware deadlines.",
+    "The read-only device-tree follow-up matches the expected resource description; actual binder OF conversion, device/HCD references and locks and PM-held preparation were not executed on the TV.",
+    "Only platform slot1 was observed. Absent slots0/2 do not establish complete physical controller coverage or DMA inactivity.",
+    "No USB register operation, DMA drain, owner-kernel launch, physical mute/watchdog test or owner-kernel speaker playback occurred in this diagnostic.",
+    "The diagnostic releases its target reference before publishing; PASS is a historical snapshot and retains no binding.",
+    "Private binaries, raw logs, network/kernel addresses and per-run identifiers remain local; archive hashes identify retained evidence without publishing it."
+  ],
+  "live_observation": {
+    "date": "2026-11-30",
+    "tested_devices": 1,
+    "attempts": 1,
+    "scope": "Owner-authorized temporary read-only diagnostic; no wake, power, audio, USB register, reboot or persistent-storage action.",
+    "module_sha256": "03c4587211b831bc5de90dbd8674a3e415cb56388df43ba8daae75ee78f9f641",
+    "archived_record_manifest_sha256": "7dd7234166b6b7810752dcdb7a94e6d393997a76b9c9a731e054fa3543cdc2ee",
+    "receipt": {
+      "format": "MG186-USB-PROFILE-DIAG-1",
+      "profile": "mg186-usb-profile-diag-v1",
+      "requested_run_matched": true,
+      "status": "PASS",
+      "stage": "complete",
+      "errno": 0,
+      "reference": "released",
+      "snapshot": true,
+      "binding_retained": false,
+      "mmio": "none"
+    },
+    "cleanup": {
+      "diagnostic_unloaded": true,
+      "temporary_upload_removed": true,
+      "same_boot": true,
+      "online_cpus_before_after": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stock_usb_state_before_after": "live",
+      "stock_usb_reference_count_before_after": 0,
+      "all_recorded_commands_succeeded": true,
+      "captured_kernel_log_tail_unchanged": true,
+      "captured_tail_lines": 80,
+      "new_lines_in_captured_tail_comparison": 0
+    },
+    "read_only_followup": {
+      "observed_platform_slots": [
+        1
+      ],
+      "missing_platform_slots": [
+        0,
+        2
+      ],
+      "observed_slot1_driver": "MtkUsbHcd",
+      "observed_slot1_module": "mtk_hcd",
+      "next_expected_mask": 2,
+      "mask_scope": "Selects only the currently observed slot1; refresh admission before a future run. Missing platform slots are not proof of idle or absent physical hardware.",
+      "device_tree_reg_index": 1,
+      "device_tree_resource_matches_expected_MAC_aperture": true,
+      "resource_bytes": 16384,
+      "resource_translation_scope": "Current device-tree property observation with empty parent ranges and one address/size cell; no live binder OF API invocation.",
+      "binder_executed_on_TV": false,
+      "omitted_hardware_idle_proved": false
+    },
+    "publication": "Sanitized facts only. Per-run and boot identifiers, serial/network/kernel addresses, raw device logs and private binaries are omitted."
+  },
+  "subsequent_checkpoint": {
+    "path": "docs/evidence/mg186-usb-linux-binding-2026-11-30.json",
+    "result": "Separate PM-held selected-slot1 binder diagnostic passed and released all owned resources. This profile-only diagnostic did not acquire device/HCD bindings.",
+    "scope": "Claims below describe this profile-only observation; they are not the latest whole-project status."
+  }
+}

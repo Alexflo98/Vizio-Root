@@ -1,0 +1,225 @@
+{
+  "schema": "mg186-usb-module-profile-checkpoint-v1",
+  "date": "2026-11-30",
+  "status": "LINUX_PIN_AND_RETAINED_PROFILE_ADAPTER_PASSES_ACTUAL_ARM_MODELS",
+  "scope": "Offline local implementation and compiled-object models. Actual Linux adapter entry points exist; kernel service bodies, live device/driver identity, resource mapping and launch are not executed or verified.",
+  "sources": [
+    {
+      "path": "tools/owner-handoff/generate_usb_module_profile.py",
+      "bytes": 15768,
+      "sha256": "63cccbffaed7f66e6eb4e22f1d14fff972bd0b5eb216e2c01bd833170f79b681"
+    },
+    {
+      "path": "tools/owner-handoff/usb_module_profile_data.h",
+      "bytes": 2453,
+      "sha256": "b96995bd0ef302544005e05ef48aeb8190ca7c8674a7e56e63fd82453abe9b9b"
+    },
+    {
+      "path": "tools/owner-handoff/usb_module_profile_linux.h",
+      "bytes": 3786,
+      "sha256": "071b059c10f5d4ae97770dfd8930932654c7cf9e8360816016dfcd90a07ab3aa"
+    },
+    {
+      "path": "tools/owner-handoff/usb_module_profile_linux.c",
+      "bytes": 17876,
+      "sha256": "69f19eae9c579bb2f8239733891096b5bcfff1a74da650d8880fcc0a04b9ac81"
+    },
+    {
+      "path": "tools/owner-handoff/usb_binding_prepare.h",
+      "bytes": 7231,
+      "sha256": "136026963935521259bc20278645ed6bff386b6b8e12ffefaf462f2bae720a5b"
+    }
+  ],
+  "archives": [
+    {
+      "path": "private/audio-usb-module-profile-generated-2026-11-30/manifest.json",
+      "bytes": 1422,
+      "sha256": "288d6d9e9c8248dc7fc78c7468feb77b10cdf2e7f871e531fc7fad6f3a003ec8",
+      "files": 9
+    },
+    {
+      "path": "private/audio-usb-module-profile-kernel-2026-11-30/manifest.json",
+      "bytes": 4379,
+      "sha256": "a6e7d2e1eb1861c901d018aeb46379932e3091d1d22e9ab48171aeb6a47e8174",
+      "files": 29
+    },
+    {
+      "path": "private/audio-usb-module-profile-arm-2026-11-30/manifest.json",
+      "bytes": 2015,
+      "sha256": "cfc73f2bc2919d21efaa3d9d6656935822dfeeef2041c9dd8f926f2dbb7acf36",
+      "files": 10
+    },
+    {
+      "path": "private/audio-usb-module-profile-review-2026-11-30/manifest.json",
+      "bytes": 244,
+      "sha256": "4be14755a8d425f72dcea95f9f321aba187bc6f498f7ad8ad28edc6889b3e106",
+      "files": 1
+    },
+    {
+      "path": "private/audio-usb-mapping-binding-plan-2026-11-30/manifest.json",
+      "bytes": 521,
+      "sha256": "ef37184c2d0b273b7c3452f085b094523d9c8fa06220ddad309a7c8404787681",
+      "files": 3
+    }
+  ],
+  "profile": {
+    "module": "mtk_hcd",
+    "candidate_sha256": "269ce90cdcaa276d7faa9837cdacc44550e73c5af4ca8ab2887916220138df0d",
+    "build_id": "1b78bcfcf569dc0649cea11b05c6408f5603145c",
+    "sections": 9,
+    "symbols": 38,
+    "named_symbol_lookups": 34,
+    "selected_rows": 4,
+    "selected_bytes": 1852,
+    "relocations": 46,
+    "platform_fields": 6,
+    "note_bytes": 36,
+    "driver_name_bytes": 10,
+    "generated_include": {
+      "path": "private/audio-usb-module-profile-generated-2026-11-30/usb_module_profile_data.inc",
+      "bytes": 16841,
+      "sha256": "f0ebbaf2262890a1cb5bb457ac077455bd872e94cc60046f7662677c3e424099"
+    }
+  },
+  "validation": {
+    "generator_cases": 14,
+    "generator_checks": 65,
+    "ARM_cases": 2241,
+    "additional_positive_baseline": 1,
+    "case_groups": {
+      "bad_import": 16,
+      "bad_symbol": 68,
+      "driver_field": 6,
+      "driver_name": 10,
+      "module_field": 23,
+      "note_byte": 36,
+      "note_count": 3,
+      "note_field": 5,
+      "null": 4,
+      "other": 7,
+      "overlap": 6,
+      "read_fault": 106,
+      "relocation": 46,
+      "section_address": 39,
+      "section_count": 5,
+      "section_name": 6,
+      "section_pointer": 3,
+      "selected_byte": 1852
+    },
+    "synthetic_module_bases": [
+      "0xbf000000",
+      "0xbf100000"
+    ],
+    "full_selected_byte_mutations": 1852,
+    "kernel_objects": {
+      "usb_module_profile_linux.o": {
+        "path": "private/audio-usb-module-profile-kernel-2026-11-30/arm/usb_module_profile_linux.o",
+        "bytes": 46500,
+        "sha256": "7629e85adc8aa255c3de47edaa2ee6f1fc9aec76d5ec2d960d1a46dd18cafdc9"
+      },
+      "abi_layout.o": {
+        "path": "private/audio-usb-module-profile-kernel-2026-11-30/arm/abi_layout.o",
+        "bytes": 3932,
+        "sha256": "ed04483e09d0b5dd0cedf4e1d30870f82bf570e2ddb7b22ab9062ed5e421c823"
+      }
+    },
+    "object_imports": {
+      "usb_module_profile_linux": [
+        "__aeabi_unwind_cpp_pr0",
+        "__aeabi_unwind_cpp_pr1",
+        "find_module",
+        "kallsyms_lookup_name",
+        "memcpy",
+        "module_mutex",
+        "mutex_trylock",
+        "mutex_unlock",
+        "probe_kernel_read",
+        "try_module_get"
+      ],
+      "abi_layout": []
+    },
+    "prepared_config_sha256": "898ebffead9af747e54d59ba5c12c9a4fde603c7835e4aa8aecfa1b8eb312863",
+    "exact_stock_config": false,
+    "active_config_delta": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "compiled_output_bytes": 68,
+    "compiled_caller_workspace_bytes": 1500,
+    "max_modeled_adapter_instructions": 62941,
+    "per_case_instruction_limit": 400000,
+    "observed_adapter_only_stack_bytes": 208,
+    "stack_limit_excludes_real_kernel_services": true,
+    "candidate_or_stock_service_body_instructions": 0,
+    "independent_source_review": "No concrete defect found in frozen scope."
+  },
+  "implemented": [
+    "Actual pin function checks imported stock addresses, takes module_mutex by trylock, finds exact module, requires LIVE with all init disposal fields clear, gets one module reference and unlocks. Failure returns no reference.",
+    "Actual verify function uses a genuinely caller-held reference, typed compiled metadata layouts and bounded probe_kernel_read; no candidate function or note callback executes.",
+    "Bounded unique section names/counts, retained core/text extent/alignment/non-overlap checks, module-self binding and exact note metadata/bytes.",
+    "Qualified internal symbols and archived stock targets, all selected relocated bytes, six platform fields and driver name compared exactly. No relocation masks or permissive fallback.",
+    "Only full success publishes output; caller workspace is scratch and no live exclusion beyond the required retained reference is claimed."
+  ],
+  "mapping_correction": {
+    "archived_static_VA": "0xf0000000",
+    "archived_static_PA": "0xf0000000",
+    "archived_static_bytes": "0x200000",
+    "candidate_MAC": "0xf0050000/0x4000",
+    "finding": "Stock ioremap can reuse a permanent static mapping; unmap leaves static matches intact. Do not assume a new dynamic alias or distinct pointer.",
+    "runtime_verified": false,
+    "coordinator_change": {
+      "schema": "mg186-usb-mapping-contract-correction-v1",
+      "source": "tools/owner-handoff/usb_binding_prepare.h",
+      "previous_sha256": "48c87bdc412e10b63a882ab54c28fce5bad79f2a6b4a440603cab899cea8e2db",
+      "current_sha256": "136026963935521259bc20278645ed6bff386b6b8e12ffefaf462f2bae720a5b",
+      "unchanged_noncomment_sha256": "8ee6470546314420a9a86ed5143a04d43ccd3fb32d7a90c6947408a255c04a5d",
+      "executable_or_declaration_change": false,
+      "reason": "Archived stock static IO mapping covers the candidate MAC aperture. ioremap may reuse permanent static metadata rather than allocate a new dynamic mapping. Release must match provenance; runtime mapping verification remains pending."
+    },
+    "next_route": "Implement exact retained static-map metadata verification; refuse unknown/nonstatic lifetime in the first profile. Avoid an unpinned find_vm_area pointer and do not introduce a PTE walker."
+  },
+  "next_steps": [
+    "Implement the reviewed permanent-static mapping checker and package a read-only profile/mapping diagnostic for the next separately opened TV window.",
+    "Bind actual platform device locks, HCD references/backlinks and OF resources to the retained module/profile inside the existing PM-held preparation.",
+    "Establish whole-controller operation plans, QMU reserved-channel handling and other peripheral DMA retention/drain before launch integration.",
+    "Perform supervised physical compatibility/mute/watchdog/audio checks only after corresponding preparation and an owner device window."
+  ],
+  "claims": {
+    "current_driver_identity": false,
+    "current_mapping_verified": false,
+    "device_binding_complete": false,
+    "DMA_drained": false,
+    "owner_audio_playback": false,
+    "hardware_ready": false,
+    "deployed": false,
+    "TV_access": false
+  },
+  "limits": [
+    "Selected GNU note and retained bytes are compatibility evidence under stock kernel/loader assumptions, not whole-module authentication or live verification of discarded init behavior.",
+    "Emulation models symbol lookup, mutex/refcounts, probe_kernel_read and memory-copy services. No physical bus, IRQ, real service stack, driver execution or real-time guarantee is exercised.",
+    "The first harness draft needed ABI-symbol filtering and a mutation-key naming correction. Development logs/proof are preserved; final proof uses the corrected harness and unchanged production source.",
+    "Public generator and Linux sources are provided; proprietary candidate, private generated bytes, prepared kernel tree/toolchain and retained private proofs are not shipped in a clone."
+  ]
+}

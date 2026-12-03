@@ -1,0 +1,138 @@
+{
+  "ARM_tests": {
+    "active_config_delta": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "busy_factory_prefixes_matched": 5,
+    "cases": 958,
+    "checks": 868159,
+    "compiler_helper_resolution": "userspace libc memset and libgcc unwind metadata",
+    "compiler_helpers": [
+      "__aeabi_unwind_cpp_pr0",
+      "memset"
+    ],
+    "completed_factory_traces_matched": 30,
+    "factory_emulator": "Unicorn 2.1.4",
+    "first_result_retained": true,
+    "first_zero_import_gate_failed_after_successful_build": true,
+    "kernel_compiler": "GCC4.8.5",
+    "kernel_object_sha256": "9193182b88d5dd442c7f6fad45e4ad9290c1c0a1189e143b71f2537021850497",
+    "owner_emulator": "QEMU Linux-user ARM",
+    "prepared_config_sha256": "898ebffead9af747e54d59ba5c12c9a4fde603c7835e4aa8aecfa1b8eb312863",
+    "stock_options_identical": false
+  },
+  "TV_access": false,
+  "archives": [
+    {
+      "files": 19,
+      "manifest_sha256": "f1f8ec1b606ba84a29f7675cbf0d1e2f11e4dbbdf0212155ef23b17c771f7512",
+      "name": "audio-fbm-inventory-review-2026-11-30"
+    },
+    {
+      "files": 32,
+      "manifest_sha256": "776052cc708e98d30a723b5428480b651799def1d2c02e3d4dbd2dbafd4f0f31",
+      "name": "audio-handoff-dma-audit-2026-11-30"
+    },
+    {
+      "files": 34,
+      "manifest_sha256": "d4b8792b40d674a9a34d744283439968d3465c5d4184f3e9a9d3ac16c6883a1c",
+      "name": "audio-usb-qmu-stop-2026-11-30"
+    }
+  ],
+  "candidate_module": {
+    "QMU_stop_bytes": 76,
+    "QMU_stop_sha256": "30c019f2020311428eb40eb214d2687b159813fd45b4834318d6a98497f4377c",
+    "bytes": 78965,
+    "currently_running_identity_proven": false,
+    "generic_stop_callback": "logging only; dispatch and relocation checked",
+    "sha256": "269ce90cdcaa276d7faa9837cdacc44550e73c5af4ca8ab2887916220138df0d",
+    "static_instruction_sites": 18
+  },
+  "checkpoint_date": "2026-11-30",
+  "continuation": "Active autonomous goal; ordinary USB DMA/controller ownership and other peripheral drain or retention contracts next",
+  "core": {
+    "all_outcomes_retain_resources": true,
+    "maximum_reads": 128,
+    "maximum_requested_budget_ns": 5000000,
+    "maximum_write_attempts": 127,
+    "no_success_implies_dma_drain": true,
+    "queues": [
+      "RX1",
+      "RX2",
+      "RX3",
+      "RX4",
+      "TX1"
+    ],
+    "request_consumed_before_callbacks": true
+  },
+  "deployed": false,
+  "dma_drain_proven": false,
+  "fbm_review": {
+    "factory_functions": 11,
+    "getter_may_initialize": true,
+    "inventory_complete": false,
+    "row_bytes": 40,
+    "rows": 116,
+    "source_dependencies": 15,
+    "translation_registry_mutable": true
+  },
+  "handoff": false,
+  "host_tests": {
+    "callbacks": "scripted register, clock and failure models",
+    "cases_per_mode": 958,
+    "checks_per_mode": 868159,
+    "modes": [
+      "Clang21 ASan/UBSan O1",
+      "Clang21 O2 DNDEBUG"
+    ]
+  },
+  "launch_ready": false,
+  "limits": [
+    "Packaged candidate is not a verified currently running USB module.",
+    "Static FBM recipes and old pool spans do not enumerate ordinary-RAM DMA allocations.",
+    "Controller base, active inventory, submission/IRQ ownership and physical timing remain unproved.",
+    "Queue ACTIVE clear is not ordinary DMA idle, bus drain or permission to reclaim descriptors/buffers.",
+    "The exact new kernel object is tested separately with explicit callback/libc/libgcc models; it is not linked into the owner Image or loader.",
+    "No TV connection, sound, setting change, device load, handoff or flash write occurred."
+  ],
+  "live_MMIO_backend": false,
+  "memory_inventory_complete": false,
+  "overall_completion_percent": null,
+  "owner_Image_or_loader_changed": false,
+  "review": {
+    "concrete_defect_found": false,
+    "kind": "independent final core/header source review; test source identity only"
+  },
+  "schema_version": 1,
+  "scope": "Offline handoff DMA requirements and bounded USB QMU stop",
+  "sound": false,
+  "sources_sha256": {
+    "tools/owner-handoff/test_usb_qmu_stop.c": "2e5c1e5c16ed985fff1e2450383075d9412fc24b01a2564740af2d578a81554a",
+    "tools/owner-handoff/usb_qmu_stop.c": "4c9fedb7efbd98a7bcb8b0add2dc04e567be45f84dbf5009d8665b87c91e675e",
+    "tools/owner-handoff/usb_qmu_stop.h": "87d8357c549c01e906b208bcfd7e494f9718184473c50a8c09f6ab365d16c514"
+  },
+  "standalone_kernel_object_built": true
+}

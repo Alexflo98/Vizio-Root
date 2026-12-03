@@ -1,0 +1,104 @@
+{
+  "format": "MG186-STAR-WORKER-GATE-1",
+  "status": "PURE_CORE_IMPLEMENTED_AND_TESTED",
+  "TV_access_for_this_component": false,
+  "local_only": true,
+  "sources": [
+    {
+      "path": "tools/owner-handoff/star_worker_gate.c",
+      "bytes": 6542,
+      "sha256": "8fbb6f8cfe7df7a98d301f7bfc43ce6fcc112920d7d611a4cb8e065bd7257d48"
+    },
+    {
+      "path": "tools/owner-handoff/star_worker_gate.h",
+      "bytes": 6331,
+      "sha256": "f16096e99a4e8f2dae8cd897545b8abe30a6b662d7deaf54d89a3fc2f97ec38f"
+    },
+    {
+      "path": "tools/owner-handoff/test_star_worker_gate.c",
+      "bytes": 12577,
+      "sha256": "7bdb855bdf116aea4afee75d76b04c3ee26fb01e36cb8eb37f2d92230a87ff6c"
+    }
+  ],
+  "host_tests": {
+    "cases_per_mode": 68,
+    "checks_per_mode": 2482,
+    "modes": [
+      "ASan+UBSan",
+      "optimized"
+    ],
+    "evidence": {
+      "path": "private/audio-star-worker-gate-owner-2026-11-30/host-tests.json",
+      "bytes": 3604,
+      "sha256": "a5aadd4c1ba096145092ffe211377718687ad1506653fb6e4351f934f7539980"
+    },
+    "manifest": {
+      "path": "private/audio-star-worker-gate-owner-2026-11-30/manifest.json",
+      "bytes": 992,
+      "sha256": "73842cb388bb637cdc8a8ac7b80f0aea3d9d1dc2d96f7e6a642e6ebb95a8429e"
+    }
+  },
+  "actual_kernel_object": {
+    "sha256": "40dd7e2a89ef26291393b2209ba5ca0b65f57e2ea05f417cfdccf1c30ad4e36c",
+    "compiler": "GCC 4.8.5",
+    "exact_stock_config": false,
+    "configuration_differences": 6,
+    "cases": 68,
+    "checks": 2482,
+    "runtime": "QEMU Linux-user with synthetic callbacks",
+    "report": {
+      "path": "private/audio-star-worker-gate-build-2026-11-30/arm/build-and-tests.json",
+      "bytes": 6153,
+      "sha256": "907bbeef900ac0ed674d118c9f4861c6921864a1891419856ca08458e7eb44f5"
+    },
+    "manifest": {
+      "path": "private/audio-star-worker-gate-build-2026-11-30/manifest.json",
+      "bytes": 4166,
+      "sha256": "c37dc04cc363b9a8c01c12215829f7bc2f21aceea22d4f924ff2478813b12cd0"
+    }
+  },
+  "independent_review": {
+    "path": "private/audio-star-worker-gate-review-2026-11-30/review.json",
+    "bytes": 4141,
+    "sha256": "d3a63506ede1e9544828c3a38824b91b870ed2f7863e0b5ee470cd382f718fb5"
+  },
+  "task_geometry": {
+    "manifest": {
+      "path": "private/audio-task-geometry-2026-11-30/manifest.json",
+      "bytes": 4183,
+      "sha256": "4e900dcd9d8294f12a270cb2e8d2e0e0f471447d601e4a7e9f6450b2ea1d99c7"
+    },
+    "review": {
+      "path": "private/audio-task-geometry-2026-11-30/review.json",
+      "bytes": 5719,
+      "sha256": "5320de9c8a481bbfe03889e4b07075c3932557ab26f91f067e7d054d07a6c0f7"
+    },
+    "selected_word_checks": 26,
+    "instruction_execution": false,
+    "tasks_offset": "0x298",
+    "stack_offset": "0x04",
+    "stack_bytes": 8192,
+    "kthread_data_relative_to_vfork_done": -20
+  },
+  "binding_order_review": {
+    "path": "private/audio-ethernet-binding-order-review-2026-11-30/review.json",
+    "bytes": 8126,
+    "sha256": "18e86e9f635cc12975d6eeb38312ef297c12d937c665441aac92b39e638566cc"
+  },
+  "policy_caps": {
+    "scan_steps_including_sentinel": 4096,
+    "retained_matches": 16,
+    "total_exit_polls": 4096,
+    "hardware_derived": false
+  },
+  "scope": {
+    "success": "All covered worker bodies have exited under externally held creation fences; empty set permitted only after complete traversal.",
+    "actual_Linux_adapter": false,
+    "real_RCU_or_task_operations": false,
+    "hardware_access": false,
+    "DMA_drain": false,
+    "loader_or_Image_integration": false,
+    "launch_ready": false
+  },
+  "next": "Bind actual PM/device/netdev lifetimes and exported services; implement and validate task traversal/ref/trylock/stack reads before using this core in a real adapter."
+}

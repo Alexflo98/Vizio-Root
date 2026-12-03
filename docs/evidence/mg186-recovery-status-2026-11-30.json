@@ -1,0 +1,74 @@
+{
+  "SSH_executed": false,
+  "TV_access": false,
+  "archive": {
+    "files": 13,
+    "manifest_sha256": "f3cb2b46fb5754f79cb5cd1053b2473d5ad7f84a3b66afb9d45c81fcbbcca9f5",
+    "name": "audio-recovery-status-2026-11-30"
+  },
+  "checkpoint_date": "2026-11-30",
+  "complete_recovery_record": false,
+  "continuation": "Active local offline goal; joined RAM/USB recovery and actual launch binding remain separate",
+  "deadline_seconds": 60,
+  "deployed": false,
+  "fixtures": "Scripted transport and monotonic clock; actual existing recovery_observations parser; CLI constructor mocked",
+  "initial_test_correction": "First runs rejected the symlink as intended but the test expected ValueError rather than OSError. Corrected that expectation; final20 groups pass in both modes.",
+  "kernel_identity_cryptographically_verified": false,
+  "launch_ready": false,
+  "limits": {
+    "command_stdout_bytes": [
+      37,
+      128,
+      32,
+      131072,
+      37
+    ],
+    "overall_monotonic_seconds": 60,
+    "per_command_seconds_at_most": 10,
+    "retries": 0
+  },
+  "maximum_bytes": [
+    37,
+    128,
+    32,
+    131072,
+    37
+  ],
+  "maximum_command_seconds": 10,
+  "modes": [
+    "Python3.9.6 normal",
+    "Python3.9.6 optimized"
+  ],
+  "overall_completion_percent": null,
+  "physical_retention_verified": false,
+  "publication": "New directory only. Bounded returned bytes are saved before deadline/provenance or semantic rejection. Files and pending manifest are descriptor-reread. observation.json hardlink is final commit; identical .observation.pending intentionally remains. Failure recording is best effort and never replaces the original error.",
+  "read_commands": 5,
+  "read_order": [
+    "boot_id_first",
+    "kernel_release",
+    "cpu_online",
+    "modules",
+    "boot_id_last"
+  ],
+  "retries": 0,
+  "review": {
+    "concrete_defect_found": false,
+    "kind": "independent read-only final collector source review"
+  },
+  "schema_version": 1,
+  "scope": "Bounded recovered stock-status acquisition only",
+  "sources_sha256": {
+    "tools/owner-audio/reserve_dtb.py": "2e212454ee22f9cadeb66d12ee14ae9a3709bee2fb309cb882ebf9aa169af872",
+    "tools/owner-modules/pack_mute_diag.py": "63f0a909dc028cd321be1ac3aa99f429eb96769031a252cb393eb940b472f30c",
+    "tools/owner-modules/ram_log_receipt.py": "514c8589fc3e9278e9d1f1cea7e8471d57558756bfab5ca2d5f97e53392a464b",
+    "tools/owner-trial/assemble_mute.py": "1db22bb67c4a4a5114aa10e418fa22ec98febc2ae10de10f5229bd401ae09b11",
+    "tools/owner-trial/collect_ram_log.py": "8f9121d621521f401489f60023051f5ea8a026be699fecff2f4b85b9f442de00",
+    "tools/owner-trial/collect_recovery_status.py": "907b5e5acbd1351b72af10824df2357e618f16b22b41a9341dfd5377fc43de9b",
+    "tools/owner-trial/mute_result_log.py": "dcd92b1f539a31875c3c1b8f0425ced05f1c96a5ad385faebe355c24394dd59b",
+    "tools/owner-trial/test_collect_recovery_status.py": "cf66a5382e3abc3cd49d2d34617468344bd51c979ee36e2fbe06cc8668ccc7ff",
+    "tools/owner-trial/verify_mute_result.py": "64f38790cb471b2f63454b50179a2df36c945ed1f04a09753096e69062abcfd0"
+  },
+  "test_groups_per_mode": 20,
+  "timing_scope": "elapsed_seconds is observed through artifact verification before manifest serialization. Deadline/provenance are checked again before publication. No launch timestamp, recovery timestamp, launch_count or reusable freshness interval is asserted.",
+  "watchdog_causality_verified": false
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-29",
+  "scope": "Offline mute-package assembly, actual-allocation staging guard and ATAG-off synthetic diagnostic build",
+  "overall_completion_estimate_percent": 36,
+  "estimate_basis": "Rough whole-firmware estimate; concrete diagnostic workflow faults fixed, no new physical audio capability",
+  "TV_access": false,
+  "loaded_on_TV": false,
+  "new_handoff": false,
+  "sound": false,
+  "launch_ready": false,
+  "physical_retention_verified": false,
+  "protected_inventory_complete": false,
+  "layout_and_exclusive_lifetime_verified": false,
+  "rehearsal": {
+    "kind": "Synthetic identities, logger address, raw captures and DT; actual compiled kernel and decompressor",
+    "never_deploy": true,
+    "complete_assembly": true,
+    "live_collector_implemented": false,
+    "launcher_implemented": false,
+    "package_sha256": "bbb551e2357fdc1a54027570267f5ea4e65665e16b1fc09a883842740c9c20f1",
+    "package_bytes": 3414334,
+    "final_DTB_sha256": "2578ac202a1c5ac978eff0a9599014e42977b5ad8343830d561ec8453e81a99e",
+    "required_stage_footprint": 3484000,
+    "generic_stock_DT_refused_for_conflicting_USB_power_arguments": true,
+    "correct_independently_bound_board_template_still_required": true
+  },
+  "build": {
+    "Image_sha256": "75764ed849ec6a522275d0bc0502946f68feb3dafec9feb434a715efdbffa009",
+    "Image_bytes": 6116480,
+    "zImage_sha256": "aece033986dbea3985fbc1d4c231ef063e6ead7857eec35be5c41c9a00284575",
+    "mute_module_sha256": "67c73c6ded296a0da6fe51c42fd69f223485091e0481673a42fd4cd51ff2f0f1",
+    "guarded_loader_sha256": "5b1a87ddd417a3285e5cf41f4039117eec6ec5b246cb048887b8b7a247ac0b8d",
+    "legacy_loader_source_sha256": "069d402add433b0a64d770ca8392aa5405697435df9b1e79d00b7103ab1c54c5",
+    "diagnostic_components": 22,
+    "broader_development_kernel_components": 23,
+    "four_audio_platform_objects_unchanged": true,
+    "ATAG_DTB_COMPAT": false,
+    "prior_VM_inputs_preserved": true,
+    "stock_loader_config_identical": false,
+    "stock_loader_active_config_differences": 6,
+    "actual_stock_exports_matched": 35
+  },
+  "assembly": {
+    "independent_external_build_and_capture_pins_required": true,
+    "pins_do_not_self_authenticate_behavior": true,
+    "raw_capture_derivation": true,
+    "OSD_metadata_bytes": 640,
+    "OSD_table_bytes": 5760,
+    "plane_controls_checked": 5,
+    "full_cached_and_uncached_log_bytes": 65536,
+    "exact_embedded_gzip_and_cpio_checked": true,
+    "compressed_LZO_replay_tuple_required": true,
+    "assembler_runs_compressed_decoder": false,
+    "final_serialized_DT_reparsed": true,
+    "supplemental_spans_reserved": true,
+    "live_memory_inventory_complete": false,
+    "max_canonical_protected_spans": 16,
+    "strict_USB_arguments": true,
+    "expired_capture_only_explicit_rehearsal": true,
+    "all_readiness_claims_false": true
+  },
+  "loader": {
+    "profile": "mg186-mute-lowlog-v1",
+    "stage_bytes": 4194304,
+    "physical_window": [
+      "0x10000000",
+      "0x1f000000"
+    ],
+    "allocation_attempts": 1,
+    "allocation_policy": "Inherited GFP_KERNEL order10; no nonblocking or hard latency claim",
+    "current_allocation_checked_before_first_copy": true,
+    "pages_checked": 1024,
+    "dry_run_allocation_not_armed_allocation": true,
+    "supplied_exclusions_not_complete_ownership_proof": true
+  },
+  "validation": {
+    "assembler_groups_per_mode": 30,
+    "assembler_modes": [
+      "normal",
+      "optimized Python"
+    ],
+    "schema_positive_records_structurally_checked": 3,
+    "schema_meta_schema_conformance_claimed": false,
+    "loader_generator_tests_per_mode": 5,
+    "loader_C_modes": [
+      "ASan/UBSan",
+      "optimized O2"
+    ],
+    "actual_ARM_loader_guard_cases": 19,
+    "loader_success_stops_before_first_copy": true,
+    "loader_kernel_relocator_executed": false,
+    "actual_ARM_old_ATAG_cases": 3,
+    "actual_ARM_new_head_cases": 2,
+    "exact_typed_binding_sites": 15,
+    "additional_C_immediate_sites_recorded": 20,
+    "actual_ARM_complete_LZO_cases": 1,
+    "actual_ARM_new_Image_mute_cases": 156,
+    "mute_kernel_relocator_executed": true,
+    "hardware_registers_services_and_memory_behavior_modeled": true,
+    "physical_or_acoustic_mute_verified": false,
+    "test_execution_claim": "Completed exact component records and inputs verified; old suites not rerun"
+  },
+  "source_sha256": {
+    "tools/owner-trial/assemble_mute.py": "1db22bb67c4a4a5114aa10e418fa22ec98febc2ae10de10f5229bd401ae09b11",
+    "tools/owner-trial/test_assemble_mute.py": "c334783a14e9dfdebc98881a9c6347da903178c10741d8342cc282d925c19c89",
+    "tools/owner-trial/generate_lowlog_loader.py": "fca1e7a49a3def4620038534e06509aefc2707655f43b670f35755a973adfcc2",
+    "tools/owner-trial/test_generate_lowlog_loader.py": "e3bd1008398f93dd4a94f47def9cea4764451b40fe5cbce98e9a65e2e4efac1c",
+    "tools/owner-trial/lowlog_layout.h": "bf13939ec0dc635ade4d52ba63f650b52a40ecc34d4eb39c46fd7ea7657ccccf",
+    "tools/owner-trial/test_lowlog_layout.c": "337e2167275af1db879c31d05946e2232c1cf77a98e93bb7f1195f3db3f66932",
+    "tools/owner-trial/README.md": "b1382ed235639c1389039a88fd8126a9af068248eb87ec937d48ba7e19864db0",
+    "tools/owner-trial/mute-package.schema.json": "937f62ea2a434a17fcdc00ecec41a22ab020c63b27ea6bc0cf9b89a3540054a8"
+  },
+  "private_manifest_sha256": {
+    "loader_build": "29cb3adf61e92927b6ef89436b22adf0a2c0f7746fa0665eb0d06761e5ad6fc9",
+    "loader_review": "68f7f08c937e8e8df853d0af954ee9b5b5cdfcdae5ad5a54f8cf60d42df700cf",
+    "diagnostic_build": "3bd12a61f187ced5ffa1014c87785b1dbbe71e1b57897a608b694afd40074ca8",
+    "mute_replay": "89445b083784145ad344075d9ff9baf1fcf1f37ba341473e56d05874ca610245",
+    "workflow_review": "7cb4a6d8cce9e558bb48194797220eb2d49187f69dbf593c93a7d9de357d378a",
+    "tests": "0ecdca52f7b27dc3fa12a7cb97dc4c4427c351050c6be8b5ee5e9652efc5cc7c",
+    "assembler": "ac9afb4d6b6423463bc2a4bcb77188a3a0e7ed3c8feef186ae2bdb55e8017b78"
+  },
+  "next_steps": [
+    "Continue offline; preserve TV standby until a new owner window",
+    "Complete fresh collection and continuing ownership/recovery integration from archived evidence",
+    "Establish the initial audio-processor transition independently of the newly installed terminal command",
+    "In a new authorized window prove retained logging and bounded mute, then controlled quiet PCM"
+  ],
+  "previous_checkpoint": "mg186-ram-log-allocation-2026-11-29.json"
+}

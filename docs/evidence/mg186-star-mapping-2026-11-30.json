@@ -1,0 +1,193 @@
+{
+  "format": "MG186-STAR-MAPPING-1",
+  "status": "IMPLEMENTED_COMPILED_AND_MODELED_OFFLINE",
+  "TV_access": false,
+  "local_only": true,
+  "sources": [
+    {
+      "path": "tools/owner-handoff/star_mapping_linux.c",
+      "bytes": 8835,
+      "sha256": "7e1bc68307aa177858fbee70695013169cbcaa08530852f7b534d236bd0666d3"
+    },
+    {
+      "path": "tools/owner-handoff/star_mapping_linux.h",
+      "bytes": 2211,
+      "sha256": "24714422440e489671d75924e1571451fe89d28a92c66efe301bd74d19fb5676"
+    }
+  ],
+  "resource_policy": {
+    "origin": "Matching source-family device tree; not live observed metadata. All tuples must match runtime OF results.",
+    "lookup_compatible": "Mediatek, MAC",
+    "global_lookup_matches_archived_probe": true,
+    "refuses_multiple_nodes": true,
+    "dynamic_OF_excluded": true,
+    "netdev_private_offset": 1152,
+    "base_addr_offset": 36,
+    "windows": [
+      {
+        "index": 0,
+        "name": "MAC",
+        "start": "0xf0032000",
+        "bytes": 320,
+        "private_offset": 4
+      },
+      {
+        "index": 1,
+        "name": "PINMUX",
+        "start": "0xf000d400",
+        "bytes": 320,
+        "private_offset": 8
+      },
+      {
+        "index": 2,
+        "name": "IPLL",
+        "start": "0xf000d000",
+        "bytes": 320,
+        "private_offset": 24
+      },
+      {
+        "index": 3,
+        "name": "PDWNC",
+        "start": "0xf0028000",
+        "bytes": 320,
+        "private_offset": 12
+      },
+      {
+        "index": 4,
+        "name": "BIM",
+        "start": "0xf0008000",
+        "bytes": 4096,
+        "private_offset": 0
+      }
+    ],
+    "permanent_virtual_base": "0xf0000000",
+    "permanent_physical_base": "0xf0000000",
+    "permanent_bytes": 2097152,
+    "permanent_flags": "0x40000001",
+    "ipll_offsets_outside_resource": [
+      "0x164",
+      "0x1c0"
+    ],
+    "broader_CKGEN_source_family_resource": "0xf000d000/0x1000; separately validated runtime contract required"
+  },
+  "build": {
+    "mapping_object": {
+      "path": "private/audio-star-mapping-build-2026-11-30/arm/star_mapping_linux.o",
+      "bytes": 141636,
+      "sha256": "5d51af2d4f5f1c5825c1c7f73aa961a9fcf25dc5e645211beb70208b60b20e64"
+    },
+    "abi_object": {
+      "path": "private/audio-star-mapping-build-2026-11-30/arm/abi_mapping.o",
+      "bytes": 129256,
+      "sha256": "e69846896ed4eb2259a62720a152460c29ecbb167e429aefdfc7c2abbf9b1628"
+    },
+    "manifest": {
+      "path": "private/audio-star-mapping-build-2026-11-30/manifest.json",
+      "bytes": 4270,
+      "sha256": "267ec5aafb63aa704250ac13cae92f2f65ea5ca7788c232c6eab6c0de0134781"
+    },
+    "report": {
+      "path": "private/audio-star-mapping-build-2026-11-30/arm/build-result.json",
+      "bytes": 2629,
+      "sha256": "a84a9ce96133167a3e0ef40d980716d461758b17ce766c872bb5203ef08501ae"
+    },
+    "export_abi_check": {
+      "path": "private/audio-star-mapping-build-2026-11-30/artifacts-check.json",
+      "bytes": 2422,
+      "sha256": "62e63e8472fce786e43dc43c4c3a1b4ad3e92d3e5417912b4fdf05ffbe1c422b"
+    },
+    "actual_export_pairs": 8,
+    "abi_constants": 38,
+    "grounded_abi_checks": 20,
+    "compiler": "GCC 4.8.5",
+    "exact_stock_config": false,
+    "prepared_configuration_differences": 6,
+    "prior_kernel_and_diagnostic_inputs_unchanged": true
+  },
+  "model": {
+    "proof": {
+      "path": "private/audio-star-mapping-arm-2026-11-30/proof.json",
+      "bytes": 90772,
+      "sha256": "4ebb1528dae742dbc3a866045a51e241e465b363a12f010c57a7d921f25d8da8"
+    },
+    "manifest": {
+      "path": "private/audio-star-mapping-arm-2026-11-30/manifest.json",
+      "bytes": 1660,
+      "sha256": "1a3db50ac3b9832ee07b4450cdca3e16dab2bfbb87245ad4aa9d4b56902c0ec9"
+    },
+    "actual_ARM_cases": 110,
+    "maximum_instructions": 1932,
+    "maximum_native_stack_bytes": 416,
+    "modeled_kernel_service_frames_included": false,
+    "genuine_held_binding_fixture": true,
+    "actual_binder_executed": false,
+    "static_lookup_body_modeled": true,
+    "other_kernel_services_modeled": true,
+    "safe_read_failure_positions": 24,
+    "MMIO_executed": false,
+    "failed_output_preserved": true,
+    "final_proof_promoted_without_rerun": true
+  },
+  "static_grounding": {
+    "report": {
+      "path": "private/audio-star-mapping-review-2026-11-30/report.json",
+      "bytes": 8512,
+      "sha256": "b348e909bb82e39720058ef6d11a92fc6d6f8948cf13d9eff639294d3999c200"
+    },
+    "manifest": {
+      "path": "private/audio-star-mapping-review-2026-11-30/manifest.json",
+      "bytes": 2926,
+      "sha256": "2f1af2e459e7abeacea36fc9cf36405132e5562ee170aae88c1a4e0602d858b0"
+    }
+  },
+  "reviews": [
+    {
+      "path": "private/audio-star-mapping-source-review-2026-11-30/review.json",
+      "bytes": 3898,
+      "sha256": "e76a1cf0c1677f5d373d948749624cde74fb11b928c0a5a71f611171e067503a"
+    },
+    {
+      "path": "private/audio-star-mapping-source-review-2026-11-30/manifest.json",
+      "bytes": 166,
+      "sha256": "9ff94d17de93b3db617a56c51b90bdea101beaba987cd6d31384278e8fa7ad81"
+    },
+    {
+      "path": "private/audio-star-mapping-arm-review-2026-11-30/review.json",
+      "bytes": 4630,
+      "sha256": "9bf488238fb1c3db9aebca96fad2193fd006f4de40a27af250bed5c4689e5f42"
+    },
+    {
+      "path": "private/audio-star-mapping-arm-review-2026-11-30/manifest.json",
+      "bytes": 166,
+      "sha256": "97b00f9caad03e3a791e1b6b7a11038448750ce2f9ace4ece1f087652b526254"
+    }
+  ],
+  "cpu_offline_order": {
+    "status": "STATIC_RECOMMENDATION_NOT_INTEGRATED",
+    "report": {
+      "path": "private/audio-star-cpu-offline-order-2026-11-30/review.json",
+      "bytes": 5915,
+      "sha256": "c507cc38f7e19186d830a38104417c531fc18a851cb1cad5ef4feffed4d0455e"
+    },
+    "manifest": {
+      "path": "private/audio-star-cpu-offline-order-2026-11-30/manifest.json",
+      "bytes": 7472,
+      "sha256": "193673cc2f8fc1907e01910c73509ffea8b9d9065ad7f98e865057be2dc4d657"
+    },
+    "archived_function_spans": 13,
+    "selected_word_checks": 30,
+    "instruction_execution": false,
+    "recommendation": "Prepare Star after successful disable_nonboot_cpus and unmasked CPU0-only witness, while genuine PM and scheduling remain available, before trace/mask/watchdog commit.",
+    "specific_RTNL_deadlock_proven": false,
+    "frozen_notifier_assumption_resolved": false,
+    "CPU_reenable_rollback_proven": false
+  },
+  "limitations": [
+    "No mapping allocation, MMIO, driver callback, binding transition, TV access or sound test.",
+    "A genuine continuously HELD binding remains a caller prerequisite; scalar checks are not authentication of forged state.",
+    "Output preservation and repeated pointer/owner checks do not establish arbitrary-corruption recovery or general snapshot coherence.",
+    "No live OF resource, register-access, power/reset, DMA-drain, RAM-reuse or speaker-playback proof.",
+    "Ordinary OF/static-list services assume normal integrity and have no hard latency bound.",
+    "Existing diagnostic module, generated loader and owner Image are unchanged; no new module was linked or loaded."
+  ]
+}

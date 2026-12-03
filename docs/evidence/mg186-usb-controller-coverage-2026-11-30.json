@@ -1,0 +1,72 @@
+{
+  "schema": "mg186-usb-controller-coverage-v1",
+  "date": "2026-11-30",
+  "status": "SEPARATE_BUILTIN_XHCI_OWNER_CONFIRMED; COVERAGE_INCOMPLETE",
+  "live_inventory": {
+    "scope": "Ordinary sysfs and proc DT metadata, same boot, no MMIO/transfer/power/reboot/unbind operations.",
+    "bound_hosts": [
+      {
+        "driver": "MtkUsbHcd",
+        "platform_id": 1,
+        "root_hubs": [
+          "usb3"
+        ],
+        "root_hub_speeds_mbps": [
+          480
+        ],
+        "owner_binding_live_pass": true
+      },
+      {
+        "driver": "xhci-mtk",
+        "root_hubs": [
+          "usb1",
+          "usb2"
+        ],
+        "root_hub_speeds_mbps": [
+          480,
+          5000
+        ],
+        "shared_engine": true,
+        "owner_binding_live_pass": false
+      }
+    ],
+    "dt_compatible": "mediatek,mt53xx-xhci",
+    "dt_resource_sizes": [
+      4096,
+      204,
+      256
+    ],
+    "dt_resource_relationship": "Current property descriptions match source-family resource starts/extents. Platform of_node sysfs link is unavailable; actual device-to-node/OF-conversion binding remains unchecked.",
+    "overlapping_tvssusb_node_not_counted_as_another_controller": true,
+    "manifest_sha256": "b5a72d0a0ba01ac124bd0c173f4e11dbe04df7b69fc91e166b99920b7f832cf4"
+  },
+  "offline_findings": {
+    "vendor_configuration": "CONFIG_USB_XHCI_MTK_UPS=y",
+    "builtin_driver": "xhci-mtk",
+    "driver_module_owner": "NULL (built-in)",
+    "platform_driver_data": "MediaTek wrapper, not direct HCD pointer",
+    "primary_and_shared_hcd_creation_confirmed_in_archived_probe": true,
+    "stock_halt_handshake_allowance_microseconds": 16000,
+    "existing_musb_aggregate_max_microseconds": 5000,
+    "coverage_limits": [
+      "MUSB MAC0 is policy-disabled only; no terminal idle proof.",
+      "Candidate MUSB registration skips logical slot2; source associates alternate xHCI with logical port2.",
+      "Generic fourth controller-table row is not proof of an implemented physical engine.",
+      "Other peripheral DMA and recovery remain outside this USB inventory."
+    ],
+    "private_review_sha256": "483cbd96a50c67668a2bb17e71d10ebd1a6d1ca969b53aa21e13e777aa6029be",
+    "private_evidence_sha256": "7308776a13335d1c52d1d5726319b8a649d15682bba47db896e4774f07f9c484"
+  },
+  "next": "Package the now-implemented xHCI adapter into a reversible PM-held diagnostic; continue independent terminal halt/deadline and complete coverage work.",
+  "claims": {
+    "xhci_owner_binder_implemented": false,
+    "xhci_halt_attempted": false,
+    "complete_USB_DMA_protection": false,
+    "owner_kernel_audio": false
+  },
+  "subsequent_checkpoint": {
+    "path": "docs/evidence/mg186-xhci-binding-2026-11-30.json",
+    "status": "XHCI adapter implemented and actual ARM build/models pass; live binding/PM acquisition/halt not tested.",
+    "historical_scope": "The inventory claims above describe discovery before adapter implementation."
+  }
+}

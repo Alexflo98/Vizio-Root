@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-29",
+  "timezone": "America/Los_Angeles",
+  "scope": "Default Fs5 APLL2 plus integrated APLL1/APLL2/shared routing; offline only",
+  "overall_completion_estimate_percent": 36,
+  "estimate_basis": "Approximate engineering judgment for dependable replacement firmware, not test coverage or schedule",
+  "hardware_access_during_checkpoint": false,
+  "physical_PLL_backend_present": false,
+  "physical_audio_start": false,
+  "public_source_sha256": {
+    "tools/owner-audio/aproc_pll.c": "678566767ba71a3c1517c22168a6e8f47210d2847d2b3174f2d843b7332b68b0",
+    "tools/owner-audio/aproc_pll.h": "4b159965652b49d86d13e268a16045ce7ed62891e57cd47432de77b2e3c16383",
+    "tools/owner-audio/aproc_pll2.c": "922e9f9cba92099b70ccf45f5d1ca1e021e9b81c2bb798861e656497cb459e54",
+    "tools/owner-audio/aproc_pll2.h": "4f404460dfe3e2478329ab12b3d8098425dd313191e6fc2993462624ab056bb8",
+    "tools/owner-audio/test_aproc_pll2.c": "713e376207faddcc27506f459bed84403d2e3af4371b919900d817f29a238cb4"
+  },
+  "validation": {
+    "host_asan_ubsan_cases": 3791,
+    "host_tsan_cases": 3791,
+    "ARM32_QEMU_userspace_cases": 3791,
+    "independent_concurrent_calls_per_host_run": 400,
+    "factory_ARM_cases": 124,
+    "exact_kernel_ARM_cases": 414,
+    "executed_kernel_ARM_instructions": 773558,
+    "factory_proof_sha256": "851e71abb86983e99547df84ded1f87e4987be2fccd076b2ebb466d3b92af7f9",
+    "exact_kernel_proof_sha256": "9796e5f13fc32fa8c02fe3e269b66cea1278c209a470305bd8d2ceb64c964277",
+    "host_manifest_sha256": "e65d2b72e034e71c48960a6eea3186a690b46c0cd2f649d778428203b3b8f064",
+    "comparison_normalizations": [
+      "Full chip word and immutable software configuration are API inputs, not live factory global reads",
+      "Factory millisecond scheduling request is minimum1000us owner delay",
+      "Two routing LDRB reads at d21c/d21e become one aligned read32(d21c), with explicit selected-field validation",
+      "Factory failure continuation to divider/APLL2/routing is intentionally excluded from owner error prefixes",
+      "Factory nonzero no-retry global is represented by validated boolean config"
+    ]
+  },
+  "configuration": {
+    "factory_Fs_parameter": 5,
+    "resolved_HDMI_digital_offsets": [
+      0,
+      4096,
+      8192
+    ],
+    "standalone_Mclk_enums": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "combined_Mclk_enums": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "Mclk5": "Standalone explicit divider skip; combined rejects before any callback",
+    "accepted_source5_Hz_inclusive": [
+      147156000,
+      147756000
+    ],
+    "max_attempts": 3,
+    "no_retry_max_attempts": 1,
+    "alternate_Fs4_7_implemented": false
+  },
+  "failure_contract": [
+    "All combined inputs validated before APLL1 starts",
+    "Routing only after both PLL operations succeed in this invocation",
+    "Only successful numeric out-of-band observations retry",
+    "Any guard, IO, delay or measurement error stops immediately",
+    "Pulse interruption does not trigger an extra clear",
+    "Routing selected-field mismatch stops before downstream writes",
+    "Partial reports retained; no rollback, unmute, processor start or ownership release"
+  ],
+  "linked_Image": {
+    "sha256": "78b7fbe2dee2e3c011c90b3035ab08cf5666988128ba651822198b686c8135a0",
+    "components": 21,
+    "global_audio_functions": 55,
+    "exported_helpers": 9,
+    "audio_initializers": false,
+    "unchanged_reference_objects": [
+      "aproc_pll.o",
+      "aproc_clock.o",
+      "aproc_clock_diag.o",
+      "aproc_clock_linux.o",
+      "aproc_io_linux.o",
+      "of_reserved_mem.o"
+    ],
+    "never_deploy": true,
+    "reason": "Old diagnostic initramfs and no fresh trial bindings"
+  },
+  "build_environment_recovery": {
+    "failure": "Build VM exhausted disk during final link",
+    "disk_GiB_before": 9,
+    "disk_GiB_after": 16,
+    "restored_overlay_mounts": 6,
+    "unchanged_protected_artifact_hashes": 20,
+    "prior_build_artifacts_deleted": false,
+    "final_link_passed": true
+  },
+  "quiescence_inspection": {
+    "named_factory_function_bodies": 114,
+    "byte_identical_original_and_compatible": true,
+    "executed_tests": false,
+    "physical_validation": false,
+    "documentation": "../mg186-audio-quiescence.md",
+    "result": "Additional input/clock controls identified; no hardware transaction-drain acknowledgment established"
+  },
+  "reproducibility": {
+    "public": "Source-only synthetic tests and commands in the tutorial/audio README",
+    "private": "Factory inputs, exact linked Image comparison scripts and hardware logs require matching owner-held archives; not distributed",
+    "hashes": "Identify archived artifacts without substituting for access or independent reproduction"
+  },
+  "remaining_physical_requirements": [
+    "Complete register and alias ownership",
+    "Independent board mute",
+    "Actual APROC/DMA/consumer quiescence",
+    "Validated fresh meter result and status semantics",
+    "Bounded backend callbacks and complete-operation deadline",
+    "DSP startup, fresh acknowledgments and usable playback"
+  ],
+  "previous_checkpoint": "mg186-audio-checkpoint-2026-11-29.json"
+}

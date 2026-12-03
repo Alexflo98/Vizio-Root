@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-29",
+  "timezone": "America/Los_Angeles",
+  "scope": "Owner-operated Vizio V505-G9 (MG186); one tested TV; no general compatibility claim",
+  "overall_completion_estimate": {
+    "percent": 36,
+    "basis": "Approximate engineering estimate toward dependable replacement firmware, not test coverage or a schedule"
+  },
+  "reproducibility": {
+    "public": "Source-only callback/model tests documented in the tutorial and audio README",
+    "local_only": "Factory ARM traces, complete Image execution, hardware logs and build reproduction require owner-held archives and matching toolchains; raw archives are not distributed",
+    "hashes": "SHA-256 identifiers bind archived reports/artifacts; they are not a substitute for reader access or independent reproduction"
+  },
+  "chip_identity": {
+    "evidence": "Two read-only same-boot physical reads, helper removed afterward",
+    "register": "0xf000d064",
+    "values": [
+      "0x58860002",
+      "0x58860002"
+    ],
+    "factory_match": "BSP_GetIcVersion reads full register word; normal branch selected",
+    "writes": false
+  },
+  "apll1_implementation": {
+    "public_files": {
+      "tools/owner-audio/aproc_pll.c": "678566767ba71a3c1517c22168a6e8f47210d2847d2b3174f2d843b7332b68b0",
+      "tools/owner-audio/aproc_pll.h": "4b159965652b49d86d13e268a16045ce7ed62891e57cd47432de77b2e3c16383",
+      "tools/owner-audio/test_aproc_pll.c": "84ecc268fa898a08bb3306e88b720dd8fb6aad485d1b0dac8e9c8c78e7f56dea"
+    },
+    "factory_cases": 69,
+    "host_asan_ubsan_cases": 799,
+    "host_tsan_cases": 799,
+    "concurrent_independent_contexts_per_host_run": 400,
+    "arm32_qemu_userspace_cases": 799,
+    "exact_linked_kernel_cases": 143,
+    "kernel_arm_instructions": 102265,
+    "factory_proof_sha256": "678ba8deddf32bc7ac0a63eb8c98d53f873ef61ec04c90e8bd74c70aa097244a",
+    "kernel_differential_proof_sha256": "cd33ca1dfe260203063232363beae19275f9c8effca2e31d81203ffef5830996",
+    "host_manifest_sha256": "ea5855210a9e6dc999a5438e8fc5f617e7994d6e0b4e2a4c5a7d94f24bde07bc",
+    "minimum_settle_us": 1000,
+    "accepted_hz_inclusive": [
+      147156000,
+      147756000
+    ],
+    "max_attempts": 3,
+    "only_out_of_band_successful_measurements_retry": true,
+    "failure_stops_before_divider": true,
+    "physical_pll_backend_present": false,
+    "physical_pll_programming_performed": false,
+    "model_limits": [
+      "IO effects, real elapsed delays, guard state and validated-frequency callback are modeled",
+      "Raw clock trace rc=0 cannot satisfy validated-frequency callback",
+      "Successful supplied frequency does not establish physical PLL lock or readiness"
+    ]
+  },
+  "offline_link": {
+    "image_sha256": "919a9f16da24fc45899308b1ab9d73217a78bae622b8de2f057de16584968cd5",
+    "components": 20,
+    "global_audio_functions": 53,
+    "exported_helpers": 9,
+    "no_audio_initializers": true,
+    "prior_objects_unchanged": [
+      "aproc_clock.o",
+      "aproc_clock_diag.o",
+      "aproc_clock_linux.o",
+      "aproc_io_linux.o",
+      "of_reserved_mem.o"
+    ],
+    "not_for_deployment": true,
+    "reason": "Old diagnostic initramfs; no fresh boot bindings"
+  },
+  "latest_physical_clock_trial": {
+    "image_sha256": "6395bdb90d3299f25193bcaf486eb5ab65c8ba37693b0e136cd9b6850a42c8d9",
+    "bound_image_sha256": "943071d4de835e62b0c921761706258966d7d135a8c7b0d9c83f8de30f07cc0b",
+    "module_sha256": "f96136738436afb262c7727549665281a704b1fc2debbc34023d14de34ea604a",
+    "source": 3,
+    "busy_to_idle_polls": 53,
+    "raw_counter": 12583,
+    "final_control": "0x80000300",
+    "release_errno": -16,
+    "ownership_retained_until_watchdog": true,
+    "automatic_stock_recovery_seconds": 93.829,
+    "ram_and_usb_trace_match": true,
+    "bindings_expired": true,
+    "no_audio_start_or_unmute": true,
+    "no_permanent_storage_flashing": true,
+    "limits": [
+      "One bounded sequence on one TV",
+      "Bit 31 semantics unresolved",
+      "Raw count is not validated frequency, recovery or PLL lock"
+    ]
+  },
+  "corrections": [
+    "x_thread_delay(1) is a millisecond scheduling request, not one microsecond.",
+    "Default APLL2 parameter 5 targets 147.456 MHz; parameters 4/7 target 135.4752 MHz; each uses 300 kHz tolerance.",
+    "APROC firmware response 0x5886d133 is not the chip identification word.",
+    "Factory PLL wrapper proceeds to divider/shared routing even after frequency failure; owner APLL1 core refuses that continuation."
+  ],
+  "remaining": [
+    "Physical meter validity and status semantics",
+    "APLL2 and shared routing implementation",
+    "Verified board mute and full register ownership",
+    "APROC/DMA quiescence and actual startup",
+    "Remaining IRQ sources and PCM integration",
+    "Speaker playback",
+    "HDMI/input switching",
+    "Remote/UI/power/network integration",
+    "Autonomous startup without a Mac",
+    "Reliability and recovery validation"
+  ],
+  "documentation": [
+    "../owner-firmware-tutorial.md",
+    "../owner-kernel-handoff.md",
+    "../mg186-owner-audio-progress.md",
+    "../../tools/owner-audio/README.md"
+  ]
+}

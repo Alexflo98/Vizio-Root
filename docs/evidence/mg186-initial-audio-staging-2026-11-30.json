@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-30",
+  "work_begun": "2026-11-29",
+  "scope": "Offline prepared compound-image Linux transfer and selected legacy-DSP control hold",
+  "overall_completion_estimate_percent": 36,
+  "estimate_basis": "Rough whole-firmware judgment; staging implemented, physical first startup and playback still unproved",
+  "TV_access": false,
+  "loaded_on_TV": false,
+  "new_handoff": false,
+  "sound": false,
+  "launch_ready": false,
+  "first_installation_ready": false,
+  "build": {
+    "Image_sha256": "f867a5bd02e7560a15121b4abbc18ced8238a2fac006e802f81d11614fef783a",
+    "Image_bytes": 6263936,
+    "components": 23,
+    "global_audio_functions": 63,
+    "existing_exports": 12,
+    "no_audio_initializers": true,
+    "old_initramfs_never_deploy": true,
+    "ATAG_DTB_COMPAT": true,
+    "distinct_from_ATAG_off_22_component_mute_rehearsal": true,
+    "config_sha256": "1f618cabcbffb742c2cb2e2ca7ebdc43b1114c8df8c1cc22a3fd0710bd3d4103"
+  },
+  "transfer": {
+    "entry": "owner_aproc_prepare_terminal_io_linux",
+    "base_bytes": 578048,
+    "extension_bytes": 131072,
+    "base_offset": "0x41000",
+    "extension_offset": "0x1841000",
+    "base_sha256": "d1e95ed00fef67a265a5ffda8b5b29b32695c5c369501dcd86d0adde6ecf69de",
+    "extension_sha256": "7d6a730b0bb7af41255a51e1892dd89fcc9cf09b5b2d928b11a7b97031be5e9d",
+    "private_snapshot_and_fixed_full_hashes_before_claim_access": true,
+    "whole_arena_clear_before_both_copies": true,
+    "no_second_permutation": true,
+    "chunk_count": 524,
+    "guard_count": 525,
+    "max_chunk_bytes": 65536,
+    "result_published_under_claim_after_final_guard": true,
+    "failure_keeps_result_and_retained_claim": true,
+    "partial_writes_rolled_back": false,
+    "register_clock_start_or_unmute_operations": false,
+    "inputs_must_remain_valid_disjoint_and_immutable": true
+  },
+  "legacy_hold": {
+    "entry": "owner_aproc_register_legacy_hold",
+    "selectors": [
+      0,
+      1
+    ],
+    "register": "0x5080",
+    "selected_clear_bits": [
+      4,
+      7
+    ],
+    "preserves_other_sampled_bits": true,
+    "selected_readback_only": true,
+    "reset_edge_CPU_halt_or_DMA_drain_proved": false
+  },
+  "validation": {
+    "host_cases_per_mode": {
+      "stock_regression": 27,
+      "terminal_exact_artifact": 3,
+      "terminal_synthetic": 39
+    },
+    "host_modes": [
+      "ASan+UBSan-O1",
+      "optimized-O2-NDEBUG"
+    ],
+    "sha256_standard_vectors": 3,
+    "legacy_sanitizer_cases": 653,
+    "new_legacy_sanitizer_cases": 157,
+    "actual_factory_ARM_cases": 19,
+    "actual_new_Image_ARM_cases": 13,
+    "actual_transfer_ARM_cases": 5,
+    "actual_legacy_ARM_cases": 8,
+    "actual_kernel_SHA_preparation_wrappers_and_math_executed": true,
+    "actual_retained_claim_access_executed": true,
+    "crypto_registry_allocation_and_device_effects_modeled": true,
+    "complete_kernel_boot": false,
+    "physical_reset_drain_visibility_or_playback": false,
+    "execution_claim": "Completed saved runs and exact input bindings verified at closure; no rerun for publication"
+  },
+  "preservation": {
+    "unmodified_emitted_components": 21,
+    "raw_identical_objects": 11,
+    "allocated_sections": 133,
+    "relocations": 373,
+    "global_or_undefined_symbols": 180,
+    "all_allocated_bytes_and_resolved_relocation_semantics_identical": true,
+    "raw_equality_failure_retained": true,
+    "remaining_differences": "Debug information and compiler-local names; not all raw objects are identical",
+    "prior_archive_unchanged": true
+  },
+  "provenance": {
+    "final_factory_trace_sha256": "33e451f38ec96be750fb3836f25dfa610fee05d0083c475a6b39a3ee4f40a1ea",
+    "owner_ARM_proof_sha256": "ed1fecff317cf6d4e7ac9ec52fe446ff0e1975126b6d0e90e2afd9fcf68e915d",
+    "trace_review_correction_sha256": "83e9c90381e066c8f9e0eee712816603f94b7875a8a18d04e04798776a8ee99d",
+    "unavailable_draft_trace_binding_superseded": true,
+    "correction_added_execution_cases": 0,
+    "old_review_archive_unchanged": true
+  },
+  "source_sha256": {
+    "tools/owner-audio/aproc_io_linux.c": "d509b775adbf12f982c542075552ba05b88fa35db9b6df209d8a1f721f7c9cb8",
+    "tools/owner-audio/aproc_io_linux.h": "e97f2d81103889830c97ff309fdb8cff8649cecd502e54e9e098b6e42a15b768",
+    "tools/owner-audio/aproc_registers.c": "4551c4e0bf4568d8a479104fac189a8f7790d8addbea75a8551fcd532491e8f8",
+    "tools/owner-audio/aproc_registers.h": "49c9abfb6f8637718eca7a545a4754059e9f613a29f6e5042fcdaf408b056303",
+    "tools/owner-audio/test_aproc_io_linux.c": "ec64ba8652af930b662ecacfd566b60a32b3d7593fa85014a74f06da5a3c9a03",
+    "tools/owner-audio/test_aproc_terminal_io_linux.c": "e2e7e67fcbbf59c05f203a996d8ae0036de9af3819dd1c46687a3d6e2f39b8e6",
+    "tools/owner-audio/test_aproc_registers.c": "3745f41f0f7afb10a9e4bae2857d3872ae569729cc7545520303fbc948e5ad45",
+    "tools/owner-audio/tests/io_platform.h": "f5bd13368a4657dc6e205f9b35457f633bf9384d5d3296135bc4c803c1141ac5"
+  },
+  "private_manifest_sha256": {
+    "host": "09909a8231d7554358f8b80d68c775f9f804f38935b0dfb39f99f92931c2bcbc",
+    "legacy_review": "5d8d418ab2143191fe97ed837629bf2fc17f609f70109cdd624da4f67a705eac",
+    "factory_trace": "ad548e13b4c68e615bf9e64b9a4bfe38e0e7f40e12c2daf4f21490de3363a56c",
+    "object_review": "76da31fbbcbae1d225572cd15a3ae84131f9a3b5a66a3463c705814f490e7e6a",
+    "kernel": "e881c24f59c901d1701f32f6bb2d9166f1d3363bf5e0035b33b8a6024c103f2b",
+    "compiled_ARM": "753d227395816a536c632cee5dd84d5fc42eb84872cc08374c8a592c5d80ed19"
+  },
+  "limits": [
+    "Compiled checks model crypto registry/lifetimes, allocation, cooperative reservation metadata, device registers and peer effects",
+    "First installation cannot rely on a terminal command that has not yet been installed",
+    "Physical initial writer and IRQ exclusion, shared-bank ownership, executable visibility and clock readiness remain unestablished",
+    "Combined read/terminal host transaction and shared cookie lifetime remain unimplemented"
+  ],
+  "next_steps": [
+    "Continue offline until a new owner testing window",
+    "Connect concrete physical startup contracts or implement the combined host protocol without weakening image and cookie binding",
+    "Complete separately bound mute-only proof before a controlled quiet PCM test"
+  ],
+  "previous_checkpoint": "mg186-mute-workflow-2026-11-29.json"
+}

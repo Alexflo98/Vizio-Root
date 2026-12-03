@@ -1,0 +1,22 @@
+--- a/tools/owner-display/Makefile
++++ b/tools/owner-display/Makefile
+@@ -2,3 +2,6 @@
+ 
+ # Copy simplefb.c from the exact owner kernel tree before invoking kbuild.
+ # These modules are for the relocated owner kernel, never the stock kernel.
++
++# Kernel text is 16 MiB higher; use full-address external calls.
++ccflags-y += -mlong-calls
+--- a/tools/owner-display/owner_scanout.c
++++ b/tools/owner-display/owner_scanout.c
+@@ -12,8 +12,8 @@
+ #include <linux/fb.h>
+ #include <asm/memory.h>
+ 
+-#if CONFIG_PHYS_OFFSET != 0x01000000
+-#error Build only against the relocated owner kernel
++#if CONFIG_PHYS_OFFSET != 0
++#error Build only against the zero-base owner kernel with relocated text
+ #endif
+ 
+ #define TABLE_BYTES 0x2000

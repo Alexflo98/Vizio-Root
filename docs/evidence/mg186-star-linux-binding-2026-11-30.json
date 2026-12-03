@@ -1,0 +1,203 @@
+{
+  "format": "MG186-STAR-LINUX-BINDING-1",
+  "status": "IMPLEMENTED_AND_CHECKED_OFFLINE",
+  "TV_access": false,
+  "local_only": true,
+  "sources": [
+    {
+      "path": "tools/owner-handoff/generate_star_profile.py",
+      "bytes": 6376,
+      "sha256": "7d3588c444f9262ca2a56e7483c896cfe5f95efa8bd387fe799c275bc1a599ab"
+    },
+    {
+      "path": "tools/owner-handoff/star_profile_data.h",
+      "bytes": 352,
+      "sha256": "312952c57811f97e01df706b7a3a931b7743ef58060e2b8ca26b8c913fb35c39"
+    },
+    {
+      "path": "tools/owner-handoff/star_profile_linux.c",
+      "bytes": 4074,
+      "sha256": "a029b224139e0bae5ee9381929da75d59f54e9a608d41667896cee6139fecaf8"
+    },
+    {
+      "path": "tools/owner-handoff/star_profile_linux.h",
+      "bytes": 957,
+      "sha256": "f95069281f41d5b1e6a8dff4848b1e91ae53ca64c0e030e77bc9e224ab30dc45"
+    },
+    {
+      "path": "tools/owner-handoff/star_binding_linux.c",
+      "bytes": 10782,
+      "sha256": "7b9bdc9181f570f2b1f757b80cf75e3c9ad5ac15d12d9bb01a775e7fad0f5f62"
+    },
+    {
+      "path": "tools/owner-handoff/star_binding_linux.h",
+      "bytes": 3604,
+      "sha256": "81a06723f7cfdf3f66fa3ded8761ba415e35fd5cba49ba40def9e18a292c9f59"
+    },
+    {
+      "path": "tools/owner-handoff/star_worker_linux.c",
+      "bytes": 13226,
+      "sha256": "5e45b170d7cdac637b1a2d5c8f9ce3495ca9246466f4520b6f59220a35a5a949"
+    },
+    {
+      "path": "tools/owner-handoff/star_worker_linux.h",
+      "bytes": 3838,
+      "sha256": "6ab2481939f7cd0a691f7c80303a824ffe663f76c700b2062ba310a97dee0b94"
+    },
+    {
+      "path": "tools/owner-handoff/star_worker_gate.c",
+      "bytes": 6542,
+      "sha256": "8fbb6f8cfe7df7a98d301f7bfc43ce6fcc112920d7d611a4cb8e065bd7257d48"
+    },
+    {
+      "path": "tools/owner-handoff/star_worker_gate.h",
+      "bytes": 6331,
+      "sha256": "f16096e99a4e8f2dae8cd897545b8abe30a6b662d7deaf54d89a3fc2f97ec38f"
+    }
+  ],
+  "profile": {
+    "symbols": 11,
+    "retained_ranges": 8,
+    "retained_bytes": 3397,
+    "selected_platform_fields": 9,
+    "generator_checks": 6,
+    "generator_evidence": {
+      "path": "private/audio-star-profile-2026-11-30/generator-check.json",
+      "bytes": 550,
+      "sha256": "05e7157a784091fee9e9d283b6f5fc41df06789221ef94ad21dca6bf4f838b29"
+    },
+    "generation_manifest": {
+      "path": "private/audio-star-profile-2026-11-30/manifest.json",
+      "bytes": 693,
+      "sha256": "c208f0cde2100a7ff7f70262af947bac041f9aa5222524f9e6b2adb193e2e2e7"
+    },
+    "compile_manifest": {
+      "path": "private/audio-star-profile-kernel-2026-11-30/manifest.json",
+      "bytes": 3224,
+      "sha256": "29846e1885fa94f527f1dac460866b3ece75d9556f80b0387a5048c0c100d5ff"
+    },
+    "actual_ARM_cases": 132,
+    "model_manifest": {
+      "path": "private/audio-star-profile-arm-2026-11-30/manifest.json",
+      "bytes": 4268,
+      "sha256": "3a037401b5d07a6b99074c436afa37e6b15ea3fb0bb097e05cba501840324546"
+    },
+    "model_proof": {
+      "path": "private/audio-star-profile-arm-2026-11-30/proof.json",
+      "bytes": 37087,
+      "sha256": "852897f6763739f0d873571b1ce4ae9acdf5eba59d8271b7353747844c961268"
+    },
+    "scope": "Actual profile object; kernel services modeled; output preserved on every tested failure."
+  },
+  "combined_build": {
+    "components": 4,
+    "ABI_probe": true,
+    "exact_stock_config": false,
+    "active_config_differences": 6,
+    "compiler": "GCC 4.8.5",
+    "linked_object_sha256": "f138f5898fd9364bb9f2e38f70748e4060a251876ebe64fab8afe2f2db5a81db",
+    "actual_stock_export_pairs": 23,
+    "prior_executable_components_matching": 2,
+    "report": {
+      "path": "private/audio-star-binding-kernel-v2-2026-11-30/arm/build-and-tests.json",
+      "bytes": 18015,
+      "sha256": "d10cf7a50f399149eab62c008bac7705b1f24cc832716aea3c695127dc2890fa"
+    },
+    "export_and_parity_check": {
+      "path": "private/audio-star-binding-kernel-v2-2026-11-30/artifacts-check.json",
+      "bytes": 4282,
+      "sha256": "5e0b9faf3316d182c368dbb23a890bda311d940635f759b0e08ad4ad549893ba"
+    },
+    "manifest": {
+      "path": "private/audio-star-binding-kernel-v2-2026-11-30/manifest.json",
+      "bytes": 11025,
+      "sha256": "411eb6b9b1f92aa417ece2a68f7bc8a5b6c3d03335dcf22496fe7adeb975b82c"
+    },
+    "failed_macro_collision_archive": {
+      "path": "private/audio-star-binding-kernel-2026-11-30/manifest.json",
+      "bytes": 5823,
+      "sha256": "32c91ada4c407809096884dd8cc673c910f4529bd1c67b6c2fce05f95122c41d"
+    }
+  },
+  "worker_model": {
+    "actual_ARM_cases": 62,
+    "maximum_modeled_instructions": 9629,
+    "maximum_adapter_core_stack_bytes": 312,
+    "kernel_service_stack_included": false,
+    "manifest": {
+      "path": "private/audio-star-worker-linux-arm-2026-11-30/manifest.json",
+      "bytes": 1134,
+      "sha256": "8295ef11aec1d43d99a382705255078d4bf70efe3904bbd63911c99606196a0b"
+    },
+    "proof": {
+      "path": "private/audio-star-worker-linux-arm-2026-11-30/proof.json",
+      "bytes": 135577,
+      "sha256": "8cc8d9dd2af126d4b63ae1e4ca01b6131a9887a3e7235a96f990c5d729b6a756"
+    },
+    "independent_review": {
+      "path": "private/audio-star-worker-linux-arm-review-2026-11-30/review.json",
+      "bytes": 3912,
+      "sha256": "731f19dfb50df06787381460edfa6f9a890f2e2e1892e9b8452222d77bd4a326"
+    },
+    "scope": "Actual worker adapter and portable core; kernel RCU/locks/reads/time/scheduler/process metadata modeled. No arbitrary-corruption recovery proof."
+  },
+  "binder_model": {
+    "actual_ARM_cases": 122,
+    "separate_mock_contract_checks": 8,
+    "maximum_modeled_instructions": 1902,
+    "maximum_binder_stack_bytes": 120,
+    "component_or_kernel_service_stack_included": false,
+    "manifest": {
+      "path": "private/audio-star-binding-arm-v2-2026-11-30/manifest.json",
+      "bytes": 9477,
+      "sha256": "728294800c4c6cf99d862a4b13a08343957e82bff5cc2fb08d2fe94c13bf7a7e"
+    },
+    "proof": {
+      "path": "private/audio-star-binding-arm-v2-2026-11-30/proof.json",
+      "bytes": 87894,
+      "sha256": "fc6451528002d7e1fd9b8483affb9125f454a9f3c40446f46d4264fc899cd252"
+    },
+    "independent_review": {
+      "path": "private/audio-star-binding-arm-review-2026-11-30/review.json",
+      "bytes": 4594,
+      "sha256": "aa97714e0667758200f3665b2a73d3ff3e18c2a9411d0fa65ea41dcfb29b6668"
+    },
+    "scope": "Actual binder, native perCPU references and two archived raw-RTNL dispatch instructions; profile/worker/kernel services modeled. Not a joined four-component execution.",
+    "superseded_model_manifest": {
+      "path": "private/audio-star-binding-arm-2026-11-30/manifest.json",
+      "bytes": 8162,
+      "sha256": "ae0f4e492eadeae8065c9aba200e3acd2b386e3fc2e8cb15774e50258e7dd1cb"
+    },
+    "correction": "Old low-address device fixture did not satisfy real worker admission. Fresh archive corrects kernel-object fixtures and pins build/source/object relationships; no production code change."
+  },
+  "static_reviews": {
+    "binding_source": {
+      "path": "private/audio-star-binding-linux-review-2026-11-30/review.json",
+      "bytes": 6813,
+      "sha256": "5d37804ed8d5938ce38e1e7505f5a0545ef1f3d29c2d855a129b33d01333b8cb"
+    },
+    "stock_binding_profile_and_ABI": {
+      "path": "private/audio-star-binding-profile-review-2026-11-30/review.json",
+      "bytes": 9237,
+      "sha256": "397ad6953ea082b6ef6d051b54dd7dad9ce67faf7a2c2dc52f72c9c7ac7d8440"
+    },
+    "worker_service_and_lifetime": {
+      "path": "private/audio-star-worker-linux-owner-2026-11-30/static-service-review.json",
+      "bytes": 9190,
+      "sha256": "b012f41fa670b7615c9020c7eba532783624bf4d8de61b73d7336cf217a48abd"
+    },
+    "worker_source_archive": {
+      "path": "private/audio-star-worker-linux-owner-2026-11-30/manifest.json",
+      "bytes": 530,
+      "sha256": "a59b5f0a7bf63843d150237a2319f677bcc59517af24f6cbd9ce21ec37e97461"
+    }
+  },
+  "limits": [
+    "No module/owner Image/loader integration or physical Ethernet diagnostic.",
+    "No register mapping/access, power readiness, DMA completion or retained-buffer protection.",
+    "Metadata locks do not exclude normal packet/IRQ/proc writers.",
+    "Exceptional retained failure requires residency; not recovered device state or permission for a lock-owning task to exit.",
+    "Absolute deadlines bound requested waits and reject late observations; no kernel-service/scheduler wall-time guarantee.",
+    "CPU-offline sequencing with retained locks and end-to-end recovery remain integration work."
+  ]
+}

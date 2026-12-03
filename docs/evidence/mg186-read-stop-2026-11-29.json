@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-29",
+  "timezone": "America/Los_Angeles",
+  "scope": "Offline owner host read transaction, exact host-kernel/APROC integration, bounded lane-request core and resident-placement contract",
+  "overall_completion_estimate_percent": 36,
+  "estimate_basis": "Rough engineering judgment toward dependable replacement firmware; offline components advanced but no new physical audio capability",
+  "TV_access": false,
+  "new_RAM_handoff": false,
+  "sound_or_setting_change": false,
+  "flash_write": false,
+  "deployed": false,
+  "physical_reader_backend": false,
+  "physical_stop_backend": false,
+  "resident_stop_extension_implemented": false,
+  "physical_mailbox_visibility_verified": false,
+  "physical_audio_quiescence_verified": false,
+  "source_sha256": {
+    "tools/owner-audio/aproc_read.c": "c441b56d1c9b44c10af132a864ed809ab1866a0bf222294aa442f8b5c37bb436",
+    "tools/owner-audio/aproc_read.h": "ce43a7ac89cefd926509ec795ab9b04c3541db4127b0b43e8c06ec2da322cd15",
+    "tools/owner-audio/test_aproc_read.c": "f922e8df082f1a2c11ac0af8b636c6d60d7f20f8014d9a02119f8b0524a923d1",
+    "tools/owner-audio/aproc_lane_stop.c": "0e39f2985068e47e552ab64d4fa28f1be4d9a844d6eed5afbae82c38647ce86b",
+    "tools/owner-audio/aproc_lane_stop.h": "5f94d3a58868bf7920070e4cdf5aa9c0dc122d6c995cd112967b5fb5725bc8a2",
+    "tools/owner-audio/test_aproc_lane_stop.c": "b27efe975f5fc30ac40e7da39b42294c7a875826abdb63930b7d469172505061"
+  },
+  "host_review": {
+    "cases_per_run": {
+      "callback_fault_injections": 50,
+      "callback_reentry_boundaries": 53,
+      "groups": 9
+    },
+    "runs": [
+      "ASan/UBSan",
+      "optimized O2"
+    ],
+    "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "callback_reentry_not_concurrent_access_proof": true,
+    "faulting_writes_can_have_effect": true,
+    "failure_preserves_caller_value": true
+  },
+  "host_protocol": {
+    "protocol": "owner-aproc-read-v1",
+    "required_full_image_sha256": "48110e60c4780012b0cc3476c86a1cafde65fd2938c3c9b96accddcfe81eb30f",
+    "callback_table_copied": true,
+    "actual_session_and_lease_identity_required": true,
+    "one_session_per_ownership_lifetime": true,
+    "no_cookie_reuse_or_wrap": true,
+    "consume_before_first_possible_frame_write": true,
+    "reply_state": "REPLIED",
+    "next_request_requires_independent_retirement": true,
+    "submitted_error_state": "POISONED",
+    "late_reply_does_not_recover": true,
+    "auto_retry": false,
+    "auto_release": false,
+    "physical_backend_implemented": false,
+    "max_admission_and_reply_polls": 1024,
+    "poll_bound_does_not_bound_stuck_callback": true
+  },
+  "kernel": {
+    "Image_sha256": "43631357ed1323ff65a9b879354d9296f7a305f554e453561f582509a15175e9",
+    "audio_components": 23,
+    "global_audio_functions": 61,
+    "exported_helpers": 12,
+    "no_audio_initializers": true,
+    "prior_reference_objects_unchanged": [
+      "aproc_pll2.o",
+      "aproc_pll.o",
+      "aproc_clock.o",
+      "aproc_clock_diag.o",
+      "aproc_clock_linux.o",
+      "aproc_io_linux.o",
+      "of_reserved_mem.o",
+      "aproc_mute_linux.o",
+      "aproc_mute.o"
+    ],
+    "configuration_unchanged": true,
+    "old_initramfs_never_deploy": true,
+    "lane_core_linked_into_host_kernel": false,
+    "compiler": "GCC 4.8.5 ARM",
+    "ABI_probe_fields": 40
+  },
+  "paired_execution": {
+    "cases": 16,
+    "host_API_calls": 40,
+    "APROC_IRQ_executions": 12,
+    "host_instructions": 15140,
+    "APROC_instructions": 2220,
+    "actual_mailbox_helper_calls": 36,
+    "actual_linked_memory_helpers": [
+      "memcpy",
+      "memset"
+    ],
+    "source_ACK_does_not_grant_admission": true,
+    "input_hashes_sizes_mtimes_preserved": true,
+    "modeled": [
+      "Shared mailbox address/visibility bridge is explicit synthetic state.",
+      "Guard, running-image binding, target approval and ownership are modeled callbacks.",
+      "Admission is an independent certificate, never inferred from 8920/8038.",
+      "Host barriers and APROC DSB record boundaries without silicon effects.",
+      "Callback ticks and waits are synthetic, not physical timing."
+    ],
+    "host_instruction_bound_per_call": 100000,
+    "APROC_instruction_bound_per_run_or_resume": 10000,
+    "harness_correction": "Compiler uses memset, not __memzero; corrected coverage expectation without changing or stubbing the core"
+  },
+  "lane_core": {
+    "host_sanitizer_cases": 967,
+    "factory_trace_comparisons": 62,
+    "branch_combinations": 8,
+    "bounded_timeout_prefixes": 54,
+    "banks": 3,
+    "lanes_per_bank": 6,
+    "max_polls_per_lane": 1024,
+    "addresses": "absolute APROC-visible, not a verified host MMIO alias",
+    "scope": "masked request prefix only; stops before factory offset 0x1db8",
+    "persistent_IRQ_worker_rearm_exclusion_required": true,
+    "result": "observed selected request-clear and final guard, not physical drain",
+    "ARMv6_freestanding_object_compiles": true,
+    "core_stack_bytes_excluding_callbacks_helpers": 736,
+    "report_bytes": 668,
+    "required_runtime_helpers": [
+      "__aeabi_memclr8",
+      "__aeabi_memcpy4"
+    ],
+    "constant_mask_table_bytes": 12,
+    "differential_per_bank_seeds_are_independent": true,
+    "cumulative_bank_mask_preservation_separately_tested": true
+  },
+  "resident_placement": {
+    "new_reset_runtime_prefix_cases": 2,
+    "instructions_per_case": 220,
+    "stores_per_case": 57,
+    "stops_before_main": true,
+    "blanket_workspace_clear_observed": false,
+    "proposed_APROC_VA_span": [
+      "0x01800000",
+      "0x01820000"
+    ],
+    "conditional_host_arena_offset_span": [
+      "0x01841000",
+      "0x01861000"
+    ],
+    "factory_pool_bytes": "0x1047c00",
+    "owner_arena_bytes": "0x02000000",
+    "deliberate_new_suballocation_not_code_cave": true,
+    "physical_decode_visibility_and_allocator_DMA_exclusion_verified": false,
+    "requires_separate_staging_not_image_length_expansion": true,
+    "terminal_entry_requires": [
+      "IRQ and FIQ masked before stop",
+      "owned linked code/data/stack/helpers",
+      "terminal result on success and bounded failure",
+      "no return to stock IRQ epilogue or workers",
+      "distinct terminal host state, not ordinary read retirement"
+    ],
+    "stop_patch_requires_new_full_image_binding": true
+  },
+  "private_manifest_sha256": {
+    "host_review": "dfa90a608074a72476e63dba78aba9905d84ae3cf5f9d615d09ad2e463663e0c",
+    "host_kernel": "a75c33a2f1b2f09a3b223275f731bbdf2a5e7143413b576ca2a73fb3144e8cf6",
+    "paired_execution": "a7e68b2b59a08e71161e76593dadba922e3f56d43eee6f5c7d2e058b890fb0e9",
+    "lane_core": "3861c38733280cc0952fb461eccb30217d30d3f1860156a5e37126698a2875f9",
+    "extension_layout": "74ca3805b6074a770d3e7728a4d7450245d15490185f5214757ac8800a379d06",
+    "terminal_entry_plan": "4babe285ffa99cd5d9dfa1e817640e6d638d3389c3354448a418edc64a743602"
+  },
+  "next_entry_static_audit": {
+    "new_execution_cases": 0,
+    "extension_implemented": false,
+    "input_identities_rechecked": 66,
+    "previous_frozen_files_verified": 50,
+    "command_record_must_be_loaded_explicitly": true,
+    "r0_is_callback_address_not_argument_pointer": true,
+    "proposed_stack_bytes": 8192,
+    "linked_stack_bound_not_established": true
+  },
+  "proof_sha256": {
+    "host": "41f040a3857f4a0824e3aaf915ba7827b1b52e9bb071d2227ab54ff0e362747a",
+    "kernel_link": "8e96edcc35652ffb3e93a164046281c5b17a9fae93b569cc7afe9c841ade6dee",
+    "paired": "a25af536d3e00ab79ed0752f2a91c03eeb2e41bb6fa4e06a5b091e4dcc84502f",
+    "lane_differential": "5648f052865c69bc9c42cb89f31900cf595f603252ae85d137481e07cf1ed0c8",
+    "startup": "fce1968996c3ab194eed3298bb342838951dc3b12b4d0d28a1703b66b101dbca",
+    "layout": "859cef3e4689c1262a8c0b43254a169127abc48c0ed9dd81e000b7ebed6743d2"
+  },
+  "next_steps": [
+    "Link and instruction-test terminal resident wrapper with owned stack and helpers",
+    "Define separate extension staging and terminal host transaction with combined image/version binding",
+    "Resolve board-specific mapping, visibility, request-clear/drain and complete ownership contracts",
+    "Separately bound mute-only physical trial after owner availability is established"
+  ],
+  "previous_checkpoint": "mg186-owner-read-2026-11-29.json"
+}

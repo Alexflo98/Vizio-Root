@@ -1,0 +1,89 @@
+name: build-owner-kernel-faithful
+
+# Builds the FAITHFUL owner zImage: owner config + USB host/storage built-in,
+# NOTHING trimmed (eMMC and all drivers on). Missing vendor files (absent from
+# Panasonic's public GPL drop) are filled on demand from the public Hisense
+# MediaTek 3.18 tree. Cross-compile only.
+
+on:
+  push:
+    paths:
+      - 'tools/owner-handoff/kernel-build/fill-build.py'
+      - '.github/workflows/build-owner-kernel-faithful.yml'
+  workflow_dispatch:
+
+env:
+  ARCH: arm
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Host deps + lockfile stub
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libssl-dev libelf-dev kmod wget xz-utils \
+            ca-certificates lzop lz4 u-boot-tools
+          sudo tee /usr/local/bin/lockfile >/dev/null <<'EOF'
+          #!/bin/sh
+          for a in "$@"; do case "$a" in -*) ;; *) : > "$a" 2>/dev/null || true ;; esac; done
+          exit 0
+          EOF
+          sudo chmod +x /usr/local/bin/lockfile
+
+      - name: GCC 5.5 cross-toolchain + old runtime libs
+        run: |
+          curl -sSL --retry 3 --max-time 180 -o tc.tar.xz \
+            "https://mirrors.edge.kernel.org/pub/tools/crosstool/files/bin/x86_64/5.5.0/x86_64-gcc-5.5.0-nolibc-arm-linux-gnueabi.tar.xz"
+          mkdir -p "$HOME/tc" && tar -xf tc.tar.xz -C "$HOME/tc"
+          CC=$(find "$HOME/tc" -type f -name 'arm-linux-gnueabi-gcc' | head -1)
+          echo "CROSS_COMPILE=${CC%gcc}" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/oldlibs"; base="https://launchpad.net/ubuntu/+archive/primary/+files"
+          for deb in libisl15_0.18-1_amd64.deb libmpfr4_3.1.6-1_amd64.deb libmpc3_1.1.0-1_amd64.deb; do
+            curl -sSL --retry 3 --max-time 120 -o "/tmp/$deb" "$base/$deb"; dpkg -x "/tmp/$deb" "$HOME/oldlibs"
+          done
+          sudo cp -av "$HOME/oldlibs/usr/lib/x86_64-linux-gnu/." /usr/lib/x86_64-linux-gnu/; sudo ldconfig
+
+      - name: Fetch + verify Panasonic source
+        run: |
+          wget -q -O linux-3.18.tgz https://ospo.panasonic.com/oss/source/tv/EUIDTV19M/linux-3.18.tgz
+          echo "73a6b541cf18ef97d02e7da37dc6519198bc98ea0dade117081b12ed1c4a2c02  linux-3.18.tgz" | sha256sum -c -
+          tar xzf linux-3.18.tgz
+
+      - name: Configure (owner config, USB=y, nothing trimmed)
+        working-directory: linux-3.18
+        env: { HOSTCFLAGS: "-fcommon -w" }
+        run: |
+          cp "$GITHUB_WORKSPACE/tools/owner-handoff/kernel-build/owner-kernel-usb-builtin.config" .config
+          rm -f vmlinux System.map   # tarball ships a dangling vmlinux symlink
+          set +e; ok=0
+          for a in $(seq 1 80); do
+            out=$(make ARCH=$ARCH CROSS_COMPILE=$CROSS_COMPILE HOSTCFLAGS="$HOSTCFLAGS" olddefconfig 2>&1)
+            printf '%s\n' "$out" | tail -2
+            loc=$(printf '%s\n' "$out" | sed -nE "s/^([^:]+):([0-9]+): can.t open file \"([^\"]+)\".*/\1 \2/p" | head -1)
+            if [ -n "$loc" ]; then f=${loc% *}; n=${loc#* }; sed -i "${n}s@.*@# removed missing include@" "$f"; echo ">> commented $f:$n"; continue; fi
+            printf '%s\n' "$out" | grep -qiE '(^|[[:space:]])(error|\*\*\*)[[:space:]]' && ok=0 || ok=1; break
+          done
+          set -e; [ "$ok" = 1 ] || { echo "olddefconfig failed"; exit 1; }
+
+      - name: Build zImage (fill missing vendor files from Hisense)
+        working-directory: linux-3.18
+        run: python3 "$GITHUB_WORKSPACE/tools/owner-handoff/kernel-build/fill-build.py"
+
+      - name: Append stock DTB + sanity
+        working-directory: linux-3.18
+        run: |
+          cat arch/arm/boot/zImage "$GITHUB_WORKSPACE/tools/owner-handoff/kernel-build/stock.dtb" \
+            > "$GITHUB_WORKSPACE/zImage-owner-faithful"
+          ls -l arch/arm/boot/zImage "$GITHUB_WORKSPACE/zImage-owner-faithful"
+          echo -n "USB host-ctrl hits: "; strings -a vmlinux | grep -ciE "mtk53xx|MtkUsbHcd"
+          echo -n "eMMC (msdc) present: "; strings -a vmlinux | grep -ciE "msdc|mmcblk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: owner-zImage-faithful
+          path: zImage-owner-faithful
+          if-no-files-found: error

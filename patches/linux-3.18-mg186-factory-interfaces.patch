@@ -1,0 +1,199 @@
+--- a/drivers/iommu/mtk_yong-v7_iommu.c
++++ b/drivers/iommu/mtk_yong-v7_iommu.c
+@@ -45,11 +45,65 @@
+     MTIOMMU_DEVICE_MAX
+ } MTIOMMU_DEVICE_T;
+ 
++static dma_addr_t mtk_dma_addr[3] = {0, 0, 0}; /* 0: gfx, 1:gcpu, 2:imgrz */
++static dma_addr_t mtk_cpu_addr[3] = {0, 0, 0}; /* 0: gfx, 1:gcpu, 2:imgrz */
++static dma_addr_t mtk_sg_iova[3] = {0, 0, 0}; /* 0: gfx, 1:gcpu, 2:imgrz */
+ static struct device *leg_iommu_dev[MTIOMMU_DEVICE_MAX]={NULL};
+ static dma_addr_t mtk_pgd;
+ 
++int MTKGetIommuDeviceIdx(char *devName)
++{
++    int idx;
++
++    for(idx=0;idx<MTIOMMU_DEVICE_MAX;idx++)
++    {
++        if(leg_iommu_dev[idx] && !strcmp(devName,dev_name(leg_iommu_dev[idx])))
++            return idx;
++    }
++
++    return -1;
++}
++
++void MtkIommuSaveAddr(char *devName, dma_addr_t dma_addr, dma_addr_t  cpu_addr)
++{
++    int idx = MTKGetIommuDeviceIdx(devName);
++
++    if (idx == -1)
++    {
++        pr_debug("Not an IOMMU device!!!\n");
++        return;
++    }
++
++    mtk_dma_addr[idx] = dma_addr;
++    mtk_cpu_addr[idx] = cpu_addr;
++    #ifdef CONFIG_64BIT
++        pr_debug("(peggy) [MtkIommuSaveAddr] dev_name: %s\tidx = %d\tmtk_dma_addr = 0x%llx\tmtk_cpu_addr = 0x%llx\n", devName, idx, mtk_dma_addr[idx], mtk_cpu_addr[idx]);
++    #else
++        pr_debug("(peggy) [MtkIommuSaveAddr] dev_name: %s\tidx = %d\tmtk_dma_addr = 0x%x\tmtk_cpu_addr = 0x%x\n", devName, idx, mtk_dma_addr[idx], mtk_cpu_addr[idx]);
++    #endif
++}
++
++void MtkIommuSaveSgIova(char *devName, dma_addr_t dma_addr)
++{
++    int idx = MTKGetIommuDeviceIdx(devName);
++
++    if (idx == -1)
++    {
++        pr_debug("Not an IOMMU device!!!\n");
++        return;
++    }
++
++    mtk_sg_iova[idx] = dma_addr;
++    #ifdef CONFIG_64BIT
++        pr_debug("(peggy) [MtkIommuSaveSgIova] dev_name: %s\tidx = %d\tmtk_sg_iova = 0x%llx\n", devName, idx, mtk_sg_iova[idx]);
++    #else
++        pr_debug("(peggy) [MtkIommuSaveSgIova] dev_name: %s\tidx = %d\tmtk_sg_iova = 0x%x\n", devName, idx, mtk_sg_iova[idx]);
++    #endif
++}
++
+ void MtkIommuSavePgd(void *pgd)
+ {
++    pr_debug("(peggy) [MtkIommuSavePgd] pgd = %p\n", pgd);
+     mtk_pgd = (dma_addr_t) pgd;
+ }
+ 
+@@ -59,10 +113,43 @@
+ }
+ EXPORT_SYMBOL(MtkIommuGetPhyPgd);
+ 
++
++dma_addr_t MtkIommuGetIova(char *devName)
++{
++    int idx = MTKGetIommuDeviceIdx(devName);
++
++    if (idx == -1)
++    {
++        pr_debug("Not an IOMMU device!!!\n");
++        return 0;
++    }
++    return mtk_dma_addr[idx];
++}
++EXPORT_SYMBOL(MtkIommuGetIova);
++
++dma_addr_t MtkIommuGetSgIova(int devIdx)
++{
++    return mtk_sg_iova[devIdx];
++}
++EXPORT_SYMBOL(MtkIommuGetSgIova);
++
++dma_addr_t MtkIommuGetCpuAddr(char *devName)
++{
++    int idx = MTKGetIommuDeviceIdx(devName);
++
++    if (idx == -1)
++    {
++        pr_debug("Not an IOMMU device!!!\n");
++        return 0;
++    }
++    return mtk_cpu_addr[idx];
++}
++EXPORT_SYMBOL(MtkIommuGetCpuAddr);
++
+ void* MtkIommuGetDevAddr(int devIdx)
+ {
+     if((devIdx>=MTIOMMU_DEVICE_MAX) || (devIdx<0))return NULL;
+-        return leg_iommu_dev[devIdx];
++    return leg_iommu_dev[devIdx];
+ }
+ EXPORT_SYMBOL(MtkIommuGetDevAddr);
+ #endif
+--- a/arch/arm/mm/dma-mapping.c
++++ b/arch/arm/mm/dma-mapping.c
+@@ -1502,6 +1502,9 @@
+ 	*handle = DMA_ERROR_CODE;
+ 
+ 	iova_base = iova = __alloc_iova(mapping, size);
++       #ifdef CONFIG_MTK_IOMMU
++           MtkIommuSaveSgIova(dev_name(dev), iova_base);
++       #endif
+ 
+        //pr_err("(peggy) [__map_sg_chunk] dev_name = %s\tiova_base = 0x%x\n", dev_name(dev), iova_base);
+ 
+--- a/arch/arm/kernel/traps.c
++++ b/arch/arm/kernel/traps.c
+@@ -185,7 +185,8 @@
+ }
+ 
+ #ifdef CONFIG_ARM_UNWIND
+-#if (defined(CC_S_PLATFORM)||defined(SIG_TRACER_ENABLED))
++#if defined(CONFIG_MACH_MT5886) || \
++    defined(CC_S_PLATFORM) || defined(SIG_TRACER_ENABLED)
+ void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk)
+ #else
+ static inline void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk)
+@@ -233,7 +234,8 @@
+ 		c_backtrace(fp, mode);
+ }
+ #endif
+-#if (defined(CC_S_PLATFORM)||defined(SIG_TRACER_ENABLED))
++#if defined(CC_S_PLATFORM) || defined(SIG_TRACER_ENABLED) || \
++    (defined(CONFIG_MACH_MT5886) && defined(CONFIG_ARM_UNWIND))
+ EXPORT_SYMBOL(dump_backtrace);
+ #endif
+ 
+--- a/drivers/tty/serial/mt53xx_uart.c
++++ b/drivers/tty/serial/mt53xx_uart.c
+@@ -53,6 +53,13 @@
+ #include "linux/soc/mediatek/mt53xx_linux.h"
+ 
+ 
++
++/* Match the MG186 factory UART suppression interfaces. */
++#ifdef CONFIG_MACH_MT5886
++#ifndef CC_KERNEL_NO_LOG
++#define CC_KERNEL_NO_LOG
++#endif
++#endif
+ 
+ #ifdef CONFIG_SERIAL_MT53XX_FACTORY_SUPPORT
+ #define CONFIG_TTYMT7_SUPPORT
+@@ -1403,22 +1410,31 @@
+ }
+ #ifdef CC_KERNEL_NO_LOG
+ static struct timer_list uart0_timer;
+-static void restore_uart0(unsigned long);
++void restore_uart0(unsigned long);
+ unsigned int _forbid_uart0 = 0;
+ unsigned int _uart0_state = 0;
+ 
+-static void restore_uart0(unsigned long data)
++void restore_uart0(unsigned long data)
+ {
+     _forbid_uart0 = 0;
+     //mod_timer(&uart0_timer, jiffies + 5 * HZ);
+ }
+-
+-static void disable_uart0(unsigned long nsec)
++EXPORT_SYMBOL(restore_uart0);
++
++void disable_uart0(unsigned long nsec)
+ {
+     _forbid_uart0 = 1;
+     uart0_timer.expires = jiffies + nsec * HZ;
+     //add_timer(&uart0_timer);
+ }
++EXPORT_SYMBOL(disable_uart0);
++/* The stock ARM routine uses signed USAT #3: clamp to 0..7. */
++void set_kernel_loglevel(int level)
++{
++    console_loglevel = clamp(level, 0, 7);
++}
++EXPORT_SYMBOL(set_kernel_loglevel);
++
+ static DEFINE_TIMER(uart0_timer, restore_uart0, 0, 0);
+ static int __init forbid_uart0(char* str)
+ {

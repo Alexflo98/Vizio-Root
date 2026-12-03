@@ -1,0 +1,197 @@
+{
+  "format": "MG186-ETHERNET-STOP-ACCESS-EVIDENCE-1",
+  "status": "COMPLETE_STATIC_SOURCE_AND_ARCHIVED_INSTRUCTION_REVIEW",
+  "TV_access": false,
+  "instruction_execution_cases": 0,
+  "physical_tests": 0,
+  "new_implementation": false,
+  "dma_drain_established": false,
+  "launch_ready": false,
+  "local_only": true,
+  "private_evidence": {
+    "manifest": {
+      "path": "private/audio-ethernet-stop-research-2026-11-30/manifest.json",
+      "bytes": 7510,
+      "sha256": "c7a02a5b80f8bd9f963a63d22f5484534ac9226ee8f856cec68ac97b60b33dc7"
+    },
+    "review": {
+      "path": "private/audio-ethernet-stop-research-2026-11-30/review.json",
+      "bytes": 5234,
+      "sha256": "5ab2a872210f0f2a317c782b10091c99802a121c402e8ba029da40318ca93050"
+    },
+    "function_catalog": {
+      "path": "private/audio-ethernet-stop-research-2026-11-30/functions.json",
+      "bytes": 1453,
+      "sha256": "184aee902037873c4407a71fc13c03075b87549142bd43f68df2a573744ab1a2"
+    },
+    "additional_function_catalog": {
+      "path": "private/audio-ethernet-stop-research-2026-11-30/additional-functions.json",
+      "bytes": 35268,
+      "sha256": "3d6d971b905ab76493b16a2cc187e868f0243b6ed54d017499aff4d821123e22"
+    }
+  },
+  "inputs": {
+    "stock_Image": {
+      "kind": "image",
+      "bytes": 6178944,
+      "sha256": "5ff340ee26c17dec7c5e44fa598b277dae9502b4369575c808a66691b80e7883"
+    },
+    "stock_kallsyms": {
+      "kind": "symbols",
+      "bytes": 1308756,
+      "sha256": "39d4a7711bf635e874ece81a08947e986f126afea898f3b10436dfd7dc2fd3ec"
+    },
+    "matching_source": [
+      {
+        "path": "drivers/net/ethernet/star/star.c",
+        "bytes": 35715,
+        "sha256": "04114fe7f05aeadf5f87e9d8005cb6176d40549bc9bca33e8256ec2ecf32cbc9"
+      },
+      {
+        "path": "drivers/net/ethernet/star/starmac.c",
+        "bytes": 29533,
+        "sha256": "b5595f5d1211673f35a97612b6bdb931dd43ad435cc39f1d0e074042b54a4ba3"
+      },
+      {
+        "path": "drivers/net/ethernet/star/star.h",
+        "bytes": 10942,
+        "sha256": "850a99de00dc65940552e920a490526197667cdff1ad5292aa7dfc35592079b5"
+      },
+      {
+        "path": "drivers/net/ethernet/star/star_mac.h",
+        "bytes": 29316,
+        "sha256": "ec30d0dce672bea1b5a9d092b4f15936134de0fccac0517fbce3a687aa1bd1bf"
+      }
+    ]
+  },
+  "scope": {
+    "function_spans": 15,
+    "matching_source_files": 4,
+    "original_extraction_files_preserved": 11,
+    "correct_source_family": "drivers/net/ethernet/star/",
+    "not_the_matched_family": "drivers/net/ethernet/star_mac/"
+  },
+  "findings": {
+    "register_request_order": [
+      {
+        "offset": "0x54",
+        "action": "write 0x1ff"
+      },
+      {
+        "offset": "0x34",
+        "action": "read then write observed | 2"
+      },
+      {
+        "offset": "0x38",
+        "action": "read then write observed | 2"
+      },
+      {
+        "offset": "0x50",
+        "action": "read then write observed status"
+      }
+    ],
+    "complete_factory_helpers_also_modify_descriptors": true,
+    "descriptor_COWN_bit": 31,
+    "descriptor_COWN_is_set_by_software": true,
+    "DMA_stop_acknowledgment_poll": false,
+    "ring_geometry": {
+      "TX_rows": 32,
+      "RX_rows": 96,
+      "row_bytes": 16,
+      "RX_offset_after_TX": 512,
+      "combined_coherent_bytes": 2048,
+      "packet_buffers_separately_mapped": true
+    },
+    "factory_interrupt_mask_proves_every_source_masked": false,
+    "WOL_suspend_calls_DMA_stop_helpers": false,
+    "NIC_PD_READY": {
+      "request_bit": 31,
+      "ready_bit": 29,
+      "maximum_poll_reads": 10001,
+      "function_returns_failure_status": false,
+      "called_by_star_mac_disable": false,
+      "establishes_DMA_drain": false
+    },
+    "resume": {
+      "dispatches_separate_worker": true,
+      "joins_before_callback_return": false,
+      "worker_takes_device_or_PM_mutex": false,
+      "saved_task_pointer_is_completion": false,
+      "prior_worker_completion_gate_resolved": false
+    }
+  },
+  "next_supported_unit": "Bounded non-cancelling worker-completion phase within a real Ethernet binding; continuous actual PM/device fences, complete matching-task coverage and lifetime-safe observations. No implementation yet.",
+  "limits": [
+    "Static instruction/source inspection only; no candidate code execution or hardware observation.",
+    "Source-family correspondence is established for inspected sequences, not a full source-to-stock rebuild.",
+    "STOP readback, software COWN, NIC power-ready and power-chain acknowledgments do not establish DMA drain.",
+    "Runtime identity, lifetime, mapping and prior asynchronous-resume access gates remain unresolved.",
+    "No memory reuse, complete peripheral protection, physical watchdog recovery or launch-readiness claim."
+  ],
+  "resume_synchronization_followup": {
+    "status": "STATIC_DESIGN_REVIEWED_NOT_IMPLEMENTED",
+    "manifest": {
+      "path": "private/audio-ethernet-resume-sync-2026-11-30/manifest.json",
+      "bytes": 11989,
+      "sha256": "9b52d02a297f95e647d4c468cd9f2ab8de9127b71dc9be9e653cd51ec3f4d3bc"
+    },
+    "review": {
+      "path": "private/audio-ethernet-resume-sync-2026-11-30/review.json",
+      "bytes": 5075,
+      "sha256": "07fa07d931c6d8e2c0f883d82a21142aac882b7bf62850c7c3bc26452c44c182"
+    },
+    "independent_review": {
+      "path": "private/audio-ethernet-resume-gate-review-2026-11-30/final-note-review.json",
+      "bytes": 1194,
+      "sha256": "039cfe44a401a829980d2f1fc007c59451a7c29a7e0d48e64a98203abeb95529"
+    },
+    "instruction_execution_cases": 0,
+    "physical_tests": 0,
+    "function_spans": 21,
+    "source_files": 10,
+    "actual_export_pairs_checked": 4,
+    "PM_only_fence_sufficient": false,
+    "continuous_actual_device_mutex_required": true,
+    "all_matching_workers_required": true,
+    "no_cancel_or_wake": true,
+    "success_means": "covered driver bodies have exited, not complete kernel-task descheduling, hardware readiness or DMA drain",
+    "other_writers_excluded_by_this_gate": false,
+    "hardware_power_predicates": "candidate prerequisites only; no electrical readiness or full-sequence proof",
+    "idle_lead": "MAC+0x2c bit1 TXRXRDY; header definition, no matching-source use found; identified stock read tests bit31 instead",
+    "original_static_archive_unchanged": true
+  },
+  "compiled_ABI_followup": {
+    "status": "PASS_COMPILE_AND_STATIC_INSPECTION_ONLY",
+    "manifest": {
+      "path": "private/audio-star-binding-abi-2026-11-30/manifest.json",
+      "bytes": 8270,
+      "sha256": "909614839c193d208da2680360f7bac7991c9b459259fae9afd9a5738400f769"
+    },
+    "review": {
+      "path": "private/audio-star-binding-abi-2026-11-30/review.json",
+      "bytes": 2520,
+      "sha256": "8528b9344d3290ed6765083ccb71d49ba2e6e388e4e1c53b661fc3154da30ba1"
+    },
+    "ABI_object": {
+      "path": "private/audio-star-binding-abi-2026-11-30/arm/abi_layout.o",
+      "bytes": 139056,
+      "sha256": "f61dfd863749194ee6c5ffb6963a7a97d3422cd42b41c5ce3a0348cb7ed9be8f"
+    },
+    "service_object": {
+      "path": "private/audio-star-binding-abi-2026-11-30/arm/service_probes.o",
+      "bytes": 130664,
+      "sha256": "7fa02d12be3f3a4706f9112bdc417f2045afcf814e412bdd6d63a571d5f22d7d"
+    },
+    "objects": 2,
+    "constants": 111,
+    "grounded_matches": 47,
+    "grounded_mismatches": 0,
+    "observation_only": 64,
+    "service_wrappers": 11,
+    "actual_export_pairs": 11,
+    "protected_inputs_unchanged": 15,
+    "executed_functions": 0,
+    "TV_access": false,
+    "remaining": "Actual worker gate, task-list/stack grounding, retained binding and hardware access. Compiled wrappers are not an implemented traversal policy."
+  }
+}

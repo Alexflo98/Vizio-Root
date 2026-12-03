@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "checkpoint_date": "2026-11-29",
+  "scope": "Offline stock-layout retained logger allocation, captured receipt validation and independent compiled-kernel mapping/ABI checks",
+  "overall_completion_estimate_percent": 36,
+  "estimate_basis": "Rough whole-firmware estimate; diagnostic preparation improved but no new physical audio capability",
+  "TV_access": false,
+  "loaded_on_TV": false,
+  "new_handoff": false,
+  "sound": false,
+  "physical_retention_verified": false,
+  "launch_ready": false,
+  "profile": {
+    "name": "mg186-stock-low-log-v1",
+    "physical_window": [
+      "0x10000000",
+      "0x1f000000"
+    ],
+    "block_bytes": 65536,
+    "max_allocation_calls": 32,
+    "peak_candidate_bytes": 2097152,
+    "retained_blocks_on_success": 1,
+    "GFP_mask": "0x411201",
+    "deadline_checkpoint_ms": 100,
+    "hard_preemptive_timeout": false,
+    "direct_reclaim_compaction": false,
+    "kswapd_wakeup": false,
+    "ALLOC_NO_WATERMARKS": false,
+    "ordinary_non_RT_loader_required": true,
+    "reject_pages_kept_until_scan_ends": true,
+    "release_all_on_init_failure": true,
+    "runtime_full_block_and_per_page_direct_mapping_checks": true,
+    "old_trial_range_or_bindings_modified": false
+  },
+  "memory_layout": {
+    "stock_vmalloc_MiB": 512,
+    "stock_lowmem_end": "0x1f000000",
+    "owner_vmalloc_MiB": 384,
+    "owner_lowmem_end": "0x27000000",
+    "old_highmem_search_location_was_unsuitable": true,
+    "simply_switching_old_window_to_DMA_flags_would_exclude_target": true
+  },
+  "build": {
+    "module_sha256": "ffb7ffae0929abb53553c9b6f1472bad8774505f5da90855309af160ca1da508",
+    "source_sha256": "1e0fd13cdf7462aa9dac4c84d226e2c64164fd142fa957ee37e7fb2d3bdc8cf8",
+    "stock_config_sha256": "028288c8e488090b21ac494397aca15f3b7bff62d3944b70f68ac94bc95d83b4",
+    "prepared_config_sha256": "898ebffead9af747e54d59ba5c12c9a4fde603c7835e4aa8aecfa1b8eb312863",
+    "configuration_identical_to_stock": false,
+    "config_namespace_differences": 27,
+    "active_config_differences": {
+      "CONFIG_CRYPTO_MPUINT": [
+        "y",
+        null
+      ],
+      "CONFIG_CRYPTO_MPURSA": [
+        "y",
+        null
+      ],
+      "CONFIG_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_FIQ_GLUE": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ": [
+        null,
+        "y"
+      ],
+      "CONFIG_TRUSTY_FIQ_ARM": [
+        null,
+        "y"
+      ]
+    },
+    "compiler": "GCC 4.8.5 ARM, long calls",
+    "vermagic": "3.18.25 SMP preempt mod_unload ARMv7",
+    "actual_stock_exports_matched": 16,
+    "stock_Image_sha256": "5ff340ee26c17dec7c5e44fa598b277dae9502b4369575c808a66691b80e7883",
+    "previous_loaded_probe_layout_match": {
+      "module_bytes": 344,
+      "module_fields": 50,
+      "page_bytes": 32,
+      "page_fields": 24
+    },
+    "prepared_dependency_records_contain_active_changed_symbols": false,
+    "previous_VM_inputs_preserved": true,
+    "actual_module_init_on_ARM_executed": false
+  },
+  "validation": {
+    "host_C_cases_per_mode": 47,
+    "host_C_modes": [
+      "ASan/UBSan",
+      "optimized O2"
+    ],
+    "host_C_groups": {
+      "deadline_checkpoints": 9,
+      "parameters_and_initialization": 11,
+      "physical_bounds_and_mapping": 21,
+      "scan_and_allocation_cleanup": 6
+    },
+    "receipt_tests_per_mode": 10,
+    "receipt_modes": [
+      "normal",
+      "optimized Python"
+    ],
+    "actual_compiled_kernel_logger_guard_cases": 14,
+    "whole_block_nonoverlap_predicate_cases": 14,
+    "actual_kernel_entry_cases": 4,
+    "reference_decompressor_table_builds": 2,
+    "physical_allocator_cache_and_retention_modeled_or_unverified": true,
+    "test_execution_claim": "Completed component results and exact inputs reverified; historical suites not rerun"
+  },
+  "receipt": {
+    "two_stable_captures": true,
+    "expected_boot_and_fresh_tag": true,
+    "complete_cached_and_uncached_readback": true,
+    "saved_receipt_proves_current_allocation": false,
+    "proves_exclusive_lifetime_layout_or_launch_readiness": false
+  },
+  "source_sha256": {
+    "tools/owner-modules/ram_log_probe.c": "1e0fd13cdf7462aa9dac4c84d226e2c64164fd142fa957ee37e7fb2d3bdc8cf8",
+    "tools/owner-modules/ram_log_probe.md": "67f3bdba46e0851697cbf3e3ee1dba0b978c1eefef4b522a16add1636b866e10",
+    "tools/owner-modules/test_ram_log_probe.c": "95a565e52638171c55d6193b55d2bab6a870cb013f5290eb0ac88b23fa45d06a",
+    "tools/owner-modules/test_ram_log_probe.py": "a927d83359c18bf403dcb544e32e325292e7708b2a3ab136846d01a38411e63a",
+    "tools/owner-modules/ram_log_receipt.py": "514c8589fc3e9278e9d1f1cea7e8471d57558756bfab5ca2d5f97e53392a464b",
+    "tools/owner-modules/test_ram_log_receipt.py": "fb89e4cd4fbafa363df6018ccbd6988e0c859a939d4dab78b9e0a0fc9b91e9a3"
+  },
+  "private_manifest_sha256": {
+    "build": "1d0504637c45afcfc05dea303415324c3fa0ff64842f93e0287063858bc007d2",
+    "review": "ed67a5a9687ba9b94ff0499051a3120df6e59d8e421f45e3a03ca96bb482a412",
+    "tests": "288aa6896213dd9318be171b689aad65845e438d921d0ef8cbec8ae8ac559619"
+  },
+  "next_steps": [
+    "Use a new owner test window and fresh run/USB/boot bindings",
+    "Verify ordinary loader context, actual retained allocation, memory/protected spans and both full readbacks",
+    "Bind final DT and decompressor to the new allocation and exact Image; validate loader staging and recovery",
+    "Run the bounded mute-only trial, then establish owner audio-processor startup and quiet PCM output"
+  ],
+  "previous_checkpoint": "mg186-terminal-resident-2026-11-29.json"
+}

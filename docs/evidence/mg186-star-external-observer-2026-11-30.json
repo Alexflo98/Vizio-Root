@@ -1,0 +1,153 @@
+{
+  "format": "MG186-STAR-EXTERNAL-OBSERVER-1",
+  "status": "PORTABLE_CORE_IMPLEMENTED_AND_CHECKED_OFFLINE",
+  "TV_access": false,
+  "local_only": true,
+  "sources": [
+    {
+      "path": "tools/owner-handoff/star_external_observer.c",
+      "bytes": 3280,
+      "sha256": "334d61678b3b20038c09ec82194b6dfc66294928a6784c8d284531036d638510"
+    },
+    {
+      "path": "tools/owner-handoff/star_external_observer.h",
+      "bytes": 4673,
+      "sha256": "95753128d4592f4e605a5fa29692c0439948dc512e3fb907a59cf811e330c130"
+    },
+    {
+      "path": "tools/owner-handoff/test_star_external_observer.c",
+      "bytes": 11520,
+      "sha256": "f851538ecad71d68bf8557e8b520963b5db2b4bb5d6d655bcb941b6cb8cbad9b"
+    }
+  ],
+  "contract": {
+    "read_order": [
+      "PDWNC+0x90",
+      "PDWNC+0x94",
+      "CKGEN+0x164",
+      "CKGEN+0x1c0"
+    ],
+    "masks": [
+      "0x0f",
+      "0x1f7",
+      "0x2",
+      "0x06000000"
+    ],
+    "expected": [
+      "0x0f",
+      "0x1",
+      "0x0",
+      "0x06000000"
+    ],
+    "maximum_reads": 4,
+    "maximum_clock_callbacks": 9,
+    "consume_before_callbacks": true,
+    "absolute_deadline_only": true,
+    "deadline_renewal": false,
+    "stop_at_first_mismatch_or_failure": true,
+    "successful_raw_preserved_after_post_clock_failure": true,
+    "post_clock_failure_precedes_IO_failure": true,
+    "invalid_spent_output_unchanged": true,
+    "MAC_access": false,
+    "writes": false
+  },
+  "host": {
+    "report": {
+      "path": "private/audio-star-external-observer-host-2026-11-30/report.json",
+      "bytes": 2762,
+      "sha256": "1f3269c79a4425ff6cb8f3e50cbcee354812d265f7c357a6167640cb97746f96"
+    },
+    "manifest": {
+      "path": "private/audio-star-external-observer-host-2026-11-30/manifest.json",
+      "bytes": 5710,
+      "sha256": "a898c7a20aac6c32ba264833d3007bba547a4a0cad68bb64e6b8dd1805f83eb3"
+    },
+    "results": {
+      "path": "private/audio-star-external-observer-host-2026-11-30/final/result.json",
+      "bytes": 2880,
+      "sha256": "2b4406c2cc30108a8c9d2a822bedba7703e02887fbc6c0223596772b58701010"
+    },
+    "header_comment_parity": {
+      "path": "private/audio-star-external-observer-host-2026-11-30/wording-parity.json",
+      "bytes": 1492,
+      "sha256": "1bf148fea1d657f8f721bae5b325d90e8d9941e29afe2cd5ea78e2c23dada5e0"
+    },
+    "modes": [
+      "Clang ASan+UBSan O1",
+      "Clang O2"
+    ],
+    "scenarios_per_mode": 209,
+    "checks_per_mode": 12501,
+    "preliminary_checks": 12433,
+    "added_stage_phase_assertions": 68
+  },
+  "actual_ARM": {
+    "report": {
+      "path": "private/audio-star-external-observer-build-2026-11-30/arm/build-and-tests.json",
+      "bytes": 7094,
+      "sha256": "189425b99b093213c52ff386a9f649eca5896bf578c2f9ba54b9344e913cb64e"
+    },
+    "manifest": {
+      "path": "private/audio-star-external-observer-build-2026-11-30/manifest.json",
+      "bytes": 6071,
+      "sha256": "960865a2c975ca91088d5ad7a778b282518b5efb08b172486ba4567534498074"
+    },
+    "object": {
+      "path": "private/audio-star-external-observer-build-2026-11-30/arm/star_external_observer.o",
+      "bytes": 7892,
+      "sha256": "2ec95c8a8ae1726e500a65b4eeafc834208760e09bcffe37efb967c095ab7044"
+    },
+    "test_executable": {
+      "path": "private/audio-star-external-observer-build-2026-11-30/arm/test-arm-kernel-object",
+      "bytes": 605340,
+      "sha256": "8cfb6056e3e38eb3749c8b0a97ae32bbc0f920cd6f75ff88a4c2c37b88f28c21"
+    },
+    "linked_identity": {
+      "path": "private/audio-star-external-observer-build-2026-11-30/linked-identity.json",
+      "bytes": 3234,
+      "sha256": "9790f161c66c4cf2de26bd220f9989d722b3ba52904d127c92974bf844863d96"
+    },
+    "scenarios": 209,
+    "checks": 12501,
+    "kernel_compiler": "GCC 4.8.5",
+    "core_recompiled_during_test_link": false,
+    "matching_text_section_bytes": 620,
+    "matching_predicate_table_bytes": 64,
+    "expected_relocations": 3,
+    "relocation_type": "R_ARM_ABS32",
+    "process_timeout_seconds": 60,
+    "imports": [
+      "__aeabi_unwind_cpp_pr0",
+      "memcpy",
+      "memset"
+    ],
+    "stock_kernel_services_executed": false,
+    "callbacks_synthetic": true,
+    "exact_stock_config": false,
+    "prepared_configuration_differences": 6,
+    "prior_build_inputs_unchanged": true
+  },
+  "review": {
+    "path": "private/audio-star-external-observer-review-2026-11-30/review.json",
+    "bytes": 5248,
+    "sha256": "200c6acd691e565e0e1d3cff741424fa9c53a679ac11247c8bf94f302db5aa8e"
+  },
+  "review_manifest": {
+    "path": "private/audio-star-external-observer-review-2026-11-30/manifest.json",
+    "bytes": 301,
+    "sha256": "bb33e4ed1c2b6d6bdccf1b5236566ad540171c9ca9dac4ee545a5ff5309b97bb"
+  },
+  "static_grounding": {
+    "path": "private/audio-star-external-power-review-2026-11-30/report.json",
+    "bytes": 11367,
+    "sha256": "eda05462258e1ce3878b15e271cfdc4523536a0811e9ca876c7a41f1e348a3b0"
+  },
+  "limitations": [
+    "Portable callback policy only; no actual register/counter access, Linux backend, module load or owner Image integration is established by this checkpoint.",
+    "A separate native adapter is under development and requires its own exact build/verification; no TV readiness follows from its draft source.",
+    "MATCHED reports four sequential sampled predicates only, not atomic state, electrical access, full initialization, clock delivery, MAC permission, DMA drain or RAM reuse.",
+    "Operation-count/time checks cannot contain a stalled callback or bus fault and are not a hard hardware deadline.",
+    "Caller owns genuine mapping/device/PM/worker/terminal lifetimes and callback legality; request arguments do not authenticate those requirements.",
+    "No TV connection, setting change, CPU hotplug, sound or physical recovery test occurred."
+  ]
+}

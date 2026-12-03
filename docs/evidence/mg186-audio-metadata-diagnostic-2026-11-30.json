@@ -1,0 +1,158 @@
+{
+  "format": "MG186-AUDIO-METADATA-DIAGNOSTIC-1",
+  "status": "MODULE_BUILT_13_CASE_JOINED_ARM_MODEL_AND_RECEIPT_BRIDGE_PASS",
+  "local_only": true,
+  "TV_access": false,
+  "sound": false,
+  "owner_Image_changed": false,
+  "live_preflight_created": false,
+  "live_attempt": false,
+  "actual_core_execution_completed": true,
+  "actual_wrapper_execution_completed": true,
+  "sources": [
+    {
+      "path": "tools/owner-audio/owner_audio_metadata_diag.c",
+      "bytes": 5300,
+      "sha256": "f15e9cdf155b32256c45abe038c04d23def74a858e86556960678043e276fb3e"
+    },
+    {
+      "path": "tools/owner-audio/audio_metadata_receipt.py",
+      "bytes": 4896,
+      "sha256": "5b24b1a46ba0a1daf855390de596ded1730b0fd6a1c9d5052ec6050b8cb6dde7"
+    },
+    {
+      "path": "tools/owner-audio/test_audio_metadata_receipt.py",
+      "bytes": 5180,
+      "sha256": "0c7e4268a5aa858efd36e59a1360fa4758afeb27563eaa51d68b6a9878ae51cf"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "private/audio-metadata-diagnostic-build-2026-11-30/manifest.json",
+      "bytes": 11037,
+      "sha256": "4eb2fdb74959d25c4febd0d3cb272d37f46c54495c9ec47974269a5bb62d370a"
+    },
+    {
+      "path": "private/audio-metadata-diagnostic-build-2026-11-30/module-identity.json",
+      "bytes": 8656,
+      "sha256": "db8b1b0c9457cc588c0810aed83eb8f24fd0e9c8153af0016b8b80e177462ea1"
+    },
+    {
+      "path": "private/audio-metadata-diagnostic-build-2026-11-30/arm/build-result.json",
+      "bytes": 7730,
+      "sha256": "8bc0d04ce4b31c6a8b7112f5e9b7e08e9fb83616251b3c491fff9a23350c3216"
+    },
+    {
+      "path": "private/audio-metadata-diagnostic-build-2026-11-30/arm/owner_audio_metadata_check.ko",
+      "bytes": 114512,
+      "sha256": "3aa574b2672a9c40c3792aabbc6c9e0f1112b04b618434a1bb0d5964bb876b86"
+    },
+    {
+      "path": "private/audio-metadata-diagnostic-review-2026-11-30/review.json",
+      "bytes": 2110,
+      "sha256": "803df0f5905fd26f53632de4420688cd5ec8c99163d0b405eb593bf6644a2b2b"
+    },
+    {
+      "path": "private/audio-metadata-diagnostic-review-2026-11-30/manifest.json",
+      "bytes": 239,
+      "sha256": "7c2277bdab09eefdcf781fb080c6b65c22ac82d805b5a3a8abb1bec166857106"
+    },
+    {
+      "path": "private/audio-metadata-receipt-2026-11-30/report.json",
+      "bytes": 925,
+      "sha256": "7c8654a1d9877a2fb1760bc61388c1bb1c525322677a56429bd180577675e8e9"
+    },
+    {
+      "path": "private/audio-metadata-receipt-2026-11-30/manifest.json",
+      "bytes": 740,
+      "sha256": "6265814db94557dd9248ce72410a985b62e70225fe897e03f49a8b24d0e6d167"
+    },
+    {
+      "path": "private/audio-metadata-capture-review-v2-2026-11-30/review.json",
+      "bytes": 2381,
+      "sha256": "738a3785e89aa16c9802d226911b9eedad1efd78afd4bf2760c9e2a20c881b2f"
+    },
+    {
+      "path": "private/audio-metadata-capture-review-v2-2026-11-30/manifest.json",
+      "bytes": 239,
+      "sha256": "68ebf299119e44232c6e358a8ca3cea902a25abb95974e13516f9dccabc79c39"
+    },
+    {
+      "path": "private/audio-feeder-lifecycle-fence-2026-11-30/report.json",
+      "bytes": 11621,
+      "sha256": "d2d1af1d2e33726d1413075826eb07500478f07fac504701d7ee9e415b2cc1a6"
+    },
+    {
+      "path": "private/audio-feeder-lifecycle-fence-2026-11-30/manifest.json",
+      "bytes": 2508,
+      "sha256": "2f857e34c22090892fa3eab4558818c49e58079d2275e966ab726f939ef79204"
+    },
+    {
+      "path": "private/audio-metadata-diagnostic-arm-2026-11-30/proof.json",
+      "bytes": 28876,
+      "sha256": "2cd9a32bd0b2d186b6f7e2d52d6a6d1b7fc055d92d9479a4c03be162c43f5f63"
+    },
+    {
+      "path": "private/audio-metadata-diagnostic-arm-2026-11-30/manifest.json",
+      "bytes": 3064,
+      "sha256": "232f032938a5100b0c912cb03b02d048d386dbb7c85fa879d4b1675e52c1eb6a"
+    },
+    {
+      "path": "private/audio-metadata-receipt-bridge-2026-11-30/report.json",
+      "bytes": 5303,
+      "sha256": "e270a45d1a61a01f3b97927bc1295833ec4c25236e3a512334f4c2422f717d28"
+    },
+    {
+      "path": "private/audio-metadata-receipt-bridge-2026-11-30/manifest.json",
+      "bytes": 2289,
+      "sha256": "11b38ef25f1aff892ce763e0796e430299583d8347f7968c222f67a2542602c6"
+    },
+    {
+      "path": "private/audio-metadata-model-review-2026-11-30/review.json",
+      "bytes": 8965,
+      "sha256": "4da43d508720c98a2982f0606022559208f8e23b49c4322af291b9e99780db0a"
+    },
+    {
+      "path": "private/audio-metadata-model-review-2026-11-30/manifest.json",
+      "bytes": 200,
+      "sha256": "f4e1ac96d3d088fd72cbbe8964a801f4f2d921d581c364069c84bf3456ceed2a"
+    }
+  ],
+  "reader_inputs_index": "docs/evidence/mg186-audio-metadata-capture-2026-11-30.json",
+  "validation": {
+    "native_components": 3,
+    "ABI_constants": 60,
+    "actual_stock_export_records": 18,
+    "parameters": 4,
+    "parameter_permissions": "0400",
+    "parameter_bytes": {
+      "arm": 4,
+      "profile": 64,
+      "run": 33,
+      "receipt": 768
+    },
+    "unchanged_reader_component_parity": true,
+    "vermagic": "3.18.25 SMP preempt mod_unload ARMv7 ",
+    "compiler": "GCC 4.8.5",
+    "prepared_config_deltas_from_stock": 6,
+    "receipt_groups_each_mode": 6,
+    "receipt_test_modes": [
+      "normal",
+      "optimized"
+    ],
+    "joined_actual_ARM_model_cases": 13,
+    "maximum_modeled_stack_bytes": 280,
+    "actual_model_receipt_decoder_cases": 13,
+    "invalid_run_receipts_correctly_rejected": 2
+  },
+  "limits": [
+    "Native package compilation and static checks do not execute the loader, sysfs or module init.",
+    "Synthetic receipt tests do not validate the kernel observation.",
+    "PASS denotes complete raw acquisition, including unequal/zero snapshots, never audio readiness.",
+    "No live allocation, producer lease, backing, DSP drain, owner handoff or playback proved.",
+    "Lifecycle review identifies only a partial AUD_Init gate; no common factory gate established.",
+    "Actual wrapper and both components execute together; kernel services including formatting and reference lifecycle are modeled.",
+    "The model does not execute the actual module loader, sysfs or stock scnprintf."
+  ],
+  "independent_model_review_completed": true
+}

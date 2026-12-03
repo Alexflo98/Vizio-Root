@@ -1,0 +1,45 @@
+{
+  "format": "MG186-XHCI-ACCESS-PUBLIC-EVIDENCE-1",
+  "status": "OFFLINE_STATIC_REVIEW",
+  "TV_access": false,
+  "private_evidence": [
+    {
+      "path": "private/audio-xhci-access-review-2026-11-30/review.json",
+      "bytes": 8660,
+      "sha256": "f2afe3649eee2c3bf8177b07b507a3dc69b2baade649a2edf170c2fb97aaa7fc"
+    },
+    {
+      "path": "private/audio-xhci-access-review-2026-11-30/evidence.json",
+      "bytes": 20732,
+      "sha256": "f548dfc2fc5e7214415cbaa45fda644b5c31d0b8e7534b2ee0741a6b431f5292"
+    },
+    {
+      "path": "private/audio-xhci-access-review-2026-11-30/check_stock.py",
+      "bytes": 953,
+      "sha256": "5653418be1db2efc38354b35830d4b638abfa215b6f9ba5600c650b8407d66f6"
+    },
+    {
+      "path": "private/audio-xhci-access-review-2026-11-30/selected-disassembly.txt",
+      "bytes": 62462,
+      "sha256": "984156f15a5f007ff203f543781be84ed469a8e6ee74c222709a053520eac8fd"
+    }
+  ],
+  "findings": [
+    "Exact stock CONFIG_PM_RUNTIME=n; source runtime-PM calls provide no usage reference.",
+    "All 23 dev_pm_ops slots inspected; only six system sleep callbacks are nonzero.",
+    "Actual device lock serializes normal remove and system PM callbacks, including resume completion.",
+    "HW_ACCESSIBLE stays set during the compiled MT5886 suspend callback.",
+    "Exact resume discards ports_enable timeout; software state is not independent physical access proof."
+  ],
+  "required_software_admission": [
+    "Actual retained system PM/device mutex ownership and both HCD references.",
+    "Device power is_suspended/is_prepared/direct_complete all clear.",
+    "Both HCDs exactly HC_STATE_RUNNING, HW_ACCESSIBLE set, DEAD clear.",
+    "Successful reviewed CPU-offline/terminal control flow; recheck access conditions after CPU0/preempt/IRQ/FIQ exclusion."
+  ],
+  "limits": [
+    "Static evidence only; no code execution or TV operation in this review.",
+    "Normal initialized stock driver and functioning register-access assumptions remain required.",
+    "No whole-system DMA drain, physical halt, audio playback or boot readiness established."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "TV_access": false,
+  "active_config_delta": {
+    "CONFIG_CRYPTO_MPUINT": [
+      "y",
+      null
+    ],
+    "CONFIG_CRYPTO_MPURSA": [
+      "y",
+      null
+    ],
+    "CONFIG_FIQ": [
+      null,
+      "y"
+    ],
+    "CONFIG_FIQ_GLUE": [
+      null,
+      "y"
+    ],
+    "CONFIG_TRUSTY_FIQ": [
+      null,
+      "y"
+    ],
+    "CONFIG_TRUSTY_FIQ_ARM": [
+      null,
+      "y"
+    ]
+  },
+  "archives": [
+    {
+      "files": 4,
+      "manifest_sha256": "b1e75cf97b9c7bfcc79b40761be63687bc7eb837febcfa2e1844c8b73681aad3",
+      "name": "audio-usb-dma-abort-owner-2026-11-30"
+    },
+    {
+      "files": 21,
+      "manifest_sha256": "f9c85accafc5c4d4c3508fc2264d35493ab766cfbbe229dc417fa7af02c6e7d7",
+      "name": "audio-usb-dma-abort-kernel-2026-11-30"
+    },
+    {
+      "files": 8,
+      "manifest_sha256": "3530cc7c54e51686c86bdd38b174b39a42d2a024e4b6f42a2fde1d936105192f",
+      "name": "audio-usb-dma-release-2026-11-30"
+    }
+  ],
+  "checkpoint_date": "2026-11-30",
+  "compiler_import_gate": {
+    "initial_result": "failed after successful compilation because memcpy was not anticipated",
+    "resumed_with_same_object": true,
+    "source_changed": false
+  },
+  "core": {
+    "channel_count": [
+      7,
+      8
+    ],
+    "conflict": "TX_CONFLICT instead of factory panic",
+    "endpoints": "1..8, candidate getters return9 includingEP0",
+    "max_budget_ns": 5000000,
+    "max_io_operations": 15,
+    "max_reads": 12,
+    "max_writes": 3,
+    "resources_released": false,
+    "success": "SEQUENCE_COMPLETE"
+  },
+  "deployed": false,
+  "kernel_helper_resolution": "userspace libc memcpy/memset and libgcc unwind metadata",
+  "kernel_helpers": [
+    "__aeabi_unwind_cpp_pr0",
+    "memcpy",
+    "memset"
+  ],
+  "kernel_object_sha256": "e2185e44d97d6e6ed40db3ecb5fa7a9e16f3d901a053c458b4918184e03b9431",
+  "launch_ready": false,
+  "limits": [
+    "Whole-controller submission, IRQ, callback and PM ownership remain external prerequisites.",
+    "Candidate package and register layout do not bind the currently running controller or silicon revision.",
+    "Sequence completion does not independently establish bus drain or permission to reclaim buffers.",
+    "Vendor software FREE/bitmap writes are observed only in the factory model; owner deliberately retains resources.",
+    "No live backend, TV access, flash write, sound or handoff occurred."
+  ],
+  "overall_completion_percent": null,
+  "owner_Image_or_loader_changed": false,
+  "prepared_config_sha256": "898ebffead9af747e54d59ba5c12c9a4fde603c7835e4aa8aecfa1b8eb312863",
+  "review": {
+    "authoritative_report_sha256": "e457c4e8388b78ca3627d7c9b4be674d807bfd6dfd0a2213dca8e90d5c6d3aa7",
+    "concrete_defect_found": false,
+    "earlier_wording_corrected": "Harness uses ordinary process/libc IO; only core hardware IO is modeled."
+  },
+  "schema_version": 1,
+  "scope": "Bounded ordinary USB DMA abort register sequence, without live backend or vendor resource release",
+  "source_sha256": {
+    "tools/owner-handoff/test_usb_dma_abort.c": "0cefeda00c40d3551d6dde24032b4c386b5898873119f570ab95116fc15b71c5",
+    "tools/owner-handoff/usb_dma_abort.c": "b4243c7e06dee7ace0442f685c364611c2ee7a4313354e0c94ed42ad285deace",
+    "tools/owner-handoff/usb_dma_abort.h": "3e04c61a904b8db22a400e7547f527a0d267468a9fe43f8b239e8feae9d761c8"
+  },
+  "tests": {
+    "ARM_kernel_object_trace_matches": 13,
+    "builds": [
+      "host Clang ASan/UBSan O1",
+      "host Clang O2 DNDEBUG",
+      "exact GCC4.8 kernel object under ARM QEMU"
+    ],
+    "cases_per_build": 2168,
+    "checks_per_build": 185452,
+    "factory_completing_traces": 11,
+    "factory_intercepted_panic_prefixes": 2,
+    "host_trace_matches": 13
+  }
+}
