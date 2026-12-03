@@ -28,7 +28,7 @@ from pathlib import Path
 PDWNC_BASE = 0xF0028000
 OFF_IRCNT = 0x200
 OFF_IRDATA0 = 0x204
-OFF_IRCLR = 0x214
+OFF_IRCLR = 0x218
 
 MODE_FILE = Path("/tmp/owner-screen-mode")
 IR_LAST_FILE = Path("/tmp/owner-ir-last.json")
@@ -66,6 +66,7 @@ def read_mode() -> str:
 
 def write_mode(m: str) -> None:
     MODE_FILE.write_text(m + "\n", encoding="utf-8")
+    subprocess.run(["/usr/local/bin/stay-awake", "on"], check=False, timeout=5)
 
 
 def main() -> None:
@@ -78,12 +79,12 @@ def main() -> None:
         while True:
             cnt_reg = struct.unpack("<I", mm[OFF_IRCNT : OFF_IRCNT + 4])[0]
             bit_cnt = cnt_reg & 0xFF
-            if bit_cnt >= 32:
-                raw = struct.unpack("<I", mm[OFF_IRDATA0 : OFF_IRDATA0 + 4])[0]
-                # Clear hardware IRRX latch immediately
+            raw = struct.unpack("<I", mm[OFF_IRDATA0 : OFF_IRDATA0 + 4])[0]
+            if bit_cnt >= 32 and raw != 0:
+                # Clear hardware IRRX data latch (+0x218) immediately so each press fires once
                 mm[OFF_IRCLR : OFF_IRCLR + 4] = struct.pack("<I", 1)
                 now = time.monotonic()
-                if now - last_ts >= 0.35 and raw != 0:
+                if now - last_ts >= 0.30:
                     last_ts = now
                     addr = raw & 0xFF
                     naddr = (raw >> 8) & 0xFF
