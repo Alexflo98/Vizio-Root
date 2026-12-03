@@ -26,6 +26,9 @@ import time
 from pathlib import Path
 
 PDWNC_BASE = 0xF0028000
+OFF_INTSTA = 0x040
+OFF_INTCLR = 0x048
+IRRX_IRQ_BIT = 0x2000
 OFF_IRCNT = 0x200
 OFF_IRDATA0 = 0x204
 OFF_IRCLR = 0x218
@@ -76,15 +79,21 @@ def main() -> None:
     last_power_ts = 0.0
     print("owner-ird: listening on PDWNC IRRX 0xf0028200 (Vizio NEC)", flush=True)
     try:
+        # Clear any stale latch/IRQ on startup
+        mm[OFF_IRCLR : OFF_IRCLR + 4] = struct.pack("<I", 1)
+        mm[OFF_INTCLR : OFF_INTCLR + 4] = struct.pack("<I", IRRX_IRQ_BIT)
         while True:
+            intsta = struct.unpack("<I", mm[OFF_INTSTA : OFF_INTSTA + 4])[0]
             cnt_reg = struct.unpack("<I", mm[OFF_IRCNT : OFF_IRCNT + 4])[0]
             bit_cnt = cnt_reg & 0xFF
             raw = struct.unpack("<I", mm[OFF_IRDATA0 : OFF_IRDATA0 + 4])[0]
-            if bit_cnt >= 32 and raw != 0:
-                # Clear hardware IRRX data latch (+0x218) immediately so each press fires once
+            if (intsta & IRRX_IRQ_BIT) or bit_cnt != 0 or raw != 0:
+                # Always clear BOTH IRCLR (+0x218) and PDWNC_INTCLR bit 13 (+0x048)
+                # so 1-bit NEC repeat frames never wedge the hardware receiver.
                 mm[OFF_IRCLR : OFF_IRCLR + 4] = struct.pack("<I", 1)
+                mm[OFF_INTCLR : OFF_INTCLR + 4] = struct.pack("<I", IRRX_IRQ_BIT)
                 now = time.monotonic()
-                if now - last_ts >= 0.30:
+                if bit_cnt >= 32 and raw != 0 and (now - last_ts >= 0.25):
                     last_ts = now
                     addr = raw & 0xFF
                     naddr = (raw >> 8) & 0xFF
