@@ -348,6 +348,9 @@ static void refresh_screen(const struct utsname *uts)
 	char line[256];
 	size_t pos = 0;
 
+	if (access("/tmp/gpu-hub-active", F_OK) == 0)
+		return;
+
 	screen_nlines = 0;
 	append_str(line, sizeof(line), &pos, "UNAME: ");
 	append_str(line, sizeof(line), &pos, uts->sysname);

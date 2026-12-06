@@ -37,6 +37,17 @@
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
 #include <GLES2/gl2.h>
+#include <signal.h>
+
+#include "m612_hub_ui.h"
+
+static volatile sig_atomic_t g_hub_stop = 0;
+
+static void on_hub_sig(int s)
+{
+	(void)s;
+	g_hub_stop = 1;
+}
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -623,6 +634,7 @@ int main(int argc, char **argv)
 	int width = 960, height = 540;
 	int max_frames = 120;
 	int scene = 0;
+	int hub_mode = 0;
 	int allow_sw = 0;
 	int use_fb = 1;
 	int want_linear = 1;
@@ -635,7 +647,11 @@ int main(int argc, char **argv)
 		else if (!strcmp(argv[i], "--height") && i + 1 < argc)
 			height = atoi(argv[++i]);
 		else if (!strcmp(argv[i], "--scene") && i + 1 < argc)
-			scene = atoi(argv[++i]) % 3;
+			scene = atoi(argv[++i]) % 5;
+		else if (!strcmp(argv[i], "--hub")) {
+			hub_mode = 1;
+			max_frames = 0;
+		}
 		else if (!strcmp(argv[i], "--snapshot") && i + 1 < argc)
 			snap_path = argv[++i];
 		else if (!strcmp(argv[i], "--node") && i + 1 < argc)
@@ -647,6 +663,8 @@ int main(int argc, char **argv)
 		else if (!strcmp(argv[i], "--tiled"))
 			want_linear = 0;
 	}
+	signal(SIGINT, on_hub_sig);
+	signal(SIGTERM, on_hub_sig);
 
 	/* 1. Open Mali-450 render node & create linear (or tiled) GBM + EGL + GLES2 context */
 	int drm_fd = open(render_node, O_RDWR | O_CLOEXEC);
@@ -830,22 +848,187 @@ int main(int argc, char **argv)
 	uint32_t nonblack = 0;
 	int linear_maps_ok = 0;
 
-	while (max_frames <= 0 || frames < max_frames) {
+	/* Hub telemetry, auto-dim backlight state, and live IPC command buffer */
+	struct m612_telemetry tel;
+	m612_collect_telemetry(&tel);
+	int saved_day_bl = tel.backlight >= 100 ? tel.backlight : 640;
+	int night_dimmed = 0;
+	int prev_scene = scene;
+	double last_state_t = 0.0;
+	double fps_win_t = t0;
+	int fps_win_frames = 0;
+	double live_fps = 0.0;
+	char pending_snap[192] = { 0 };
+	int want_reboot = 0;
+
+	if (scene == 3) {
+		m612_write_backlight(M612_BL_NIGHT);
+		night_dimmed = 1;
+	}
+
+	while (!g_hub_stop && (max_frames <= 0 || frames < max_frames)) {
+		int state_dirty = 0;
+
 		if (ir_fd >= 0) {
 			struct input_event ev;
 			while (read(ir_fd, &ev, sizeof(ev)) == (ssize_t)sizeof(ev)) {
 				if (ev.type == EV_KEY && ev.value == 1) {
-					if (ev.code == KEY_LEFT) speed -= 0.5f;
-					else if (ev.code == KEY_RIGHT) speed += 0.5f;
-					else if (ev.code == KEY_UP) scene = (scene + 1) % 3;
-					else if (ev.code == KEY_DOWN) scene = (scene + 2) % 3;
-					else if (ev.code == KEY_ENTER) paused = !paused;
-					else if (ev.code == KEY_ESC || ev.code == KEY_BACK) {
-						max_frames = frames;
+					if (ev.code == KEY_LEFT) { speed -= 0.5f; state_dirty = 1; }
+					else if (ev.code == KEY_RIGHT) { speed += 0.5f; state_dirty = 1; }
+					else if (ev.code == KEY_UP || ev.code == KEY_CHANNELUP) {
+						scene = (scene + 1) % 5;
+						state_dirty = 1;
+					}
+					else if (ev.code == KEY_DOWN || ev.code == KEY_CHANNELDOWN) {
+						scene = (scene + 4) % 5;
+						state_dirty = 1;
+					}
+					else if (ev.code == KEY_VOLUMEUP) {
+						int cur = m612_read_backlight();
+						int nxt = m612_write_backlight(cur + 64);
+						if (scene != 3 && nxt > 0) saved_day_bl = nxt;
+						state_dirty = 1;
+					}
+					else if (ev.code == KEY_VOLUMEDOWN) {
+						int cur = m612_read_backlight();
+						int nxt = m612_write_backlight(cur - 64);
+						if (scene != 3 && nxt > 0) saved_day_bl = nxt;
+						state_dirty = 1;
+					}
+					else if (ev.code == KEY_MUTE) {
+						if (!night_dimmed) {
+							int cur = m612_read_backlight();
+							if (cur >= 100) saved_day_bl = cur;
+							m612_write_backlight(M612_BL_NIGHT);
+							night_dimmed = 1;
+						} else {
+							m612_write_backlight(saved_day_bl);
+							night_dimmed = 0;
+						}
+						state_dirty = 1;
+					}
+					else if (ev.code == KEY_ENTER) { paused = !paused; state_dirty = 1; }
+					else if (ev.code == KEY_ESC || ev.code == KEY_BACK || ev.code == KEY_POWER) {
+						if (hub_mode)
+							want_reboot = 1;
+						g_hub_stop = 1;
 						break;
 					}
 				}
 			}
+		}
+
+		/* Poll non-blocking IPC command file from Web Remote (:8080) or SSH */
+		if (hub_mode) {
+			FILE *cf = fopen(M612_CMD_PATH, "r");
+			if (cf) {
+				char cmd[192] = { 0 };
+				if (fgets(cmd, sizeof(cmd), cf)) {
+					size_t cl = strlen(cmd);
+					while (cl > 0 && (cmd[cl - 1] == '\n' || cmd[cl - 1] == '\r'))
+						cmd[--cl] = '\0';
+					if (strncmp(cmd, "mode ", 5) == 0) {
+						int nm = atoi(cmd + 5);
+						if (nm >= 0 && nm <= 4) { scene = nm; state_dirty = 1; }
+					} else if (strncmp(cmd, "bl ", 3) == 0) {
+						int nb = m612_write_backlight(atoi(cmd + 3));
+						if (scene != 3 && nb > 0) saved_day_bl = nb;
+						state_dirty = 1;
+					} else if (strncmp(cmd, "speed ", 6) == 0) {
+						speed = (float)atof(cmd + 6);
+						state_dirty = 1;
+					} else if (strcmp(cmd, "faster") == 0) {
+						speed += 0.5f;
+						state_dirty = 1;
+					} else if (strcmp(cmd, "slower") == 0) {
+						speed -= 0.5f;
+						state_dirty = 1;
+					} else if (strcmp(cmd, "toggle_pause") == 0) {
+						paused = !paused;
+						state_dirty = 1;
+					} else if (strncmp(cmd, "snap ", 5) == 0) {
+						snprintf(pending_snap, sizeof(pending_snap), "%s", cmd + 5);
+					} else if (strcmp(cmd, "reboot") == 0) {
+						want_reboot = 1;
+						g_hub_stop = 1;
+					}
+				}
+				fclose(cf);
+				unlink(M612_CMD_PATH);
+			}
+		}
+
+		/* Auto-dim hardware backlight on entering Night Clock (Mode 3) & restore on exit */
+		if (scene != prev_scene) {
+			if (scene == 3 && !night_dimmed) {
+				int cur = m612_read_backlight();
+				if (cur >= 100) saved_day_bl = cur;
+				m612_write_backlight(M612_BL_NIGHT);
+				night_dimmed = 1;
+			} else if (prev_scene == 3 && scene != 3 && night_dimmed) {
+				m612_write_backlight(saved_day_bl);
+				night_dimmed = 0;
+			}
+			prev_scene = scene;
+			state_dirty = 1;
+		}
+
+		if (g_hub_stop)
+			break;
+
+		double now_t = now_sec();
+		if (now_t - fps_win_t >= 1.0) {
+			live_fps = (double)fps_win_frames / (now_t - fps_win_t);
+			fps_win_t = now_t;
+			fps_win_frames = 0;
+		}
+		if (hub_mode && (state_dirty || (now_t - last_state_t >= 1.0))) {
+			m612_collect_telemetry(&tel);
+			m612_write_state_json(&tel, scene, live_fps, paused, speed, renderer);
+			last_state_t = now_t;
+		}
+
+		/* Modes 3 (Night Clock) & 4 (Live Telemetry HUD): zero-flicker NEON canvas */
+		if (scene == 3 || scene == 4) {
+			if (!hub_mode || (now_t - last_state_t >= 0.25))
+				m612_collect_telemetry(&tel);
+			if (scene == 3)
+				m612_render_night_clock(readbuf, width, height, &tel, now_t);
+			else
+				m612_render_telemetry_hud(readbuf, width, height, &tel, renderer);
+
+			if (fb_map) {
+				struct blit_job job = {
+					.fb = fb_map,
+					.fb_w = fb_w,
+					.fb_h = fb_h,
+					.fb_stride_px = fb_stride_px,
+					.src = (const uint8_t *)readbuf,
+					.src_stride = (uint32_t)width * 4U,
+					.w = width,
+					.h = height,
+					.linear_bgra = 1,
+				};
+				pool_run(&pool, &job);
+			}
+			if (!snapped && (frames == snap_frame || !hub_mode)) {
+				nonblack = (uint32_t)(width * height);
+				if (snap_path)
+					save_ppm_linear_bgra(snap_path, (const uint8_t *)readbuf, (uint32_t)width * 4U, width, height);
+				snapped = 1;
+			}
+			if (pending_snap[0]) {
+				char tmp_s[224];
+				snprintf(tmp_s, sizeof(tmp_s), "%s.tmp", pending_snap);
+				save_ppm_linear_bgra(tmp_s, (const uint8_t *)readbuf, (uint32_t)width * 4U, width, height);
+				rename(tmp_s, pending_snap);
+				pending_snap[0] = '\0';
+			}
+			frames++;
+			fps_win_frames++;
+			if (hub_mode)
+				usleep(180000);
+			continue;
 		}
 
 		float t = (float)angle;
@@ -993,6 +1176,13 @@ int main(int argc, char **argv)
 							save_ppm_linear_bgra(snap_path, (const uint8_t *)ptr, stride, width, height);
 						snapped = 1;
 					}
+					if (pending_snap[0]) {
+						char tmp_s[224];
+						snprintf(tmp_s, sizeof(tmp_s), "%s.tmp", pending_snap);
+						save_ppm_linear_bgra(tmp_s, (const uint8_t *)ptr, stride, width, height);
+						rename(tmp_s, pending_snap);
+						pending_snap[0] = '\0';
+					}
 					gbm_bo_unmap(bo, map_data);
 				} else {
 					linear_mode = 0; /* fall back cleanly if driver refuses map */
@@ -1035,6 +1225,17 @@ int main(int argc, char **argv)
 		if (!paused)
 			angle += 0.032 * (double)speed;
 		frames++;
+		fps_win_frames++;
+	}
+
+	if (night_dimmed)
+		m612_write_backlight(saved_day_bl);
+	if (want_reboot) {
+		FILE *rf = fopen(M612_REBOOT_FLAG, "w");
+		if (rf) {
+			fprintf(rf, "hub\n");
+			fclose(rf);
+		}
 	}
 
 	double dt = now_sec() - t0;

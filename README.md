@@ -36,6 +36,8 @@ A documented root-access and TV-local customization case study for an owner-oper
 | :---: | :---: | :---: |
 | ![Crystal Core + Tilted Torus](docs/images/mainline-612-mali450-3d.png) | ![Procedural 3D Exoplanet](docs/images/mainline-612-mali450-exoplanet.png) | ![12-Cube Orbital Lattice](docs/images/mainline-612-mali450-lattice.png) |
 
+8. **Standalone On-TV Dual-Boot Launcher, Stay-Awake 5-Mode GPU Hub & Web Remote (`:8080`):** Zero-PC standalone C binder (`tools/owner-mainline/mainline_bind_tv.c` + `launch-mainline-612.sh`) integrated into the TV's `owner-bootd` Dual-Boot UI (launching Mainline 6.12 GPU OS or Legacy 3.18 Alpine OS with the Vizio remote while leaving internal eMMC isolated and `owner-os/` untouched). Boots into a stay-awake **5-mode Mali-450 GPU Hub** (`3D Crystal Core`, `Exoplanet`, `12-Cube Lattice`, `Hardware-Dimmed Night Clock`, `Live Telemetry HUD`) with **HTTP `Date:` clock sync** (verified live online HTTPS `apk add` over 5 GHz Wi-Fi), **Vizio IR remote** mode + hardware LED backlight PWM dimming (`VOL+`/`VOL-`), **Phone/Laptop Web Remote on `:8080`** (`tools/owner-mainline/mainline_webd.c`, live `<canvas>` TV screen capture + PWM slider), and **1-tap clean unmount + reboot** back to Stock Vizio OS.
+
 The current Home runs entirely on the TV. **An always-on computer or custom router is not required.** A DHCP reservation on an ordinary router is useful for a stable `<TV_IP>` address, not a prerequisite.
 
 ## Documents

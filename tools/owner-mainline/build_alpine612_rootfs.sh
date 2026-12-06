@@ -15,7 +15,7 @@ WORK="${1:-$HOME/mg186-mainline-build/m6-alpine}"
 MIRROR="${ALPINE_MIRROR:-https://dl-cdn.alpinelinux.org/alpine/v3.21}"
 CROSS_CC="${CROSS_CC:-arm-linux-gnueabihf-gcc}"
 CROSS_STRIP="${CROSS_STRIP:-arm-linux-gnueabihf-strip}"
-SIZE_MB="${ROOTFS_SIZE_MB:-256}"
+SIZE_MB="${ROOTFS_SIZE_MB:-512}"
 
 mkdir -p "$WORK"
 
@@ -51,15 +51,30 @@ echo "armv7" > "$SYSROOT/etc/apk/arch"
   -nostdinc -nostdlib \
   -isystem "$SYSROOT/usr/include" \
   -isystem "$("$CROSS_CC" -print-file-name=include)" \
+  -I"$SCRIPT_DIR" \
   -Wl,--dynamic-linker=/lib/ld-musl-armhf.so.1 \
   -L"$SYSROOT/lib" -L"$SYSROOT/usr/lib" \
   -Wl,-rpath-link,"$SYSROOT/lib:$SYSROOT/usr/lib" \
   "$SYSROOT/usr/lib/Scrt1.o" "$SYSROOT/usr/lib/crti.o" \
   "$SCRIPT_DIR/mali450_gles_demo.c" \
-  -lEGL -lGLESv2 -lgbm -lc -lgcc \
+  -lEGL -lGLESv2 -lgbm -lm -lc -lgcc \
   "$SYSROOT/usr/lib/crtn.o" \
   -o "$WORK/mali450_gles_demo"
 "$CROSS_STRIP" "$WORK/mali450_gles_demo"
+
+"$CROSS_CC" -Os -Wall -Wextra -Werror \
+  -marm -march=armv7-a -mfpu=neon -mfloat-abi=hard \
+  -nostdinc -nostdlib \
+  -isystem "$SYSROOT/usr/include" \
+  -isystem "$("$CROSS_CC" -print-file-name=include)" \
+  -Wl,--dynamic-linker=/lib/ld-musl-armhf.so.1 \
+  -L"$SYSROOT/lib" -L"$SYSROOT/usr/lib" \
+  "$SYSROOT/usr/lib/Scrt1.o" "$SYSROOT/usr/lib/crti.o" \
+  "$SCRIPT_DIR/mainline_webd.c" \
+  -lc -lgcc \
+  "$SYSROOT/usr/lib/crtn.o" \
+  -o "$WORK/mainline-webd"
+"$CROSS_STRIP" "$WORK/mainline-webd"
 
 # 4. Build lean runtime Alpine 3.21 armv7 rootfs (no -dev/clang bloat)
 ROOTFS="$WORK/rootfs-lean"
@@ -78,6 +93,8 @@ echo "armv7" > "$ROOTFS/etc/apk/arch"
   dropbear iproute2 wireguard-tools alsa-utils evtest htop curl ca-certificates
 
 install -m 0755 "$WORK/mali450_gles_demo" "$ROOTFS/usr/bin/mali450_gles_demo"
+install -m 0755 "$WORK/mainline-webd" "$ROOTFS/usr/bin/mainline-webd"
+install -m 0755 "$SCRIPT_DIR/mainline-612-supervisor.sh" "$ROOTFS/sbin/mainline-612-supervisor.sh"
 echo "mg186-alpine612" > "$ROOTFS/etc/hostname"
 printf "127.0.0.1\tlocalhost mg186-alpine612\n" > "$ROOTFS/etc/hosts"
 printf "nameserver 1.1.1.1\nnameserver 8.8.8.8\n" > "$ROOTFS/etc/resolv.conf"
