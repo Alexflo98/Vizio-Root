@@ -123,3 +123,17 @@
     - **Live 1080p TV Panel Scanout (`960×540 -> 1920×1080` 2× `/dev/fb0`, 120 frames):** **`8.09 FPS`** (`123.61 ms/frame`, including synchronous `glReadPixels` untile + CPU blit)!
     - **Live Hardware Interrupt Proof:** `GIC-0 258 gp`: `1 -> 900` (**+899** GP IRQs), `GIC-0 257 pp_bcast`: `1 -> 451` (**+450** 4-PP Broadcast IRQs), `GIC-0 115 musb`: **143,651** side USB IRQs, `GIC-0 235 xhci`: **7,621** 5 GHz Wi-Fi IRQs, all 4 CPUs balanced (`2557 / 2590 / 2699 / 2205`).
     - Captured live GPU-rendered frame directly from Mali-450 DRAM over 5 GHz Wi-Fi: ![Mesa 24.2.8 lima OpenGL ES 2.0 3D Render on Vizio V505-G9 Mali-450 MP4](images/mainline-612-mali450-3d.png)
+- [x] **M7 — Linear GBM (`GBM_BO_USE_LINEAR`) + 4-Core ARM NEON (`vzipq_u32`) Direct Scanout (4.17× Native 1080p Speedup) & Multi-Scene 3D Shader Gallery (2026-12-05):**
+  - **Eliminated `glReadPixels` Untiling Bottleneck (`tools/owner-mainline/mali450_gles_demo.c`):**
+    - Switched GBM surface allocation to **`GBM_BO_USE_RENDERING | GBM_BO_USE_LINEAR`** (`GBM_FORMAT_XRGB8888`) so Mali-450's hardware WB0 unit writes linear frames directly in `/dev/fb0`'s native BGRA8888 byte order (`gbm_bo_map()` zero-swap, zero CPU untiling!).
+    - Added a 4-thread **ARM NEON SIMD** (`vld1q_u32` + `vzipq_u32` + `vst1q_u32` 32-byte burst writes) scanout worker pool across all 4 Cortex-A53 cores + 3 interactive GLSL ES 1.00 3D scenes switchable live via `--scene 0|1|2` or Vizio IR remote (`UP`/`DOWN`).
+  - **M7 Live Real-Silicon Benchmarks (660/660 Linear GBM Frames, Zero Errors):**
+    - **Native Full-HD `1920×1080 → /dev/fb0`:** **`10.92 FPS`** (`91.56 ms/frame`, `60/60 linear_maps`) — **4.17× faster** than M6's `glReadPixels` (`2.62 FPS` / `381.74 ms/frame`)!
+    - **Scene 0 (Crystal Core + Tilted Z-Buffered Golden Torus, `960×540 → 1080p` 2× NEON):** **`19.37 FPS`** (`51.63 ms/frame`, `240/240 linear_maps`) — **2.40× faster** than M6 (`8.09 FPS`)!
+    - **Scene 1 (Procedural 3D Exoplanet + Specular Ocean + Atmospheric Fresnel Rim + Twin Rings, `960×540 → 1080p`):** **`16.52 FPS`** (`60.54 ms/frame`, `180/180 linear_maps`)
+    - **Scene 2 (12-Cube Orbital Stress Lattice + Cyber-Tunnel Grid, `960×540 → 1080p`):** **`15.10 FPS`** (`66.24 ms/frame`, `180/180 linear_maps`)
+    - **Live Hardware Interrupts Across All 660 Frames:** `GIC-0 258 gp`: `1 -> 1,319` (**+1,318** GP IRQs), `GIC-0 257 pp_bcast`: `1 -> 661` (**+660** 4-PP Broadcast IRQs), `GIC-0 115 musb`: **158,915** side USB IRQs, `GIC-0 235 xhci`: **8,774** 5 GHz Wi-Fi IRQs, all 4 Cortex-A53 cores balanced (`4769 / 4925 / 4191 / 4120`).
+  - **Live Mali-450 MP4 Hardware 3D Gallery (captured straight from linear GBM buffers over 5 GHz Wi-Fi):**
+    - ![Scene 0: Crystal Core + Tilted Torus](images/mainline-612-mali450-3d.png)
+    - ![Scene 1: Procedural 3D Exoplanet + Twin Orbital Rings](images/mainline-612-mali450-exoplanet.png)
+    - ![Scene 2: 12-Cube Orbital Stress Lattice](images/mainline-612-mali450-lattice.png)

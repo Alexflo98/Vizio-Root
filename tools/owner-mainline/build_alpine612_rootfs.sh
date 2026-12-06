@@ -46,7 +46,7 @@ echo "armv7" > "$SYSROOT/etc/apk/arch"
   -U --root "$SYSROOT" --arch armv7 --no-scripts \
   add musl-dev mesa-egl mesa-gles mesa-gbm mesa-dev libdrm-dev >/dev/null
 
-"$CROSS_CC" -O2 -Wall -Wextra -Werror \
+"$CROSS_CC" -O3 -Wall -Wextra -Werror \
   -marm -march=armv7-a -mfpu=neon -mfloat-abi=hard \
   -nostdinc -nostdlib \
   -isystem "$SYSROOT/usr/include" \
