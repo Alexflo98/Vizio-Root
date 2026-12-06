@@ -173,5 +173,59 @@
 			clock-names = "bus", "core";
 			status = "disabled";
 		};
+
+		/*
+		 * Side USB 2.0 Host (MediaTek MUSB HDRC at 0xf0051000, GIC 115 = SPI 83).
+		 * Drives the TV's physical side USB port (external USB storage, HID
+		 * keyboards/gamepads, USB-C audio DACs). Disabled in Renode; enabled
+		 * on real TV via --enable-musb.
+		 */
+		musb: usb@f0051000 {
+			compatible = "mediatek,mtk-musb";
+			reg = <0xf0051000 0x1000>;
+			interrupts = <0 83 4>;
+			interrupt-names = "mc";
+			dr_mode = "host";
+			clocks = <&mali_clk>, <&mali_clk>, <&mali_clk>;
+			clock-names = "main", "mcu", "univpll";
+			status = "disabled";
+		};
+
+		/*
+		 * Built-in MediaTek STAR 10/100 Ethernet MAC (0xf0032000, GIC 112 = SPI 80)
+		 * with internal Vitesse PHY at MDIO address 0. Disabled in Renode;
+		 * enabled on real TV via --enable-eth.
+		 */
+		eth: ethernet@f0032000 {
+			compatible = "mediatek,mt5886-eth";
+			reg = <0xf0032000 0x1000>;
+			interrupts = <0 80 4>;
+			clocks = <&mali_clk>, <&mali_clk>, <&mali_clk>;
+			clock-names = "core", "reg", "trans";
+			phy-mode = "mii";
+			phy-handle = <&eth_phy>;
+			status = "disabled";
+
+			mdio {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				eth_phy: ethernet-phy@0 {
+					reg = <0>;
+				};
+			};
+		};
+
+		/*
+		 * Native Vizio NEC IR Receiver (PDWNC IRRX at 0xf0028200, GIC 104 = SPI 72).
+		 * Exposes /dev/input/event0 ("Vizio MG186 IR Remote"). Disabled in
+		 * Renode; enabled on real TV via --enable-ir.
+		 */
+		ir: ir@f0028200 {
+			compatible = "mediatek,mt5886-ir";
+			reg = <0xf0028200 0x40>, <0xf0028000 0x60>;
+			interrupts = <0 72 4>;
+			status = "disabled";
+		};
 	};
 };

@@ -15,6 +15,10 @@
 #include <linux/console.h>
 #include <linux/delay.h>
 #include <linux/init.h>
+#ifdef CONFIG_INPUT
+#include <linux/input.h>
+#include <linux/jiffies.h>
+#endif
 #include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/kernel.h>
@@ -725,3 +729,150 @@ static const struct smp_operations mg186_smp_ops __initconst = {
 };
 CPU_METHOD_OF_DECLARE(mg186_smp, "mediatek,mt5886-smp", &mg186_smp_ops);
 #endif /* CONFIG_SMP */
+
+/* ---------------- 7. Native Vizio NEC IR Remote (/dev/input/event0) ---------------- */
+#ifdef CONFIG_INPUT
+#define MG186_PDWNC_INTSTA   0x040U
+#define MG186_PDWNC_INTEN    0x044U
+#define MG186_PDWNC_INTCLR   0x048U
+#define MG186_PDWNC_IR_BIT   0x2000U
+#define MG186_IR_CNT         0x000U
+#define MG186_IR_DATA0       0x004U
+#define MG186_IR_CLR         0x018U
+
+struct mg186_ir_keymap {
+	u8 cmd;
+	u16 keycode;
+};
+
+static const struct mg186_ir_keymap mg186_vizio_keys[] = {
+	{ 0x08, KEY_POWER },
+	{ 0x45, KEY_UP },
+	{ 0x46, KEY_DOWN },
+	{ 0x47, KEY_LEFT },
+	{ 0x48, KEY_RIGHT },
+	{ 0x44, KEY_ENTER },
+	{ 0x28, KEY_BACK },
+	{ 0x2f, KEY_ESC },
+	{ 0x43, KEY_HOMEPAGE },
+	{ 0x00, KEY_CHANNELUP },
+	{ 0x01, KEY_CHANNELDOWN },
+	{ 0x02, KEY_VOLUMEUP },
+	{ 0x03, KEY_VOLUMEDOWN },
+	{ 0x09, KEY_MUTE },
+	{ 0xaa, KEY_INFO },
+};
+
+static void __iomem *mg186_ir_base;
+static void __iomem *mg186_ir_int_base;
+static struct input_dev *mg186_ir_dev;
+static unsigned long mg186_ir_last_jiffies;
+
+static irqreturn_t mg186_ir_irq(int irq, void *dev_id)
+{
+	u32 intsta, cnt, raw;
+	u8 addr, naddr, cmd, ncmd;
+	unsigned int i;
+
+	(void)irq;
+	(void)dev_id;
+	if (!mg186_ir_base || !mg186_ir_int_base)
+		return IRQ_NONE;
+
+	intsta = readl_relaxed(mg186_ir_int_base + MG186_PDWNC_INTSTA);
+	if (!(intsta & MG186_PDWNC_IR_BIT))
+		return IRQ_NONE;
+
+	cnt = readl_relaxed(mg186_ir_base + MG186_IR_CNT) & 0xffU;
+	raw = readl_relaxed(mg186_ir_base + MG186_IR_DATA0);
+	writel_relaxed(1U, mg186_ir_base + MG186_IR_CLR);
+	writel_relaxed(MG186_PDWNC_IR_BIT, mg186_ir_int_base + MG186_PDWNC_INTCLR);
+
+	if (cnt < 32U || raw == 0U)
+		return IRQ_HANDLED;
+	if (time_before(jiffies, mg186_ir_last_jiffies + msecs_to_jiffies(200)))
+		return IRQ_HANDLED;
+
+	addr  = raw & 0xffU;
+	naddr = (raw >> 8) & 0xffU;
+	cmd   = (raw >> 16) & 0xffU;
+	ncmd  = (raw >> 24) & 0xffU;
+	if (((addr ^ naddr) != 0xffU) || ((cmd ^ ncmd) != 0xffU) || addr != 0x04U)
+		return IRQ_HANDLED;
+
+	mg186_ir_last_jiffies = jiffies;
+	for (i = 0; i < ARRAY_SIZE(mg186_vizio_keys); ++i) {
+		if (mg186_vizio_keys[i].cmd == cmd) {
+			u16 kc = mg186_vizio_keys[i].keycode;
+
+			input_report_key(mg186_ir_dev, kc, 1);
+			input_sync(mg186_ir_dev);
+			input_report_key(mg186_ir_dev, kc, 0);
+			input_sync(mg186_ir_dev);
+			pr_info("mg186_ir: Vizio NEC cmd=0x%02x -> key=%u\n", cmd, kc);
+			break;
+		}
+	}
+	return IRQ_HANDLED;
+}
+
+static int __init mg186_ir_init(void)
+{
+	struct device_node *np;
+	unsigned int i;
+	int irq, ret;
+
+	np = of_find_compatible_node(NULL, NULL, "mediatek,mt5886-ir");
+	if (!np)
+		return 0;
+	if (!of_device_is_available(np)) {
+		of_node_put(np);
+		return 0;
+	}
+
+	mg186_ir_base = of_iomap(np, 0);
+	mg186_ir_int_base = of_iomap(np, 1);
+	irq = irq_of_parse_and_map(np, 0);
+	of_node_put(np);
+	if (!mg186_ir_base || !mg186_ir_int_base || !irq) {
+		pr_err("mg186_ir: failed to map MMIO or IRQ\n");
+		return -ENODEV;
+	}
+
+	mg186_ir_dev = input_allocate_device();
+	if (!mg186_ir_dev)
+		return -ENOMEM;
+
+	mg186_ir_dev->name = "Vizio MG186 IR Remote";
+	mg186_ir_dev->phys = "pdwnc-irrx/input0";
+	mg186_ir_dev->id.bustype = BUS_HOST;
+	set_bit(EV_KEY, mg186_ir_dev->evbit);
+	for (i = 0; i < ARRAY_SIZE(mg186_vizio_keys); ++i)
+		set_bit(mg186_vizio_keys[i].keycode, mg186_ir_dev->keybit);
+
+	ret = input_register_device(mg186_ir_dev);
+	if (ret) {
+		input_free_device(mg186_ir_dev);
+		mg186_ir_dev = NULL;
+		return ret;
+	}
+
+	/* Clear any stale latch & unmask only PDWNC IRRX bit 13 (no spurious IRQs). */
+	writel_relaxed(1U, mg186_ir_base + MG186_IR_CLR);
+	writel_relaxed(MG186_PDWNC_IR_BIT, mg186_ir_int_base + MG186_PDWNC_INTCLR);
+	writel_relaxed(MG186_PDWNC_IR_BIT, mg186_ir_int_base + MG186_PDWNC_INTEN);
+	wmb();
+
+	ret = request_irq(irq, mg186_ir_irq, IRQF_SHARED, "mg186-ir", mg186_ir_dev);
+	if (ret) {
+		pr_err("mg186_ir: request_irq(%d) failed: %d\n", irq, ret);
+		input_unregister_device(mg186_ir_dev);
+		mg186_ir_dev = NULL;
+		return ret;
+	}
+
+	pr_info("mg186_ir: Vizio NEC IR remote ready (/dev/input/event0, irq=%d)\n", irq);
+	return 0;
+}
+device_initcall(mg186_ir_init);
+#endif /* CONFIG_INPUT */

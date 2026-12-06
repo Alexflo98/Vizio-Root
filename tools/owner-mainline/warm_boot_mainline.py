@@ -182,6 +182,21 @@ def main():
         help="Enable /soc/gpu@f0100000 (ARM Mali-450 MP4 lima DRM GPU)",
     )
     ap.add_argument(
+        "--enable-musb",
+        action="store_true",
+        help="Enable /soc/usb@f0051000 (side USB 2.0 MUSB host -> USB stick/HID/DAC)",
+    )
+    ap.add_argument(
+        "--enable-eth",
+        action="store_true",
+        help="Enable /soc/ethernet@f0032000 (built-in MediaTek STAR 10/100 Ethernet)",
+    )
+    ap.add_argument(
+        "--enable-ir",
+        action="store_true",
+        help="Enable /soc/ir@f0028200 (native Vizio NEC IR remote /dev/input/event0)",
+    )
+    ap.add_argument(
         "--extra-cmdline",
         default="",
         help="Optional extra kernel command-line parameters",
@@ -293,6 +308,9 @@ def main():
             disable_system_timer=True,
             enable_xhci=args.enable_xhci,
             enable_mali=args.enable_mali,
+            enable_musb=args.enable_musb,
+            enable_eth=args.enable_eth,
+            enable_ir=args.enable_ir,
         )
         bound = bytes(zimg) + dtb_bound
         if len(bound) > bm.MAX_BOUND_BYTES:

@@ -13,13 +13,14 @@ Zero-flash **Mainline Linux 6.12 LTS (ARMv7)** bring-up tooling for the **Vizio 
 
 | File | Purpose |
 | :--- | :--- |
-| `mg186-mainline.dts` | Mainline Linux 6.12 Device Tree (4× Cortex-A53, GICv2, 24 MHz ARM Arch Timer Non-Secure PPI 14, BIM Timer 0, UART0, PDWNC WDT, xHCI 0.96, Mali-450 MP4). |
-| `mg186_earlycon.c` | Bounded UART0 `earlycon`, `early_initcall` 64 KiB DRAM `ownerlog` console (`OLOG`), 24 MHz PDWNC WDT/reboot handler (`ping`/`reboot`), `mt53xx_timer0` (Renode), hardware backlight PWM (`0xf0029100`/`0xf0029110`), Mali-450 warm-handoff MMU hard-reset, and BIM 4-core SMP ops. |
-| `patch_linux_612.py` | Idempotent Linux 6.12 patcher (`ZRELADDR`, Cortex-A53 MVA clean-to-PoC + `CPUECTLR.SMPEN`, `OWNDCFG1`, `mediatek,mt5886-xhci` `XHCI_MTK_HOST` quirk, `mt76x2u` warm-handoff MCU reuse). |
+| `mg186-mainline.dts` | Mainline Linux 6.12 Device Tree (4× Cortex-A53, GICv2, 24 MHz ARM Arch Timer Non-Secure PPI 14, BIM Timer 0, UART0, PDWNC WDT, xHCI 0.96, Side USB 2.0 MUSB, STAR Ethernet, PDWNC Vizio IR, Mali-450 MP4). |
+| `mg186_earlycon.c` | Bounded UART0 `earlycon`, `early_initcall` 64 KiB DRAM `ownerlog` console (`OLOG`), 24 MHz PDWNC WDT/reboot handler (`ping`/`reboot`), `mt53xx_timer0` (Renode), hardware backlight PWM (`0xf0029100`/`0xf0029110`), native interrupt-driven Vizio NEC IR remote (`/dev/input/event0`, SPI 72), Mali-450 warm-handoff MMU hard-reset, and BIM 4-core SMP ops. |
+| `patch_linux_612.py` | Idempotent Linux 6.12 patcher (`ZRELADDR`, Cortex-A53 MVA clean-to-PoC + `CPUECTLR.SMPEN`, `OWNDCFG1`, `mediatek,mt5886-xhci` `XHCI_MTK_HOST`, `mt76x2u` warm-handoff MCU reuse, MT5886 32-bit MUSB MMIO/`+0x690` FIFO/warm-host session preservation, `mediatek,mt5886-eth` STAR EMAC). |
 | `mg186-mainline-m1.config` | Minimal M1/M2 bring-up config (`simpledrm`, DRM Panic, zero MMC/MTD). |
-| `mg186-mainline-m3.config` | Full M3/M4 config (`CONFIG_SMP=y`, `CONFIG_MT76x2U=y`, `CONFIG_DRM_LIMA=y`, `CONFIG_SND_USB_AUDIO=y`, `CONFIG_WIREGUARD=y`, USB NICs, zero MMC/MTD). |
+| `mg186-mainline-m3.config` | Full M3–M5 config (`CONFIG_SMP=y`, `CONFIG_MT76x2U=y`, `CONFIG_DRM_LIMA=y`, `CONFIG_USB_MUSB_MEDIATEK=y` + `CONFIG_USB_STORAGE=y`, `CONFIG_NET_MEDIATEK_STAR_EMAC=y`, `CONFIG_SND_USB_AUDIO=y`, `CONFIG_WIREGUARD=y`, USB NICs, zero MMC/MTD). |
+| `lima_gpu_test.c` | Self-contained `22 KiB` static ARMv7 `lima` UAPI verifier (zero Mesa/libdrm deps): runs Mali-450 GP + DLBU + 4-PP parallel clear & writeback (`0xFF38BDF8`) and verifies all `4096/4096` rendered pixels in DRAM. |
 | `init_m1.c` | Pure-integer soft-float `musl` static PID 1 (`19 KiB`): 1080p Midnight-Aurora `simpledrm` dashboard + live `dmesg`/USB/net/CPU/backlight telemetry. |
-| `bind_mainline.py` | Pure-Python zero-compile FDT v17 + `OWNDCFG1` binder (`--mode renode\|tv`, multi-plane `--fb-phys`, `--enable-xhci`, `--enable-mali`). |
+| `bind_mainline.py` | Pure-Python zero-compile FDT v17 + `OWNDCFG1` binder (`--mode renode\|tv`, multi-plane `--fb-phys`, `--enable-xhci`, `--enable-mali`, `--enable-musb`, `--enable-eth`, `--enable-ir`). |
 | `warm_boot_mainline.py` | Safe SSH warm-handoff runner (live OSD probe, `arm=0` dry run required before `--launch --confirm-launch`, automatic stock recovery + `0x21600000` 64 KiB DRAM log capture). |
 | `build_wsl.sh` | Reproducible local Linux/WSL2 cross-build script. |
 | `renode-mainline-check.resc` | Automated Renode 1.16.1 boot check verifying Linux 6.12 reaches PID 1. |

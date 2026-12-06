@@ -26,6 +26,15 @@ def build_minimal_dtb() -> bytes:
     bm.emit_begin(tok, "usb@f00d4000")
     bm.emit_prop(tok, st, "status", b"disabled\x00")
     bm.emit_end(tok)
+    bm.emit_begin(tok, "usb@f0051000")
+    bm.emit_prop(tok, st, "status", b"disabled\x00")
+    bm.emit_end(tok)
+    bm.emit_begin(tok, "ethernet@f0032000")
+    bm.emit_prop(tok, st, "status", b"disabled\x00")
+    bm.emit_end(tok)
+    bm.emit_begin(tok, "ir@f0028200")
+    bm.emit_prop(tok, st, "status", b"disabled\x00")
+    bm.emit_end(tok)
     bm.emit_begin(tok, "gpu@f0100000")
     bm.emit_prop(tok, st, "status", b"disabled\x00")
     bm.emit_end(tok)
@@ -101,26 +110,34 @@ def test_clip_low_ram():
     assert clipped == [(0x01000000, 0x31F30000)]
 
 
-def test_enable_xhci_and_mali():
+def test_enable_xhci_mali_musb_eth_ir():
     dtb = build_minimal_dtb()
     out_off = bm.rewrite_fdt(
         dtb, ram_banks=[(0x01000000, 0x0F000000)], log_phys=0x08000000,
         bootargs="earlycon=mg186,0xf000c000",
     )
-    assert out_off.count(b"disabled\x00") == 2
+    assert out_off.count(b"disabled\x00") == 5
     assert b"okay\x00" not in out_off
 
-    out_on = bm.rewrite_fdt(
+    out_partial = bm.rewrite_fdt(
         dtb, ram_banks=[(0x01000000, 0x0F000000)], log_phys=0x08000000,
         bootargs="earlycon=mg186,0xf000c000", enable_xhci=True, enable_mali=True,
     )
-    assert b"disabled\x00" not in out_on
-    assert out_on.count(b"okay\x00") == 2
+    assert out_partial.count(b"okay\x00") == 2
+    assert out_partial.count(b"disabled\x00") == 3
+
+    out_all = bm.rewrite_fdt(
+        dtb, ram_banks=[(0x01000000, 0x0F000000)], log_phys=0x08000000,
+        bootargs="earlycon=mg186,0xf000c000",
+        enable_xhci=True, enable_mali=True, enable_musb=True, enable_eth=True, enable_ir=True,
+    )
+    assert b"disabled\x00" not in out_all
+    assert out_all.count(b"okay\x00") == 5
 
 
 if __name__ == "__main__":
     test_owndcfg1_patch_and_refuse_reuse()
     test_fdt_rewrite_with_simplefb()
     test_clip_low_ram()
-    test_enable_xhci_and_mali()
+    test_enable_xhci_mali_musb_eth_ir()
     print("test_bind_mainline: ALL PASS")

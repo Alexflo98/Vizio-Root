@@ -119,6 +119,9 @@ def rewrite_fdt(
     disable_system_timer: bool = False,
     enable_xhci: bool = False,
     enable_mali: bool = False,
+    enable_musb: bool = False,
+    enable_eth: bool = False,
+    enable_ir: bool = False,
 ) -> bytes:
     fb_list = (
         [p for p in fb_phys if p]
@@ -176,8 +179,18 @@ def rewrite_fdt(
     in_chosen = False
     in_arch_timer = False
     in_sys_timer = False
-    in_xhci = False
-    in_mali = False
+    enable_soc_nodes = set()
+    if enable_xhci:
+        enable_soc_nodes.add("usb@f00d4000")
+    if enable_mali:
+        enable_soc_nodes.add("gpu@f0100000")
+    if enable_musb:
+        enable_soc_nodes.add("usb@f0051000")
+    if enable_eth:
+        enable_soc_nodes.add("ethernet@f0032000")
+    if enable_ir:
+        enable_soc_nodes.add("ir@f0028200")
+    in_enable_soc = False
     saw_memory = False
     saw_chosen = False
 
@@ -211,10 +224,8 @@ def rewrite_fdt(
                 in_arch_timer = True
             if depth == 1 and name == "timer@f0008000":
                 in_sys_timer = True
-            if depth == 2 and name == "usb@f00d4000":
-                in_xhci = True
-            if depth == 2 and name == "gpu@f0100000":
-                in_mali = True
+            if depth == 2 and name in enable_soc_nodes:
+                in_enable_soc = True
             depth += 1
 
             emit_begin(tok, name)
@@ -224,9 +235,7 @@ def rewrite_fdt(
                 emit_prop(tok, st, "status", b"disabled\x00")
             if in_sys_timer and depth == 2 and disable_system_timer:
                 emit_prop(tok, st, "status", b"disabled\x00")
-            if in_xhci and depth == 3 and enable_xhci:
-                emit_prop(tok, st, "status", b"okay\x00")
-            if in_mali and depth == 3 and enable_mali:
+            if in_enable_soc and depth == 3:
                 emit_prop(tok, st, "status", b"okay\x00")
             if in_chosen and depth == 2:
                 emit_prop(tok, st, "bootargs", bootargs.encode("ascii") + b"\x00")
@@ -256,8 +265,7 @@ def rewrite_fdt(
                 in_arch_timer = False
                 in_sys_timer = False
             if depth == 2:
-                in_xhci = False
-                in_mali = False
+                in_enable_soc = False
             emit_end(tok)
         elif tag == FDT_PROP:
             plen, noff = struct.unpack_from(">2I", in_dtb, sp)
@@ -272,9 +280,7 @@ def rewrite_fdt(
                 continue
             if in_sys_timer and depth == 2 and disable_system_timer and pname == "status":
                 continue
-            if in_xhci and depth == 3 and enable_xhci and pname == "status":
-                continue
-            if in_mali and depth == 3 and enable_mali and pname == "status":
+            if in_enable_soc and depth == 3 and pname == "status":
                 continue
             if in_chosen and depth == 2 and pname in {
                 "bootargs",
@@ -352,6 +358,21 @@ def main():
         help="Flip /soc/gpu@f0100000 status to 'okay' for M4 ARM Mali-450 MP4 lima GPU",
     )
     ap.add_argument(
+        "--enable-musb",
+        action="store_true",
+        help="Flip /soc/usb@f0051000 status to 'okay' for M5 side USB 2.0 MUSB host",
+    )
+    ap.add_argument(
+        "--enable-eth",
+        action="store_true",
+        help="Flip /soc/ethernet@f0032000 status to 'okay' for M5 MediaTek STAR Ethernet",
+    )
+    ap.add_argument(
+        "--enable-ir",
+        action="store_true",
+        help="Flip /soc/ir@f0028200 status to 'okay' for M5 native Vizio NEC IR remote",
+    )
+    ap.add_argument(
         "--extra-cmdline",
         default="",
         help="Extra kernel command-line parameters",
@@ -415,6 +436,9 @@ def main():
         disable_system_timer=(args.mode == "tv"),
         enable_xhci=args.enable_xhci,
         enable_mali=args.enable_mali,
+        enable_musb=args.enable_musb,
+        enable_eth=args.enable_eth,
+        enable_ir=args.enable_ir,
     )
 
     bound = bytes(zimg) + dtb_out
