@@ -1,0 +1,131 @@
+name: build-owner-mainline
+
+# Builds Mainline Linux 6.12 LTS ARMv7 for Vizio V505-G9 (MT5886 / MG186),
+# enforces zero-eMMC + < 4 MiB staging invariants, and boots the resulting
+# zImage + mg186-mainline.dtb to PID 1 on the MG186 Renode board model.
+
+on:
+  push:
+    paths:
+      - 'tools/owner-mainline/**'
+      - '.github/workflows/build-owner-mainline.yml'
+  workflow_dispatch:
+
+env:
+  ARCH: arm
+  KVER: "6.12.21"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run mainline binder & runner unit tests
+        run: |
+          python3 tools/owner-mainline/test_bind_mainline.py
+          python3 tools/owner-mainline/test_warm_boot_mainline.py
+
+      - name: Install ARM cross-toolchain & kernel build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libssl-dev libelf-dev \
+            device-tree-compiler xz-utils cpio curl ca-certificates \
+            gcc-arm-linux-gnueabihf libc6-dev-armhf-cross
+
+      - name: Build compact musl 1.2.5 ARM static init_m1
+        run: |
+          cd "$HOME"
+          curl -sSL --retry 3 --max-time 120 -o musl-1.2.5.tar.gz \
+            https://github.com/ifduyue/musl/archive/refs/tags/v1.2.5.tar.gz
+          echo "83ff394502d1c334b040ea9bc66ec48bba453585e25b05f4bde3741d8245d883  musl-1.2.5.tar.gz" \
+            | sha256sum -c -
+          tar xzf musl-1.2.5.tar.gz
+          cd musl-1.2.5
+          CC=arm-linux-gnueabihf-gcc \
+          AR=arm-linux-gnueabihf-ar \
+          RANLIB=arm-linux-gnueabihf-ranlib \
+          CFLAGS="-Os -marm -mcpu=cortex-a15 -mfloat-abi=soft" \
+          LDFLAGS="-nostdlib" \
+          LIBCC="" \
+            ./configure --prefix="$HOME/musl-arm-soft" --host=arm-linux-gnueabi --disable-shared
+          make -j"$(nproc)" AR=arm-linux-gnueabihf-ar RANLIB=arm-linux-gnueabihf-ranlib LIBCC=""
+          make install AR=arm-linux-gnueabihf-ar RANLIB=arm-linux-gnueabihf-ranlib LIBCC=""
+          ln -s /usr/arm-linux-gnueabihf/include/linux "$HOME/musl-arm-soft/include/linux"
+          ln -s /usr/arm-linux-gnueabihf/include/asm "$HOME/musl-arm-soft/include/asm"
+          ln -s /usr/arm-linux-gnueabihf/include/asm-generic "$HOME/musl-arm-soft/include/asm-generic"
+          mkdir -p "$HOME/initramfs-root"/{proc,sys,dev}
+          arm-linux-gnueabihf-gcc -Os -static -nostdinc -nostdlib -marm -mcpu=cortex-a15 -mfloat-abi=soft \
+            -isystem "$HOME/musl-arm-soft/include" \
+            -Wall -Wextra -Werror -ffunction-sections -fdata-sections -Wl,--gc-sections \
+            "$HOME/musl-arm-soft/lib/crt1.o" "$HOME/musl-arm-soft/lib/crti.o" \
+            "$GITHUB_WORKSPACE/tools/owner-mainline/init_m1.c" \
+            "$HOME/musl-arm-soft/lib/libc.a" "$HOME/musl-arm-soft/lib/crtn.o" \
+            -o "$HOME/initramfs-root/init"
+          arm-linux-gnueabihf-strip --strip-all "$HOME/initramfs-root/init"
+          (cd "$HOME/initramfs-root" && find . | cpio -H newc -o --owner=0:0 2>/dev/null \
+            | xz --check=crc32 --lzma2=dict=1MiB > "$HOME/initramfs.cpio.xz")
+          ls -lh "$HOME/initramfs-root/init" "$HOME/initramfs.cpio.xz"
+
+      - name: Fetch, patch, and compile Mainline Linux 6.12 LTS zImage
+        run: |
+          cd "$HOME"
+          curl -fSL --retry 3 -o "linux-${KVER}.tar.xz" \
+            "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-${KVER}.tar.xz"
+          tar -xf "linux-${KVER}.tar.xz"
+          python3 "$GITHUB_WORKSPACE/tools/owner-mainline/patch_linux_612.py" \
+            --tree "$HOME/linux-${KVER}" \
+            --mainline-dir "$GITHUB_WORKSPACE/tools/owner-mainline"
+          cd "$HOME/linux-${KVER}"
+          cp "$GITHUB_WORKSPACE/tools/owner-mainline/mg186-mainline-m1.config" .config
+          echo "CONFIG_INITRAMFS_SOURCE=\"$HOME/initramfs.cpio.xz\"" >> .config
+          make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- olddefconfig
+          if grep -qE '^CONFIG_MMC=(y|m)' .config; then
+            echo "FATAL: CONFIG_MMC must remain disabled!" >&2
+            exit 1
+          fi
+          make -j"$(nproc)" ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- zImage
+          mkdir -p "$HOME/bundle"
+          cp arch/arm/boot/zImage "$HOME/bundle/zImage-mainline-6.12"
+          dtc -I dts -O dtb -o "$HOME/bundle/mg186-mainline.dtb" \
+            "$GITHUB_WORKSPACE/tools/owner-mainline/mg186-mainline.dts"
+          python3 "$GITHUB_WORKSPACE/tools/owner-mainline/bind_mainline.py" \
+            --zimage "$HOME/bundle/zImage-mainline-6.12" \
+            --dtb "$HOME/bundle/mg186-mainline.dtb" \
+            --mode renode \
+            --out "$HOME/bundle/zImage-mainline-renode"
+          ls -lh "$HOME/bundle/"
+
+      - name: Upload Mainline 6.12 LTS bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: owner-mainline-612-bundle
+          path: ~/bundle/
+
+  renode-boot-check:
+    needs: build
+    runs-on: ubuntu-latest
+    container:
+      image: antmicro/renode:1.16.1
+      options: --user 0:0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: owner-mainline-612-bundle
+          path: bundle
+      - name: Boot Mainline Linux 6.12 LTS to PID 1 in Renode
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          renode --disable-xwt --console \
+            -e "\$bin=@bundle/zImage-mainline-renode; include @tools/owner-mainline/renode-mainline-check.resc" \
+            2>&1 | tee renode-mainline.log || true
+          echo "================= verdict ================="
+          if grep -q "RENODE_MAINLINE_6X_CHECK: PASS" renode-mainline.log; then
+            echo "PASS: Mainline Linux 6.12 LTS reached PID 1 in Renode!"
+          else
+            echo "FAIL — tail of Renode output:"
+            tail -80 renode-mainline.log
+            exit 1
+          fi
