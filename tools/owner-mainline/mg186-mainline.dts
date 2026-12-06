@@ -1,0 +1,177 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Mainline Linux 6.x Device Tree for Vizio V505-G9 (MediaTek MT5886 / MG186).
+ *
+ * Strictly zero-flash warm-handoff guest launched from rooted stock Linux
+ * via owner_handoff.ko. Internal eMMC (MSDC0/MSDC1) is intentionally omitted.
+ *
+ * Physical memory layout verified on MG186 hardware:
+ *   0x00000000 - 0x00ffffff : 16 MiB protected low RAM (never touched by guest)
+ *   0x01008000              : Fixed ZRELADDR / kernel entry (PHYS_OFFSET = 0x01000000)
+ *   0x01000000 - 0x0fffffff : Default Renode 240 MiB window (overridden at bind
+ *                             time on real TV to full RAM banks above 16 MiB)
+ *   0x471f5000 - 0x4eec0000 : Stock OSD graphics pool (outside System RAM;
+ *                             mapped read/write via simple-framebuffer / simpledrm)
+ */
+
+/dts-v1/;
+
+/ {
+	model = "Vizio V505-G9 (MediaTek MT5886 / MG186 Mainline)";
+	compatible = "vizio,v505-g9", "mediatek,mt5886", "mediatek,mt53xx";
+	interrupt-parent = <&gic>;
+	#address-cells = <1>;
+	#size-cells = <1>;
+
+	chosen {
+		bootargs = "earlycon=mg186,0xf000c000 keep_bootcon loglevel=7 ignore_loglevel";
+		/*
+		 * For real-TV M2 boots, bind_mainline.py dynamically injects:
+		 *   - owner,display-test
+		 *   - owner,osd-table = <...>
+		 *   - framebuffer@<fb_phys> { compatible = "simple-framebuffer"; ... }
+		 *   - /memreserve/ entries for low RAM, 64 KiB ownerlog, and 8 KiB OSD table
+		 */
+	};
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		enable-method = "mediatek,mt5886-smp";
+
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <0>;
+		};
+
+		cpu@1 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <1>;
+		};
+
+		cpu@2 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <2>;
+		};
+
+		cpu@3 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a53";
+			reg = <3>;
+		};
+	};
+
+	/*
+	 * Starts at 0x01000000 (16 MiB) so protected low RAM [0..16 MiB) is
+	 * completely outside System RAM and Linux PHYS_OFFSET lands at 0x01000000.
+	 * Default size 0x0f000000 (240 MiB) matches Renode's 256 MiB board.repl.
+	 * bind_mainline.py replaces reg with the TV's live RAM banks >= 0x01000000.
+	 */
+	memory@1000000 {
+		device_type = "memory";
+		reg = <0x01000000 0x0f000000>;
+	};
+
+	gic: interrupt-controller@f2011000 {
+		compatible = "arm,gic-400", "arm,cortex-a15-gic";
+		#interrupt-cells = <3>;
+		#address-cells = <0>;
+		interrupt-controller;
+		reg = <0xf2011000 0x1000>,
+		      <0xf2012000 0x1000>,
+		      <0xf2014000 0x2000>,
+		      <0xf2016000 0x2000>;
+		interrupts = <1 9 0xf04>;
+	};
+
+	system_timer: timer@f0008000 {
+		compatible = "mediatek,mt53xx-system-timer";
+		reg = <0xf0008000 0x1000>, <0xf00281e0 0x8>;
+		interrupt-parent = <&gic>;
+		interrupts = <0 75 4>;
+		clock-frequency = <24000000>;
+	};
+
+	timer {
+		compatible = "arm,armv8-timer";
+		/*
+		 * Expose only the Non-Secure Physical Timer (PPI 14 / GIC IRQ 30).
+		 * PPI 13 (GIC IRQ 29) is owned by TrustZone/Trusty and remains pending
+		 * on secondary Cortex-A53 cores after TrustZone warm startup, which
+		 * otherwise causes a level-triggered IRQ 29 storm on CPU1..3.
+		 */
+		interrupts = <1 14 0xf04>;
+		clock-frequency = <24000000>;
+	};
+
+	mali_clk: mali-clock {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <400000000>;
+	};
+
+	soc {
+		compatible = "simple-bus";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		uart0: serial@f000c000 {
+			compatible = "mediatek,mg186-uart";
+			reg = <0xf000c000 0x1000>;
+			status = "okay";
+		};
+
+		watchdog: watchdog@f0028000 {
+			compatible = "mediatek,mg186-pdwnc-wdt";
+			reg = <0xf0028000 0x200>;
+			status = "okay";
+		};
+
+		/*
+		 * Built-in SSUSB xHCI 0.96 controller (verified on MG186 hardware:
+		 * reg 0xf00d4000/0x1000, IPPC 0xf00d8700/0xcc, IRQ SPI 0xcb = 203).
+		 * Requires XHCI_MTK_HOST + XHCI_SPURIOUS_SUCCESS quirk (hci_version 0x96).
+		 * Kept disabled for M1 Renode boot check; enabled via --enable-xhci in M3.
+		 */
+		xhci: usb@f00d4000 {
+			compatible = "mediatek,mt5886-xhci", "generic-xhci";
+			reg = <0xf00d4000 0x1000>;
+			interrupts = <0 203 4>;
+			status = "disabled";
+		};
+
+		/*
+		 * ARM Mali-450 MP4 GPU (verified live on MG186: 0xf0100000..0xf0117100,
+		 * 1 GP + 4 PPs + 2x L2 + DLBU + Broadcast, GIC IRQs 254-263, 272 ->
+		 * SPIs 222-231, 240). Stock leaves Mali clocks powered across warm
+		 * handoff; enabled on real TV via --enable-mali for upstream DRM lima.
+		 */
+		mali: gpu@f0100000 {
+			compatible = "mediatek,mt5886-mali", "arm,mali-450";
+			reg = <0xf0100000 0x20000>;
+			interrupts = <0 226 4>,
+				     <0 227 4>,
+				     <0 225 4>,
+				     <0 240 4>,
+				     <0 228 4>,
+				     <0 222 4>,
+				     <0 229 4>,
+				     <0 223 4>,
+				     <0 230 4>,
+				     <0 224 4>,
+				     <0 231 4>;
+			interrupt-names = "gp", "gpmmu", "pp",
+					  "pp0", "ppmmu0",
+					  "pp1", "ppmmu1",
+					  "pp2", "ppmmu2",
+					  "pp3", "ppmmu3";
+			clocks = <&mali_clk>, <&mali_clk>;
+			clock-names = "bus", "core";
+			status = "disabled";
+		};
+	};
+};
