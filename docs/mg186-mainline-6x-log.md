@@ -107,3 +107,19 @@
     - Added interrupt-driven `mg186_ir` Linux `input_dev` in `mg186_earlycon.c` (mapping PDWNC IRRX `0xf0028200` + `INTSTA`/`INTEN`/`INTCLR` bit 13 and all 15 verified Vizio NEC `addr=0x04` keycodes).
     - Verified live `/dev/input/event0` (`N: Name="Vizio MG186 IR Remote"`, `H: Handlers=kbd event0`, GIC-0 104 `mg186-ir`, zero spurious IRQs).
   - **Unified Regression & CI Pass:** All M1–M5 features simultaneously passed on physical silicon (Trial 6), Renode 1.16.1 CI (`RENODE_MAINLINE_6X_CHECK: PASS`), zero-warning `dtc`, idempotent `patch_linux_612.py`, and Python unit tests (`test_bind_mainline.py` + `test_warm_boot_mainline.py` ALL PASS), with `CONFIG_MMC` and `CONFIG_MTD` strictly disabled throughout.
+- [x] **M6 — Full Alpine Linux 3.21 ARMv7 USB OS + Upstream Mesa 24.2.8 `lima` OpenGL ES 2.0 Hardware 3D GPU Rendering on the 50" Panel (2026-12-05):**
+  - **Standalone Alpine 3.21.10 ARMv7 Rootfs (`tools/owner-mainline/build_alpine612_rootfs.sh`):**
+    - Built a completely separate, rootless 256 MiB ext4 image (`/mainline-612/rootfs.ext4` on the FAT32 side USB stick, leaving the existing `3.18` `owner-os/` tree untouched) with **Alpine Linux 3.21.10**, **Mesa 24.2.8** (`mesa-dri-gallium` `lima_dri.so`, `mesa-egl`, `mesa-gles`, `mesa-gbm`, `libdrm`), `wireguard-tools`, `alsa-utils`, `evtest`, `dropbear`, `htop`, and `curl`.
+    - Verified live loop-mount over side USB 2.0 MUSB (`/dev/sda1` -> `/mnt/usb/mainline-612/rootfs.ext4` -> `/mnt/alpine`), `apk-tools 2.14.13`, `wireguard-tools v1.0.20210914`, and clean `umount` + reboot back to stock.
+  - **Real Hardware-Accelerated OpenGL ES 2.0 3D Demo (`tools/owner-mainline/mali450_gles_demo.c`):**
+    - Zero-X11/Wayland headless **GBM + EGL 1.4 + OpenGL ES 2.0** renderer (`21 KiB` pure Alpine musl dynamic binary) opening `/dev/dri/renderD128` (`GL_VENDOR=Mesa`, `GL_RENDERER=Mali450`, `GL_VERSION=OpenGL ES 2.0 Mesa 24.2.8`, `GLSL=OpenGL ES GLSL ES 1.0.16`) with live Vizio IR remote control (`/dev/input/event0`) and live 1080p `/dev/fb0` scanout.
+    - Compiles and executes real GLSL ES 1.00 vertex & fragment shaders on the Mali-450 GP + 4× PP cores (animated Midnight-Aurora plasma backdrop + 1,332-triangle lit rotating 3D crystal cube + hardware Z-buffered orbiting torus ring with Blinn-Phong + Fresnel rim lighting).
+  - **Cross-CPU `CNTVOFF` Monotonic Clock Fix (`# CONFIG_VDSO is not set`):**
+    - M6 Trial 1 caught a cross-CPU `clock_gettime()` skew caused by ARMv7 `vDSO` reading `CNTVCT` (`CNTPCT - CNTVOFF`) where TrustZone leaves stale per-CPU `CNTVOFF` on secondary cores `CPU1–3` across warm handoff.
+    - Disabling `CONFIG_VDSO` in `mg186-mainline-m3.config` routes userland `clock_gettime()` through the kernel's globally synchronized `CNTPCT` physical counter (`arch_timer`), fixing clock monotonicity across all 4 cores (`00:00:33`..`00:00:50` matching kernel `printk` to the exact second!).
+  - **M6 Trial 2 Verified Real-Silicon Mali-450 MP4 Mesa 24.2.8 Benchmarks (450 Hardware 3D Frames, Zero Errors):**
+    - **Pure Mali-450 MP4 GPU (`960×540 --no-fb`, 240 frames):** **`66.70 FPS`** (`14.99 ms/frame`, `nonblack=518400/518400`)!
+    - **Pure Mali-450 MP4 Native Full-HD (`1920×1080 --no-fb`, 90 frames):** **`16.63 FPS`** (`60.14 ms/frame`, `nonblack=2073600/2073600`)!
+    - **Live 1080p TV Panel Scanout (`960×540 -> 1920×1080` 2× `/dev/fb0`, 120 frames):** **`8.09 FPS`** (`123.61 ms/frame`, including synchronous `glReadPixels` untile + CPU blit)!
+    - **Live Hardware Interrupt Proof:** `GIC-0 258 gp`: `1 -> 900` (**+899** GP IRQs), `GIC-0 257 pp_bcast`: `1 -> 451` (**+450** 4-PP Broadcast IRQs), `GIC-0 115 musb`: **143,651** side USB IRQs, `GIC-0 235 xhci`: **7,621** 5 GHz Wi-Fi IRQs, all 4 CPUs balanced (`2557 / 2590 / 2699 / 2205`).
+    - Captured live GPU-rendered frame directly from Mali-450 DRAM over 5 GHz Wi-Fi: ![Mesa 24.2.8 lima OpenGL ES 2.0 3D Render on Vizio V505-G9 Mali-450 MP4](images/mainline-612-mali450-3d.png)
