@@ -30,12 +30,15 @@ A documented root-access and TV-local customization case study for an owner-oper
 
 ![DOOM Running Live on Vizio V505-G9 /dev/fb0](docs/images/alpine-doom-live.jpg)
 
+7. **Mainline Linux 6.12.21 LTS — 4-Core Cortex-A53 SMP, ARM Mali-450 MP4 (`lima`), 1080p `simpledrm` & Open-Source `mt76x2u` 5 GHz Wi-Fi SSH:** Zero-flash warm handoff (`CONFIG_MMC` & `CONFIG_MTD` strictly disabled, `ZRELADDR=0x01008000` keeping protected low RAM untouched, `1,038 MiB` usable RAM) verified on real Vizio V505-G9 silicon and Renode 1.16.1 CI — bringing up **all 4 ARM Cortex-A53 cores (`online=0-3`, 192 BogoMIPS)** via BIM power-on (`0x408`/`0x40c`/`0x410`) + `CPUECTLR.SMPEN` + Trusty PPI 13 isolation, **ARM Mali-450 MP4 3D GPU** via upstream open-source DRM **`lima`** (`/dev/dri/card1` + `/dev/dri/renderD128`) with warm-handoff MMU hard-reset, **1080p `simpledrm`** (`/dev/dri/card0` + `/dev/fb0`), **MediaTek xHCI 0.96 + open-source `mt76x2u` 5 GHz Wi-Fi** (`wlan0` warm-MCU reuse + live Ed25519 key-only SSH), hardware backlight PWM (`0xf0029100`), persistent 64 KiB `OLOG` DRAM boot logs (`0x21600000`), and 24 MHz PDWNC 45 s hardware watchdog `ping`/`reboot` auto-recovery back to stock. See [docs/mg186-mainline-6x-log.md](docs/mg186-mainline-6x-log.md) and [tools/owner-mainline/README.md](tools/owner-mainline/README.md).
+
 The current Home runs entirely on the TV. **An always-on computer or custom router is not required.** A DHCP reservation on an ordinary router is useful for a stable `<TV_IP>` address, not a prerequisite.
 
 ## Documents
 
 ### Start here
 
+- **[MG186 Mainline Linux 6.12 LTS Bring-Up Log](docs/mg186-mainline-6x-log.md)** & **[tools/owner-mainline/README.md](tools/owner-mainline/README.md)** — chronological zero-flash Mainline 6.12.21 LTS bring-up journal (4-core Cortex-A53 SMP, ARM Mali-450 MP4 `lima`, 1080p `simpledrm`, open-source `mt76x2u` 5 GHz Wi-Fi + live SSH, Renode CI).
 - **[MG186 Alpine ARMv7 USB Live OS & Bedroom Home Guide (In Order)](docs/mg186-alpine-usb-os-guide.md)** — chronological record of discoveries, hardware fixes, and exact step-by-step build, deploy, Wi-Fi/SSH, and rollback instructions.
 - **[RESUME HERE — current status and next steps](docs/mg186-resume-here.md)** — concise summary of what is proven on hardware, what is closed/frozen, and the next concrete milestones.
 - **[Owner-firmware tutorial](docs/owner-firmware-tutorial.md)** — the development sequence, reproducible offline checks, physical results, failures and remaining work.

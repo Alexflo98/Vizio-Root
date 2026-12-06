@@ -1,0 +1,28 @@
+# MG186 Mainline Linux 6.12 LTS (`tools/owner-mainline/`)
+
+Zero-flash **Mainline Linux 6.12 LTS (ARMv7)** bring-up tooling for the **Vizio V505-G9 (MediaTek MT5886 / MG186)**, launched via warm handoff from rooted stock Linux `3.18.25` using the existing `owner_handoff.ko` loader.
+
+## Safety Invariants
+
+- **Zero internal eMMC/flash writes:** `CONFIG_MMC` and `CONFIG_MTD` are strictly disabled in all kernel configs (`mg186-mainline-m1.config`, `mg186-mainline-m3.config`) and enforced in CI; internal `MSDC0`/`MSDC1` nodes are omitted from `mg186-mainline.dts`.
+- **Protected low RAM untouched:** Fixed `ZRELADDR = 0x01008000` with `CONFIG_ARM_PATCH_PHYS_VIRT=y` keeps `PHYS_OFFSET = 0x01000000`, leaving `[0x00000000, 0x01000000)` outside System RAM without relocation hacks or branch veneers.
+- **Bounded `< 4 MiB` staging:** `bind_mainline.py` refuses images over `owner_handoff.ko`'s `4,190,208`-byte staging limit and refuses reusing an already-bound `OWNDCFG1` image.
+- **Hardware watchdog always armed:** The 45-second PDWNC watchdog (`0xf0028100`) automatically returns the TV to stock Linux `3.18.25` unless explicitly refreshed via `/sys/module/mg186_earlycon/parameters/action`.
+
+## Files
+
+| File | Purpose |
+| :--- | :--- |
+| `mg186-mainline.dts` | Mainline Linux 6.12 Device Tree (4× Cortex-A53, GICv2, 24 MHz ARM Arch Timer Non-Secure PPI 14, BIM Timer 0, UART0, PDWNC WDT, xHCI 0.96, Mali-450 MP4). |
+| `mg186_earlycon.c` | Bounded UART0 `earlycon`, `early_initcall` 64 KiB DRAM `ownerlog` console (`OLOG`), 24 MHz PDWNC WDT/reboot handler (`ping`/`reboot`), `mt53xx_timer0` (Renode), hardware backlight PWM (`0xf0029100`/`0xf0029110`), Mali-450 warm-handoff MMU hard-reset, and BIM 4-core SMP ops. |
+| `patch_linux_612.py` | Idempotent Linux 6.12 patcher (`ZRELADDR`, Cortex-A53 MVA clean-to-PoC + `CPUECTLR.SMPEN`, `OWNDCFG1`, `mediatek,mt5886-xhci` `XHCI_MTK_HOST` quirk, `mt76x2u` warm-handoff MCU reuse). |
+| `mg186-mainline-m1.config` | Minimal M1/M2 bring-up config (`simpledrm`, DRM Panic, zero MMC/MTD). |
+| `mg186-mainline-m3.config` | Full M3/M4 config (`CONFIG_SMP=y`, `CONFIG_MT76x2U=y`, `CONFIG_DRM_LIMA=y`, `CONFIG_SND_USB_AUDIO=y`, `CONFIG_WIREGUARD=y`, USB NICs, zero MMC/MTD). |
+| `init_m1.c` | Pure-integer soft-float `musl` static PID 1 (`19 KiB`): 1080p Midnight-Aurora `simpledrm` dashboard + live `dmesg`/USB/net/CPU/backlight telemetry. |
+| `bind_mainline.py` | Pure-Python zero-compile FDT v17 + `OWNDCFG1` binder (`--mode renode\|tv`, multi-plane `--fb-phys`, `--enable-xhci`, `--enable-mali`). |
+| `warm_boot_mainline.py` | Safe SSH warm-handoff runner (live OSD probe, `arm=0` dry run required before `--launch --confirm-launch`, automatic stock recovery + `0x21600000` 64 KiB DRAM log capture). |
+| `build_wsl.sh` | Reproducible local Linux/WSL2 cross-build script. |
+| `renode-mainline-check.resc` | Automated Renode 1.16.1 boot check verifying Linux 6.12 reaches PID 1. |
+| `test_bind_mainline.py`, `test_warm_boot_mainline.py` | Unit tests for the binder and launch helpers. |
+
+See [docs/mg186-mainline-6x-log.md](../../docs/mg186-mainline-6x-log.md) for the complete chronological hardware discovery and bring-up journal.
